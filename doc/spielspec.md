@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.6 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.7 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
@@ -119,13 +119,19 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ![Treppenlicht mit der Aufrufkachel {1}, Symbolen oben und vier gleich großen Steuertasten unten.](bilder/programm.png)
 
+**Feste Leisten und verschiebbare Kacheln.** Die obere und die untere Leiste haben breite, durchgehende Rahmen mit abgesetzten Ecken. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
+
+- In der oberen Leiste sind alle Befehle türkis, einschließlich der Funktionsaufrufe. Die erhabenen Kacheln haben eine markante Unterkante mit drei Griffpunkten.
+- Im Hauptprogramm und in allen Funktionen sind die abgelegten Kacheln einheitlich lavendelfarben. Sie sitzen flach im Register. Die Symbole bleiben beim Ablegen gleich.
+- Die untere Steuerleiste hat einen gemeinsamen warmen Rahmen. Die vier Tasten behalten die Farben und Symbole aus P04. Sie sind fest eingebaut und lassen sich nicht in die Register ziehen.
+
 **Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind keine Ablageziele. Ohne Funktionen entfallen Funktionskästen und Aufrufkacheln. Bei mehreren Funktionen hat jeder Kasten einen eigenen Zähler und die passende Nummer aus P02.
 
-**Scrollen mit zwei Funktionen.** Links steht der Scrollbereich am Anfang, rechts am Ende. Die obere und die untere Leiste bleiben an derselben Stelle. Beim Ziehen einer Kachel an den oberen oder unteren Rand der Registerliste scrollt diese automatisch, bis das Ziel erreichbar ist. Die gezogene Kachel bleibt am Zeiger. Bei Tastaturbedienung und beim Ausführen scrollt die Liste so weit, dass das fokussierte oder aktive Register sichtbar ist. Keine feste Leiste verdeckt das Register.
+**Scrollen mit zwei Funktionen.** Links steht der Scrollbereich am Anfang, rechts am Ende. Die obere und die untere Leiste bleiben an derselben Stelle. Auch ein vollständig gefüllter Funktionskasten bleibt durch den schmalen Rahmen, die flachen Kacheln und die Funktionsnummer von der Befehlsleiste unterscheidbar. Beim Ziehen einer Kachel an den oberen oder unteren Rand der Registerliste scrollt diese automatisch, bis das Ziel erreichbar ist. Die gezogene Kachel bleibt am Zeiger. Bei Tastaturbedienung und beim Ausführen scrollt die Liste so weit, dass das fokussierte oder aktive Register sichtbar ist. Keine feste Leiste verdeckt das Register.
 
 ![Dasselbe Pult mit zwei Funktionen vor und nach dem Scrollen. Nur die Register zwischen den beiden Leisten haben sich verschoben.](bilder/register-scroll.png)
 
-**Beispiel „Treppenlicht“.** Zwei Aufrufe sind bereits abgelegt. Das Kind zieht die dritte violette `{1}`-Kachel von oben nach unten auf Register 03. Beim Loslassen wechselt die Anzeige von 2/12 auf 3/12. Die vier Karten der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
+**Beispiel „Treppenlicht“.** Zwei Aufrufe sind bereits abgelegt. Das Kind zieht eine türkise `{1}`-Kachel von oben nach unten auf Register 03. Erst wenn das Ablegen gelingt, wird die Kachel im Register lavendelfarben und der Zähler wechselt von 2/12 auf 3/12. Die Quelle bleibt türkis. Beim Umordnen bleibt eine bereits abgelegte Kachel lavendelfarben. Die vier Karten der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
 
 **U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Erfolg bietet „Noch einmal“, „Knobelaufgabe“ sofern vorhanden und „Weiter“. Nach dem letzten Level geht es zur Werkstatt oder zum Generator.
 
@@ -218,6 +224,14 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 | Spielfigur | Koralle `#F57779` | Mähne, Schal oder anderes sichtbares Detail |
 | Sammelobjekt | Gold `#FFD45A` | Funkelnde Raute |
 | Aktives Portal | Türkis `#54E3D0` | Leuchtende Öffnung mit Pfeil |
+
+**Pultfarben für alle Welten.** Die Farbe der Befehlskacheln zeigt, woher die Kachel kommt und ob sie schon im Programm liegt. Alle Befehlsarten innerhalb eines Bereichs teilen dieselben Farben. Die Pultfarben bleiben beim Skinwechsel gleich.
+
+| Ort | Fläche | Symbol | Form |
+|---|---|---|---|
+| Befehlsleiste | Türkis `#81E6DA` | Petrol `#173244` | Erhaben mit drei Griffpunkten |
+| Belegte Register | Lavendel `#BDA9EF` | Indigo `#2F254D` | Flach mit schmaler Fassung |
+| Steuerleiste | Warmes Dunkelbraun `#5F4756` | Tasten gemäß P04 | Gemeinsamer Rahmen mit goldener Kante |
 
 Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den Zauberwald schlagen wir `#205564`, `#429472`, `#A5D96E` vor, für die Raumstation `#514873`, `#9186C2`, `#D8CEF1`. Ein späterer Wüstenhafen könnte rostrote Dächer und sandfarbene Wege bekommen. Der Kristall behält dort seine goldene Raute und hebt sich durch einen dunklen Rand vom Sand ab.
 
@@ -434,7 +448,9 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A41 | Mit zwei oder drei Funktionen von ganz oben zur letzten Funktion scrollen | Nur der mittlere Bereich verschiebt sich. Befehle, Steuertasten und Spielwelt bleiben fest. Alle Register lassen sich vollständig anzeigen. |
 | A42 | Einen Befehl von ganz oben bis in das letzte Register der untersten Funktion ziehen | Beim Erreichen des Scrollrands bewegt sich die Registerliste. Beim Loslassen landet die Kachel im gültigen Ziel. |
 | A43 | Treppenlicht innerhalb der ersten Funktion mit „Stop“ anhalten, „Schritt“, „Start“ und dann „Reset“ betätigen | Ein Befehl im Einzelschritt, danach Fortsetzung an der richtigen Stelle. „Reset“ stellt die Ausgangslage wieder her und bewahrt alle Kacheln. |
+| A44 | Vor, Sprung, beide Drehungen und einen Funktionsaufruf aus der oberen Leiste ablegen | Alle Quellen sind türkis. Jede erfolgreich abgelegte Kachel wird lavendelfarben. Das jeweilige Symbol bleibt gleich. |
+| A45 | Einen vollen Funktionskasten direkt unter die Befehlsleiste scrollen und in Graustufen prüfen | Die erhabenen Quellkacheln mit Griffpunkten, die flachen Register und der gemeinsame Rahmen der Steuerung bleiben erkennbar. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A43 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A45 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
 
 **Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.
