@@ -172,6 +172,7 @@ test.describe('Profilauswahl auf dem Handy', () => {
     await page.setViewportSize({ width: 568, height: 320 })
     await selector(page).tap()
     await expect(page.getByRole('listbox')).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('option', { name: 'Linus' })).toBeInViewport({ ratio: 1 })
     await selector(page).press('End')
     await expect(last).toBeInViewport({ ratio: 1 })
     await last.tap()

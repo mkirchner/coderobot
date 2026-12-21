@@ -32,7 +32,9 @@
   right: 0;
   min-width: 100%;
   width: min(94cqw - 32px, 12em);
-  max-height: min(44dvh, 12em);
+  max-height: min(55dvh, 12em);
+  padding-block: 2px;
+  scroll-padding-block: 2px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-margin-bottom: calc(12px + env(safe-area-inset-bottom));
