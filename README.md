@@ -4,6 +4,8 @@ Ein geplantes Browser-Rätselspiel mit programmierbarem Roboter in einer isometr
 
 **[Spielspezifikation 0.11 zum gemeinsamen Review](doc/spielspec.md)**
 
+Der [Implementierungsplan](doc/implementierungsplan.md) beschreibt den Weg vom gemeinsamen Review über das erste spielbare Level „Treppenlicht“ bis zur Offline-Version. Er ordnet alle 59 Abnahmefälle den Etappen zu.
+
 Der Entwurf beginnt mit neun Entscheidungen und endet mit konkreten Abnahmebeispielen. R7 bis R9 und die Standard-Spieloberfläche sind festgelegt. Die Levelauswahl ist der Startbildschirm. Der Roboter trägt in jeder Welt den gewählten Skin. Links stehen standardmäßig zwölf Hauptregister und vier Register für Funktion `{1}`. Pro Level sind Programmlänge, Anzahl der Funktionen und ihre jeweilige Länge einstellbar. Der Roboter springt eine Stufe hinauf, fällt ohne Schaden und kann mit einem U-Pfeil in einem Schritt um 180° wenden. Dieses Repository enthält derzeit nur Dokumentation.
 
 | Dokument | Inhalt |
