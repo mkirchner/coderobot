@@ -2,13 +2,13 @@
 
 ## Übergabe · Spielbare v0
 
-**Codebasis** · `main` bei `dabcf95`. [Roboter auf Kurs lokal starten](../README.md#lokal-starten). Die Browser-App bietet 16 frei wählbare Level in vier Kapiteln. M0 bis M3 sind für v0 umgesetzt. Der Spielablauf reicht von der Auswahl bis zum gespeicherten Erfolg. M4 liefert eine vereinfachte Lösungsprüfung.
+**Codebasis** · [Roboter auf Kurs lokal starten](../README.md#lokal-starten). Die Browser-App bietet 32 frei wählbare Level in acht Kapiteln. M0 bis M3 sind für v0 umgesetzt. Der Spielablauf reicht von der Auswahl bis zum gespeicherten Erfolg. M4 liefert eine vereinfachte Lösungsprüfung.
 
 **Entscheidungen** · Es bleibt bei einem Spielmodus mit Registergrenzen je Bereich. Ein zusätzliches Knobelbudget ist zurückgestellt. Das aktive Portal beendet den Lauf sofort. Die Lizenzwahl bleibt bis vor der Veröffentlichung offen. Es gelten die [Spielspezifikation 0.12](spielspec.md) und die [Stilreferenz](stil.md).
 
 **Nächster Schritt** · Für M5 zuerst einen statischen Werkstattentwurf mit Zeichenwerkzeugen, Kameramodus, Probespiel und Prüfbericht besprechen. Danach eine eigene Treppe bauen und mit dem vorhandenen Prüfer testen. Parallel kann der Spieltest mit Kindern aus M6 beginnen.
 
-**Letzter bestätigter Teststand** · Zuletzt bestanden 123 Tests mit Vitest und 11 Browserabläufe mit Playwright in Chromium. Safari wurde noch nicht direkt geprüft. Die Tabelle am Ende ordnet alle 62 Abnahmefälle den Etappen zu. Eine vollständige Abnahme steht aus.
+**Früherer Teststand** · Bei `dabcf95` mit 16 Leveln bestanden 123 Tests mit Vitest und 11 Browserabläufe mit Playwright in Chromium. Für den aktuellen Stand führt `npm run check` Build und Tests aus. Eine vollständige Geräteabnahme einschließlich Safari steht aus.
 
 ## Stand und Reihenfolge
 
@@ -20,7 +20,7 @@
 | M3 · Bedienung und Spielstände | Kampagne nutzbar | Mehrere Funktionen, Tempo, Barrierefreiheit und Wiederherstellung prüfen |
 | M4 · Einfacher Prüfer | Eine Lösung für jedes Kampagnenlevel nachspielbar | In M5 nur aktuelle Prüfberichte anzeigen |
 | M5 · Werkstatt | Offen, als Nächstes beginnen | Entwurf, Editor und Probespiel mit M1 bis M4 |
-| M6 · Lernkurve | 16 Aufgaben vorhanden | Mit Kindern erproben und Rückmeldungen auswerten |
+| M6 · Lernkurve | 16 Einstiegsaufgaben und 16 mittelschwere Rätsel | Mit Kindern erproben und Rückmeldungen auswerten |
 | Formale Prüfung | Offen | Mindestkosten, Eindeutigkeit und Funktionsbedarf für M5 und M7 nachweisen |
 | M7 · Generator | Offen | Nach Ausbau des Prüfers zuerst das Profil „Einfach“ umsetzen |
 | M8 · Offlinebetrieb und Freigabe | Offen | Offlinebetrieb, Geräteabnahme und Lizenzen abschließen |
@@ -47,7 +47,7 @@ Im [Spiel](../src/app/Game.tsx) lassen sich Befehle setzen, ändern und als Funk
 
 ## M3 · Bedienung, Menüs und Spielstände
 
-Die [Levelauswahl](../src/menus/Menus.tsx) zeigt Vorschau und Fortschritt. Die [Profilverwaltung](../src/menus/ProfileSettings.tsx) erlaubt den Wechsel zwischen lokalen Profilen und die Wahl aus acht Avataren. Die [IndexedDB](../src/app/storage.ts) speichert Welt, Roboter, Tempo, Ton, letzte Levelauswahl, Programme und Lösungsstatus je Profil. Robo übernimmt bisherige Daten. Löschen und Zurücksetzen erfordern eine Bestätigung. Bei Speicherfehlern bietet die App einen Sicherungsdownload an. Der Import dieser Sicherung fehlt.
+In der [Levelauswahl](../src/menus/Menus.tsx) scrollen die Kapitel unabhängig von der Vorschau. Ein grünes Häkchen kennzeichnet jedes gelöste Level. Die [Profilverwaltung](../src/menus/ProfileSettings.tsx) zeigt die lokalen Profile mit Avatar und Namen in einer eigenen Liste. Für jedes Profil stehen acht Avatare zur Wahl. Die [IndexedDB](../src/app/storage.ts) speichert Welt, Roboter, Tempo, Ton, letzte Levelauswahl, Programme und Lösungsstatus je Profil. Robo übernimmt bisherige Daten. Löschen und Zurücksetzen erfordern eine Bestätigung. Bei Speicherfehlern bietet die App einen Sicherungsdownload an. Der Import dieser Sicherung fehlt.
 
 **Belegt** · Die [Pulttests im Browser](../src/pult/pult.e2e.ts) umfassen Tastatur, Touch, Funktionswahl, Rückgängig und Wiederholen. Die [Spieltests](../src/app/play.e2e.ts) prüfen unter anderem Entwurf, Fortschritt, Tempo und Ton nach dem Neuladen.
 
@@ -57,7 +57,7 @@ Die [Levelauswahl](../src/menus/Menus.tsx) zeigt Vorschau und Fortschritt. Die [
 
 „Level prüfen“ startet die [Schnellprüfung](../src/solver/README.md) im Web Worker. Sie prüft gerichtete Erreichbarkeit, sucht eine gemeinsame Route über alle Kristalle und spielt das gefundene Programm im Regelkern nach. Abbruch, Suchlimit oder eine erste Route, die sich nicht in die Register einpassen lässt, ergeben „ungeklärt“.
 
-**Belegt** · Die [Prüfertests](../src/solver/verify.test.ts) suchen für alle 16 Aufgaben ohne Lösungshinweis ein Programm und spielen es nach. Sie unterscheiden ein unerreichbares Portal (A04) von einzeln erreichbaren Zielen ohne gemeinsame Route (A24). Der [Worker-Test](../src/solver/worker.e2e.ts) prüft den Abbruch in Chromium.
+**Belegt** · Die [Prüfertests](../src/solver/verify.test.ts) suchen für alle 32 Aufgaben ohne Lösungshinweis ein Programm und spielen es nach. Sie unterscheiden ein unerreichbares Portal (A04) von einzeln erreichbaren Zielen ohne gemeinsame Route (A24). Der [Worker-Test](../src/solver/worker.e2e.ts) prüft den Abbruch in Chromium.
 
 **Grenze** · Die gemeldeten Kosten gelten für die gefundene Lösung. Mindestkosten, Eindeutigkeit und die Notwendigkeit einer Funktion bleiben offen. Für den Editor und das Probespielen genügt M4.
 
@@ -72,7 +72,7 @@ Die [Levelauswahl](../src/menus/Menus.tsx) zeigt Vorschau und Fortschritt. Die [
 
 ## M6 · Lernkurve
 
-Die [16 Aufgaben](../src/menus/levels.ts) besitzen stabile IDs. Die [Referenzprogramme](../src/menus/levels.test.ts) lösen die ersten drei Kapitel ohne Funktionen in höchstens zwölf Grundbefehlen. Kapitel vier führt von einer ausgeschriebenen Treppe zu wiederholten Aufrufen.
+Die [32 Aufgaben](../src/menus/levels.ts) besitzen stabile IDs. Die [Referenzprogramme](../src/menus/levels.test.ts) lösen die ersten drei Kapitel ohne Funktionen in höchstens zwölf Grundbefehlen. Kapitel vier führt von einer ausgeschriebenen Treppe zu wiederholten Aufrufen. In Kapitel fünf bis acht verbinden die Spielenden das Sammeln und Wenden mit Höhenwechseln und wiederkehrenden Wegstücken.
 
 **Offen** · Im Spieltest mit Kindern nach L05 beobachten, wie sie eine falsche Drehung korrigieren, ein aktives Portal erkennen und Plätze von Schritten unterscheiden. Beobachtungen je Level festhalten und die Reihenfolge bei Bedarf anpassen. Zusätzliche Knobelvarianten gehören derzeit nicht zur Abnahme.
 
@@ -107,18 +107,19 @@ Die [16 Aufgaben](../src/menus/levels.ts) besitzen stabile IDs. Die [Referenzpro
 
 **Freigabe** · Die Abnahmefälle aus Abschnitt 14, die Kampagnenberichte, die Generatorstichprobe und die manuellen Geräteprüfungen mit Ergebnis und getesteter Version festhalten. Offene Punkte als solche ausweisen.
 
-## Zuordnung der 62 Abnahmefälle
+## Zuordnung der Abnahmefälle
 
 Jede Kennung hat eine federführende Etappe. Frühere Teilprüfungen bleiben als Regressionstests erhalten. Die Tabelle trennt den ersten spielbaren Stand von späteren Vorhaben. Sie enthält keine Testergebnisse.
 
 | Etappe | Fälle aus [Abschnitt 14](spielspec.md#14--abnahmebeispiele-und-review) |
 |---|---|
 | M1 · Regeln | A06, A07, A09, A15, A20–A23, A28, A46, A47 |
-| M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51, A60–A62 |
-| M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59, A63 |
+| M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51, A60–A62, A66 |
+| M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59, A63–A65, A67–A68 |
 | M4 · Einfacher Prüfer | A04, A10, A24, A33 |
 | Später · Formale Prüfung und Budgets | A01–A03, A05, A08, A32 |
 | M5 · Werkstatt | A11, A13, A16, A19, A31, A34 |
+| M6 · Lernkurve | A69 |
 | M8 · Offlinebetrieb | A14 |
 
 Für M7 gelten zusätzlich die Stichproben zum Generator am Ende von Abschnitt 14. In M8 werden alle Fälle auf den jeweils relevanten Zielgeräten erneut geprüft.

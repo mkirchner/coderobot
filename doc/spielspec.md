@@ -10,7 +10,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald, auf der Raumstation und als Rob
 
 **Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält einen eigenen Roboter, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
-**Umfang 0.12.** Zuerst wird die Kampagne mit 16 direkt wählbaren Leveln spielbar. Es gibt einen Spielmodus. Nur die vorhandenen Register begrenzen die Programme. Auf dem aktiven Portal endet der Versuch sofort mit Erfolg. Der einfache Prüfer sucht eine nachspielbare Lösung. Werkstatt, Generator, zusätzlicher Knobelmodus und formale Nachweise sind spätere Ausbaustufen. Die [Stilreferenz](stil.md) und die Einstellungen mit Silber und mittlerem Tempo als Vorgaben gelten für die erste Fassung.
+**Umfang 0.12.** Die Kampagne umfasst 32 direkt wählbare Level in acht Kapiteln. Es gibt einen Spielmodus. Nur die vorhandenen Register begrenzen die Programme. Auf dem aktiven Portal endet der Versuch sofort mit Erfolg. Der einfache Prüfer sucht eine nachspielbare Lösung. Werkstatt, Generator, zusätzlicher Knobelmodus und formale Nachweise sind spätere Ausbaustufen. Die [Stilreferenz](stil.md) und die Einstellungen mit Silber und mittlerem Tempo als Vorgaben gelten für die erste Fassung.
 
 | ID | Regel | Begründung |
 |---|---|---|
@@ -122,23 +122,25 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ## 04 · Was die Spielenden sehen
 
-**U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Oben rechts stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Sie öffnen die Hilfe, die Einstellungen und die Profilauswahl. Auch auf dem Telefon bleiben alle drei Symbole in einer Zeile mit dem Logo.
+**U01 · Startbildschirm mit Levelauswahl.** Links lässt sich die Liste der acht Kapitel mit je vier Leveln vertikal scrollen. Die Vorschau und die grüne Spieltaste stehen rechts, auf schmalen Bildschirmen über der Liste. Beim Scrollen bleibt die gewählte Karte sichtbar. Oben rechts stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Sie öffnen die Hilfe, die Einstellungen und die Profilauswahl. Auch auf dem Telefon bleiben alle drei Symbole in einer Zeile mit dem Logo.
 
-![Startbildschirm mit Levelauswahl, Vorschau und Avatar.](bilder/start.png)
+![Vorschau von Level 20 mit drei Kristallen. Grüne Haken markieren die gelösten Level 01 bis 03 und 16. Der goldene Pfeil weist auf weitere Kapitel hin.](bilder/start.png)
 
 - **Erster Besuch.** Level 01 ist ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
-- **Rückkehr.** Die letzte Levelauswahl bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
+- **Rückkehr.** Das zuletzt gewählte Level bleibt mit seiner Kapitelüberschrift sichtbar. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
 - **Navigation.** Ein Tipp auf das Raster mit der Levelnummer führt direkt zur Levelauswahl. Escape hat dieselbe Wirkung. Ist ein Dialog oder die Funktionswahl offen, schließt Escape nur das oberste Fenster.
 
-**U07 · Fortschritt in der Levelauswahl.** Ein Zähler zeigt, wie viele der 16 Level das aktive Profil gelöst hat. Ein grünes Häkchen an einer Nummer bedeutet „gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
+**U07 · Fortschritt in der Levelauswahl.** Die Liste beginnt direkt mit dem ersten Kapitel. Die Titelleiste „Levelauswahl“ und der Gesamtzähler entfallen. Ein grünes Häkchen an der Nummer zeigt, dass das aktive Profil dieses Level gelöst hat. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
 
-Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Auswahl und Lösungsstatus.
+Die Pfeiltasten wechseln zwischen den Nummern. Pos1 wählt Level 01, Ende wählt Level 32. Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Auswahl und Lösungsstatus.
 
-**U08 · Persönliche Einstellungen.** Die Liste „Profil“ wechselt zum gewählten Spielstand. „+ Neu“ legt unter einem freien Namen ein Profil mit den Vorgaben an und wählt es aus. Ein Profilwechsel öffnet im Spiel das zuletzt gewählte Level dieses Profils mit dem Roboter am Start. Die Bearbeitungshistorie beginnt neu.
+**U08 · Persönliche Einstellungen.** Die Taste „Profil“ zeigt Avatar und Namen des aktiven Profils. Sie öffnet eine Liste im Pixelstil des Spiels. Jede Zeile zeigt Avatar und Namen eines lokalen Profils. Die Pfeiltasten markieren einen Eintrag. Ein Tipp auf die Zeile oder eine Bestätigung mit Eingabe oder Leertaste lädt den Spielstand. Escape schließt nur die Liste und lässt das Profil unverändert.
+
+„+ Neu“ legt unter einem freien Namen ein Profil mit den Vorgaben an und wählt es aus. Ein Profilwechsel öffnet im Spiel das zuletzt gewählte Level dieses Profils mit dem Roboter am Start. Die Bearbeitungshistorie beginnt neu.
 
 „Zurücksetzen“ verwirft nach Bestätigung Programme, Erfolge, Levelauswahl und Einstellungen des aktiven Profils. Name und Avatar bleiben erhalten. Das Spiel beginnt wieder mit Level 01 und dem ersten Hinweis. „Löschen“ entfernt nach Bestätigung das aktive Profil mitsamt allen Daten und wählt das erste verbleibende Profil aus. Das letzte Profil lässt sich nur zurücksetzen.
 
-![Profil Robo, acht Avatare, Zauberwald, Raumstation und Robo-Santa, derselbe Roboter in Silber und Regenbogen, Spieltempo Mittel und Ton an.](bilder/einstellungen.png)
+![Geöffnete Profilliste mit Avatar und Namen für Robo, Mia und Alex. Der grüne Haken zeigt, dass Robo aktiv ist.](bilder/einstellungen.png)
 
 | Auswahl | Vorgabe | Verhalten |
 |---|---|---|
@@ -149,7 +151,7 @@ Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. S
 | Spieltempo | Mittel | Langsam, Mittel oder Schnell. Das Tempo steuert die Befehlsausführung und die dazugehörige Bewegung nach P04. |
 | Ton | An | Schaltet sämtliche Spielgeräusche um. Ausschalten beendet laufende Klänge sofort. |
 
-Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und Escape führen zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Die Einstellungen verändern weder Levelgrenzen noch Prüfberichte. Programmlänge und Funktionen sind in der Leveldatei festgelegt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
+Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. Bei geschlossener Profilliste führen „Zurück“ und Escape zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Die Einstellungen verändern weder Levelgrenzen noch Prüfberichte. Programmlänge und Funktionen sind in der Leveldatei festgelegt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
 
 **U02 · Standard-Spieloberfläche.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Im Pult gibt es drei Bereiche ohne sichtbare Überschriften. Geschlossene Rahmen gruppieren die Kacheln. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
 
@@ -210,20 +212,24 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 ## 05 · Level und Lernkurve
 
-**L01 · Startumfang.** Vorgesehen sind 16 eigene, von Hand kuratierte Aufgaben in vier Kapiteln. Jedes Kapitel beginnt mit einer neuen Idee, bietet zwei Übungen und endet mit einer Kombination. Alle Aufgaben sind direkt anwählbar. Die Reihenfolge ist eine Empfehlung.
+**L01 · Kampagne.** Alle 32 Aufgaben sind direkt anwählbar. Die Reihenfolge ist eine Empfehlung. Die ersten vier Kapitel führen die Befehle und Funktionen ein. Die vier folgenden Kapitel kombinieren das Gelernte in 16 mittelschweren Rätseln.
 
-| Kapitel | Vier Aufgaben in Reihenfolge | Lernziel |
-|---|---|---|
-| 1 · Erste Schritte | Geradeaus, erster Kristall, Linkskurve, Rechtskurve | Programmieren und Beobachten unterscheiden. |
-| 2 · Orientierung | Wende nach Süden, erster Sprung, sicherer Fall, Rückweg um die Steilkante | Die Blickrichtung der Figur und die Höhe des nächsten Felds gemeinsam beachten. |
-| 3 · Umwege | Portal überqueren, Reihenfolge wählen, Kreuzung erneut besuchen, knapper Weg | Verstehen, dass der kürzeste Weg zum Portal nicht immer genügt. |
-| 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, drei Stufen überwinden | Ein Muster erkennen und als Funktion nutzen. |
+| Kapitel | Level | Vier Aufgaben in Reihenfolge | Lernziel |
+|---|---|---|---|
+| Erste Schritte | 01–04 | Geradeaus, erster Kristall, Linkskurve, Rechtskurve | Programmieren und Beobachten unterscheiden. |
+| Orientierung | 05–08 | Wende nach Süden, erster Sprung, sicherer Fall, Rückweg um die Steilkante | Die Blickrichtung der Figur und die Höhe des nächsten Felds gemeinsam beachten. |
+| Umwege | 09–12 | Portal überqueren, Reihenfolge wählen, Kreuzung erneut besuchen, knapper Weg | Verstehen, dass der kürzeste Weg zum Portal nicht immer genügt. |
+| Muster | 13–16 | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, drei Stufen überwinden | Ein Muster erkennen und als Funktion nutzen. |
+| Rückwege | 17–20 | Hinter dem Portal sammeln, vor dem Abstieg wenden, zwei Seitenarme besuchen, drei Wege vom Mittelpunkt aus erkunden | Nach jeder Wende die neue Blickrichtung für den Rückweg einplanen. |
+| Höhenwege | 21–24 | Vorsprung besuchen, Mulde durchqueren, Hochweg finden, zwei Anstiege verbinden | Vor einem tiefen Fall prüfen, welche Kristalle danach noch erreichbar sind. |
+| Runden | 25–28 | Rundkurs, Spirale, Schlangenweg, Acht | Dieselbe Befehlsfolge aus verschiedenen Richtungen aufrufen. |
+| Finale | 29–32 | Vier Seitenarme besuchen, über den Kamm steigen, hinter dem Portal wenden, eine Gipfelrunde drehen | Wiederholte Wegstücke in eine Funktion legen und die übrigen Drehungen und Höhenwechsel im Hauptprogramm planen. |
 
-**L02 · Spielen.** Jedes Level startet mit den in der Leveldatei festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. Spätere Level dürfen auch mehrere Funktionen anbieten. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
+**L02 · Spielen.** Jedes Level startet mit den in der Leveldatei festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. In Level 17 führt „Sprung, Wende, Vor“ zu einem Kristall und wieder vom Absatz herunter. Am zweiten Absatz kann der Roboter dieselbe Funktion erneut ausführen. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
 
 **L03 · Zurückgestellt.** Für eine spätere Variante könnte ein zusätzliches Gesamtbudget Anreize zum Kürzen des Programms schaffen. Die Felder dafür bleiben im Austauschformat. Die aktuelle Oberfläche bietet weder Moduswahl noch Budgetanzeige.
 
-**L04 · Fortschritt.** Die Levelauswahl zeigt den Fortschritt nach U07. Für jedes Level bleiben Entwurf und Lösungsstatus erhalten. Eine erneute Lösung zählt nicht doppelt. Es gibt keine Rangliste.
+**L04 · Fortschritt.** Die Levelauswahl zeigt den Fortschritt nach U07. Für jedes Profil speichert das Spiel den letzten Entwurf und den Lösungsstatus jedes Levels. Das Häkchen bleibt auch nach einem weiteren Versuch erhalten. Es gibt keine Rangliste.
 
 **L05 · Ausprobieren mit Kindern.** Im Review mit Testspielenden beobachten wir, ob sie nach einer falschen Drehung die Ursache finden, ob sie erkennen, wann das Portal aktiv ist, und ob sie den Unterschied zwischen Plätzen und Schritten erklären können. Die formale Prüfung beantwortet diese Fragen nicht.
 
@@ -245,7 +251,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 ## 07 · Pixelwelten und Darstellung
 
-**W01 · Eine Bildsprache für viele Welten.** Alle 16 Level sind in jeder Welt spielbar. Die Standardansicht zeigt den silbernen Roboter im Zauberwald. Beide Lackierungen lassen sich mit der Weihnachtsmütze kombinieren. Die Welt bestimmt die Ausstattung der Figur und das Aussehen der Felder.
+**W01 · Eine Bildsprache für viele Welten.** Alle 32 Level sind in jeder Welt spielbar. Die Standardansicht zeigt den silbernen Roboter im Zauberwald. Beide Lackierungen lassen sich mit der Weihnachtsmütze kombinieren. Die Welt bestimmt die Ausstattung der Figur und das Aussehen der Felder.
 
 | Rolle | Raumstation | Zauberwald | Robo-Santa |
 |---|---|---|---|
@@ -469,7 +475,7 @@ Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des 
 
 ## 14 · Abnahmebeispiele und Review
 
-Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fälle aus M1 bis M4 nach [Implementierungsplan](implementierungsplan.md). Vergleiche von Eindeutigkeit und Budgets sind für die spätere formale Prüfung reserviert. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
+Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fälle aus M1 bis M4 und der Kampagnentest A69 aus M6 nach [Implementierungsplan](implementierungsplan.md). Vergleiche von Eindeutigkeit und Budgets sind für die spätere formale Prüfung reserviert. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
 
 | ID | Eingabe oder Handlung | Erwartung |
 |---|---|---|
@@ -525,7 +531,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A50 | Bei zwei Funktionen eine vorhandene `{2}` markieren und mit Umschalt+Klick auf ein anderes Hauptregister verschieben | Die Nummer bleibt erhalten. Es öffnet sich kein Popup. |
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
 | A52 | Erster Besuch, dann Level 16 antippen | Zunächst ist 01 gewählt. Die Vorschau wechselt auf Level 16 mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
-| A53 | Gelöstes Level wählen, ein anderes öffnen und zum ersten zurückkehren | Lösungsmarkierung und Entwurf bleiben erhalten. Jede Nummer zählt höchstens einmal. |
+| A53 | Gelöstes Level wählen, ein anderes öffnen und zum ersten zurückkehren | Das grüne Häkchen bleibt neben der gewählten Nummer sichtbar. Der Entwurf bleibt erhalten. |
 | A54 | Aus einem laufenden Versuch über das Zahnrad zu den Einstellungen gehen. Mit Regenbogen zur Raumstation wechseln, dort Silber wählen und zurückkehren. | Beim Weltwechsel bleibt Regenbogen aktiv. Beim Skinwechsel bleibt die Raumstation sichtbar. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
 | A55 | „Schnell“ und Ton aus wählen, dann neu laden und „Schritt“ betätigen | Beide Einstellungen bleiben erhalten. Genau ein Grundbefehl läuft ohne Ton. |
 | A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
@@ -534,12 +540,15 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Die sechs Gruppen umfassen Profil, Avatar, Spielwelt, Roboter-Skin, Spieltempo und Ton. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
 | A60 | Leeres Hauptprogramm öffnen, dreimal „Vor“ und dann Hauptregister 09 antippen | Goldener Rand zuerst auf 01, nach jedem Tipp ein Feld weiter bis 04. Auch nach Wahl von 09 bleibt er auf 04. Das Programm lautet `FFF`. |
 | A61 | Level 16 und Level 08 in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Level 16 quer zum Weg von Osten, in Level 08 quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
-| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe, ohne Vorauswahl oder eingeblendete Beschriftung. „Weiter“ ist im letzten Level deaktiviert. „Noch einmal“ erhält das Programm. |
+| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe, ohne Vorauswahl oder eingeblendete Beschriftung. „Weiter“ führt von Level 16 zu Level 17. „Noch einmal“ erhält das Programm. |
 | A63 | In Level 02 „Vor“ eingeben. Prüfung, Hilfe, Einstellungen und Profilauswahl jeweils direkt öffnen und mit Escape schließen. Über die Levelnummer zurückkehren, weiterspielen und Escape drücken. | Nach jedem Dialog bleibt das Spiel offen. Levelnummer und Escape im Spiel führen direkt zur Auswahl mit markierter 02. „Weiterspielen“ erhält den Befehl. |
 | A64 | Mit einem alten Spielstand starten, ein zweites Profil anlegen, einen Avatar wählen und neu laden. | Robo behält alle früheren Daten. Das neue Profil bleibt ausgewählt und hat eigene Programme, Erfolge und Einstellungen. |
 | A65 | Ein Profil zurücksetzen und anschließend löschen. Beide Vorgänge zuerst abbrechen. | Abbrechen erhält alle Daten. Nach dem Zurücksetzen bleiben Name und Avatar. Nach dem Löschen ist das Profil entfernt. Andere Profile bleiben unverändert. |
 | A66 | In Robo-Santa Level 09 mit `FF` und dann mit `FFFUF` spielen. Nach dem Einsammeln die Welt wechseln und zurückkehren. | Zuerst fehlt das Geschenk. Beim zweiten Versuch leuchtet nach dem dritten Schritt die Tür. Der Sammelstand bleibt erhalten. Die Erfolgstafel zeigt 1 Geschenk und 5 Schritte. |
+| A67 | In der Levelauswahl bis zum letzten Kapitel scrollen, Level 32 öffnen und zur Auswahl zurückkehren. Mit Pos1 und Ende zwischen dem ersten und letzten Level wechseln. | Nur die Kapitel scrollen. Die gewählte Nummer ist bei der Rückkehr sichtbar. Die Liste enthält weder Titelleiste noch Gesamtzähler. |
+| A68 | Mit zwei Profilen die Liste öffnen, per Pfeiltaste das andere Profil markieren und Escape drücken. Erneut öffnen und die Wahl mit Eingabe bestätigen. | Beide Einträge zeigen Avatar und Namen. Beim Markieren bleibt der Haken am aktiven Profil. Escape lässt die Einstellungen offen. Erst nach Bestätigung wechseln Spielstand und Haken. |
+| A69 | Für Level 17 bis 32 jeweils ein gültiges Programm ausführen und die Schnellprüfung ohne Hinweis starten. | Jede Aufgabe lässt sich mit den vorgesehenen Registern lösen. Der Prüfer findet eine nachspielbare Lösung. Nach Level 32 ist „Weiter“ inaktiv. |
 
-**Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
+**Spielbarer Stand.** Alle 32 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 
 **Spätere Freigabe.** Nach Ausbau der Werkstatt, der formalen Prüfung und des Generators werden auch die dafür vorgesehenen Fälle geprüft. Für den Generator sind je Profil 100 feste Startwerte vorgesehen. Ziel sind mindestens 95 gültige Aufgaben pro Profil. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.

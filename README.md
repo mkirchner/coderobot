@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-Ein Browser-Rätselspiel mit 16 frei wählbaren Aufgaben. Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Die Levelauswahl ist der Startbildschirm. Du kannst direkt mit **Level 01** beginnen oder in **Level 16** die Funktionen ausprobieren.
+Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Alle **32 Level** sind im Browser frei wählbar. In den ersten 16 Leveln lernst du die Befehle und Funktionen kennen. Ab Level 17 kombinierst du sie in 16 mittelschweren Rätseln.
 
 [Im Browser spielen](https://mkirchner.github.io/coderobot/)
 
@@ -17,11 +17,11 @@ npm run dev
 
 ## Spielen
 
-1. Wähle eine Nummer und drücke **Losspielen**. Die Vorschau zeigt Karte und Kristallzahl. Oben rechts findest du Hilfe, Einstellungen und deinen Avatar.
+1. Wähle auf dem [Startbildschirm](doc/bilder/start.png) eine Nummer. In der Liste kannst du durch alle acht Kapitel scrollen. Gelöste Level erkennst du am grünen Häkchen. Die Vorschau zeigt Karte und Kristallzahl. Drücke **Losspielen**.
 2. Tippe oben auf die Befehlskacheln. Jeder Tipp schreibt einen Befehl in das goldumrandete Register. Der Cursor rückt von selbst weiter. Für Level 01 genügt es, dreimal auf **Vor** zu tippen.
 3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
 4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zeigt neben dem Diamanten die gesammelten Kristalle und neben den Fußspuren die ausgeführten Schritte. Übrige Befehle werden übersprungen.
-5. Auf der Erfolgstafel ist keine Aktion vorausgewählt. Mit Tab erreichst du die Symboltasten. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 16 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
+5. Auf der Erfolgstafel ist keine Aktion vorausgewählt. Mit Tab erreichst du die Symboltasten. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 32 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
 6. Tippe auf die Levelnummer, um direkt zur Levelauswahl zurückzukehren. Escape führt ebenfalls dorthin, wenn kein Dialog offen ist. Die Lupe mit Haken startet **Level prüfen**. Das Fragezeichen öffnet die Hilfe, das Zahnrad die Einstellungen und der Avatar die Profilauswahl.
 7. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her. Die ganze Karte bleibt im Bild. Der Maßstab passt sich automatisch an die Fenstergröße an.
 
@@ -40,13 +40,15 @@ Tippe auf Platz 01 der Funktion `{1}` und dann oben auf **Links**, **Sprung**, *
 
 Wähle unter **Einstellungen → Spielwelt** die Weihnachtswelt **[Robo-Santa](doc/bilder/robo-santa.png)**. Mit roter Mütze und Sack sammelst du Geschenke ein und bringst sie zur Haustür mit dem Mistelzweig. Sind alle Päckchen im Sack, leuchtet das Fenster und auf der Tür erscheint ein Pfeil. In Level 01 ist der Sack schon gepackt.
 
-Dein Profil merkt sich die Welt und die Lackierung getrennt. Alle 16 Level, deine Programme und deine Erfolge bleiben beim Wechsel erhalten.
+Dein Profil merkt sich die Welt und die Lackierung getrennt. Alle 32 Level, deine Programme und deine Erfolge bleiben beim Wechsel erhalten.
 
 ## Profile und Spielstand
 
 Beim ersten Start bekommst du das Profil **Robo**. Wenn du schon gespielt hast, übernimmt Robo deinen bisherigen Spielstand und deine Einstellungen.
 
-Tippe oben rechts auf den Avatar, um in den [Einstellungen](doc/bilder/einstellungen.png) ein Profil auszuwählen. Mit **+ Neu** legst du ein eigenes Profil an. Wähle dafür einen freien Namen und anschließend eines von acht Bildern. Das Spiel merkt sich, wer zuletzt gespielt hat.
+Tippe oben rechts auf den Avatar und dann in den [Einstellungen](doc/bilder/einstellungen.png) auf den Profilnamen. Die Liste zeigt zu jedem Namen den passenden Avatar. Wähle dein Profil, um deinen Spielstand zu laden.
+
+Mit **+ Neu** legst du ein eigenes Profil an. Wähle dafür einen freien Namen und anschließend eines von acht Bildern. Das Spiel merkt sich, wer zuletzt gespielt hat.
 
 **Zurücksetzen** in den Einstellungen löscht nach deiner Bestätigung alle Programme und Erfolge des aktiven Profils. Du beginnst wieder bei Level 01 mit den ursprünglichen Einstellungen. Name und Avatar bleiben erhalten. **Löschen** entfernt nach Bestätigung das ganze Profil. Mindestens ein Profil bleibt bestehen.
 
