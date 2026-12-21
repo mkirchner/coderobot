@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.3 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.4 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
@@ -22,7 +22,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 | R6 | Lokale Spielstände, Export als Datei, kein Konto. | Funktioniert offline. Gerätewechsel erfolgt von Hand. |
 | R7 ✓ | Eine Stufe hinauf mit „Sprung“. Mit „Vor“ fällt der Roboter gefahrlos auf tiefer gelegene Felder. | Tiefe Absätze können den direkten Rückweg versperren. |
 | R8 ✓ | Isometrische Ansicht mit horizontaler Drehung und fester Neigung. | Gleich große Felder erleichtern das Zählen und Planen. |
-| R9 ✓ | Links zwölf Hauptregister und vier Register für Funktion A. Befehle werden hineingezogen. | Jeder Aufruf von A belegt ein Hauptregister. |
+| R9 ✓ | Links ein Programmierpult zum Ziehen der Kacheln. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion A mit vier Plätzen. |
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
@@ -40,7 +40,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 | S · Sprung | Eine Stufe hinaufspringen | Auf das genau eine Stufe höhere Feld direkt voraus springen. |
 | L · Links | Linksdrehung | Auf dem Feld um 90° gegen den Uhrzeigersinn drehen. |
 | R · Rechts | Rechtsdrehung | Auf dem Feld um 90° im Uhrzeigersinn drehen. |
-| A · Funktion | Aufrufen | Die Befehle in A ausführen und danach im Hauptprogramm fortfahren. |
+| A, B, C · Funktion | Aufrufen | Die gewählte Funktion ausführen und im nächsten Hauptregister fortfahren. |
 
 **S03 · Höhenwechsel und Kollisionen.** Zuerst prüft das Spiel das Feld unmittelbar vor der Figur. Kartenrand und gesperrte Felder stoppen beide Bewegungsbefehle. Der Roboter kann kein Feld überspringen. Für ein begehbares Nachbarfeld entscheidet die Höhe.
 
@@ -57,28 +57,38 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 
 **S04 · Sammeln.** Beim Betreten eines Kristallfelds wird dieser einmal automatisch eingesammelt. Die Anzeige nennt gesammelte und benötigte Anzahl. Alle Kristalle dürfen in beliebiger Reihenfolge besucht werden. Der letzte Kristall aktiviert das Portal. Bei null Kristallen ist es von Beginn an aktiv.
 
-**S05 · Erfolg.** Der erste Schritt auf das aktive Portal muss der letzte ausführbare Schritt des Programms sein. Sind noch Befehle übrig, stoppt der Versuch mit „Du bist schon da. Entferne die übrigen Befehle.“ Die Oberfläche bietet an, einen überflüssigen Rest im Hauptprogramm zu entfernen. Wenn dadurch A ungenutzt bleibt, entfernt sie mit derselben rückgängig zu machenden Änderung auch dessen Definition. Innerhalb von A markiert sie den Rest, ohne die Funktion zu verändern.
+**S05 · Erfolg.** Der erste Schritt auf das aktive Portal muss der letzte ausführbare Schritt des Programms sein. Sind noch Befehle übrig, stoppt der Versuch mit „Du bist schon da. Entferne die übrigen Befehle.“ Die Oberfläche bietet an, einen überflüssigen Rest im Hauptprogramm zu entfernen. Dabei entfernt sie in derselben rückgängig zu machenden Änderung auch die Definitionen der dadurch ungenutzten Funktionen. Innerhalb einer Funktion markiert sie den Rest, ohne die Funktion zu verändern.
 
 **S06 · Ende.** Läuft das Programm vorher aus, bleibt der Roboter sichtbar stehen. Auf dem inaktiven Portal lautet der Hinweis „Sammle erst alle Kristalle.“ Sonst lautet er „Dein Programm ist zu Ende. Wie geht es weiter?“ Keine Leben, Zeitlimits oder Punktabzüge.
 
 ## 03 · Programmieren und Ausführen
 
-**P01 · Programm zusammenziehen.** Links stehen zwölf Register für das Hauptprogramm in drei Zeilen zu vier Feldern. Die Ausführung läuft von links nach rechts und dann in der nächsten Zeile weiter. Darunter folgen die vier Register der Funktion A in einer Zeile. Die Befehlsleiste enthält beliebig oft verwendbare Kacheln für Vor, Sprung, Links, Rechts und den Aufruf A. Die Karten bleiben an der Quelle liegen.
+**P01 · Programm zusammenziehen.** Links stehen standardmäßig zwölf Hauptregister in drei Zeilen zu vier Feldern. Die Ausführung läuft von links nach rechts und dann in der nächsten Zeile weiter. Darunter folgen die Register der Funktionen, im Standardfall vier für A. Die Befehlsleiste enthält beliebig oft verwendbare Kacheln für Vor, Sprung, Links, Rechts und je eine Aufrufkachel pro eingerichteter Funktion. Die Karten bleiben an der Quelle liegen.
 
 - **Einfügen.** Eine Kachel mit Finger oder Maus auf ein Register ziehen. Eine Vorschau markiert die Einfügestelle und zeigt, welche Karten nach rechts oder in die nächste Zeile rücken. Auf einem belegten Register wird vor der vorhandenen Karte eingefügt. Ein freies Feld hängt die Karte an den belegten Teil an. So bleiben keine Lücken.
-- **Umordnen.** Eine bereits platzierte Karte lässt sich innerhalb des Programms oder zwischen Hauptprogramm und A verschieben. Die übrigen Karten rücken auf. Das Loslassen außerhalb eines gültigen Ziels bricht ab und bewahrt den bisherigen Stand.
+- **Umordnen.** Eine bereits platzierte Karte lässt sich innerhalb des Programms oder zwischen Hauptprogramm und Funktionen verschieben. Die übrigen Karten rücken auf. Das Loslassen außerhalb eines gültigen Ziels bricht ab und bewahrt den bisherigen Stand.
 - **Korrigieren.** Eine angewählte Karte lässt sich ersetzen oder löschen. Auch bei voller Reihe kann man noch umordnen und ersetzen. Ein zusätzlicher Befehl wird abgewiesen, ohne eine Karte zu verdrängen. Ungültige Ziele zeigen ein Sperrsymbol mit Begründung.
 - **Alternativen.** Antippen einer Kachel und danach des Ziels führt dieselbe Aktion aus. Per Tastatur wählt man mit den Pfeiltasten, bestätigt mit Eingabe und bricht mit Escape ab. Verschieben oder Einfügen zählt als eine Änderung. Rückgängig und Wiederholen umfassen mindestens 50 Änderungen pro Aufgabe. „Alles löschen“ ist rückgängig zu machen.
 
-**P02 · Funktion A.** Alle zwölf Hauptregister können jeweils einen Grundbefehl oder einen Aufruf A enthalten. In den vier Funktionsregistern sind nur F, S, L und R zulässig. Die eine Definition gilt für alle Aufrufe. Bei einem Aufruf führt der Roboter die belegten Register von A der Reihe nach aus. Position, Höhe, Blickrichtung und Sammelstand bleiben beim Wechsel erhalten. Danach fährt er mit dem nächsten Hauptregister fort. Ein Aufruf einer leeren Funktion ist ungültig. Eine ungenutzte Definition bleibt als Entwurf sichtbar und muss vor dem Start entfernt oder aufgerufen werden. A kann sich nicht selbst aufrufen.
+**P02 · Funktionen.** Jedes Hauptregister nimmt einen Grundbefehl oder einen der verfügbaren Aufrufe auf. Funktionsregister erlauben nur F, S, L und R. Damit sind weder verschachtelte Aufrufe noch Rekursion möglich. Bei jedem Aufruf führt der Roboter die belegten Register der gewählten Funktion der Reihe nach aus. Position, Höhe, Blickrichtung und Sammelstand bleiben beim Wechsel erhalten. Danach fährt er mit dem nächsten Hauptregister fort.
 
-**P03 · Platz und Laufzeit.** Die Grenzen gelten separat. Freie Funktionsregister lassen sich nicht für zusätzliche Hauptbefehle nutzen oder umgekehrt. Die Oberfläche zeigt beide Belegungen getrennt. Beim Ziehen ändern sich die Zähler erst beim Ablegen. Die Vorschau darf vorübergehend einen eigenen Hinweis zeigen.
+Leere, unbenutzte Funktionen sind erlaubt. Aufrufe leerer Funktionen und belegte Funktionen ohne Aufruf dürfen im Entwurf stehen. Vor dem Start markiert das Pult diese Stellen und erklärt, was zu ändern ist.
 
-Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Die Definition von A zählt nur einmal. Nur beim Knobeln kann eine Zusatzaufgabe diese Summe weiter begrenzen. Auch dann bleiben alle 12 + 4 Register sichtbar. Eine volle Funktion mit zwölf Aufrufen kann bis zu 48 Einzelbefehle ausführen. Ein Aufruf erzeugt selbst keinen zusätzlichen Bewegungsschritt.
+**P03 · Platz und Laufzeit.** Pro Level legt die Werkstatt drei Größen fest. Die Standardwerte entsprechen der Abbildung in Abschnitt 04. Die folgenden Grenzen sind ein Vorschlag für die erste Version.
+
+| Einstellung | Standard | Vorgeschlagener Bereich |
+|---|---|---|
+| Länge des Hauptprogramms | 12 | 1 bis 24 Register |
+| Anzahl der Funktionen | 1 | 0 bis 3 Funktionen, A bis C |
+| Länge je Funktion | 4 | 1 bis 8 Register, je Funktion separat einstellbar |
+
+Freie Register sind nicht zwischen den Bereichen übertragbar. Die Oberfläche zeigt die Belegung jedes Bereichs getrennt. Beim Ziehen ändern sich die Zähler erst beim Ablegen.
+
+Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Jede Funktionsdefinition zählt einmal. Nur beim Knobeln kann eine Zusatzaufgabe diese Summe weiter begrenzen. Die konfigurierten Register bleiben dabei sichtbar. Die maximale Zahl ausgeführter Einzelbefehle ist die Länge des Hauptprogramms multipliziert mit der größten Funktionslänge, ohne Funktionen einfach die Länge des Hauptprogramms. Der Standard erlaubt bis zu 48 Einzelbefehle. Ein Aufruf selbst erzeugt keinen weiteren Bewegungsschritt.
 
 **Beispiel.** Hauptprogramm `AAA`, Funktion `LSRF`. Die Anzeige meldet 3/12 und 4/4. Die Lösung belegt insgesamt sieben Register und führt zwölf Einzelbefehle aus.
 
-**P04 · Steuerung.** Start führt ab der Ausgangslage aus. Pause hält vor dem nächsten Einzelbefehl. Weiter setzt fort. Einzelschritt führt genau einen Grundbefehl aus, auch in A. In A leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Tempo ist zwischen 1, 2 und 4 Schritten pro Sekunde wählbar. Standard ist 2.
+**P04 · Steuerung.** Start führt ab der Ausgangslage aus. Pause hält vor dem nächsten Einzelbefehl. Weiter setzt fort. Einzelschritt führt genau einen Grundbefehl aus, auch innerhalb einer Funktion. Dort leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Tempo ist zwischen 1, 2 und 4 Schritten pro Sekunde wählbar. Standard ist 2.
 
 **P05 · Korrigieren.** Neustart stellt Figur und Kristalle zurück und behält das Programm. Bearbeiten während der Ausführung ist gesperrt. Die erste Änderung nach Pause, Fehler oder Erfolg stellt die Ausgangslage wieder her. Ein leerer Entwurf darf gespeichert werden. Start ist erst mit gültigem Programm möglich. Die Oberfläche erklärt jeweils, was fehlt.
 
@@ -89,6 +99,8 @@ Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt g
 **U02 · Spielansicht.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Die Reihenfolge und die vier Spalten der Register bleiben erhalten. Die Kameratasten liegen direkt bei der Welt, die Befehle für den Roboter direkt bei den Registern. Der Aufbau bleibt in allen Pixelwelten gleich.
 
 ![Treppenlicht mit zwölf Hauptregistern, vier Registern für A und einer gezogenen Aufrufkachel](bilder/programm.png)
+
+**Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind keine Ablageziele. Ohne Funktionen entfallen Bereich und Aufrufkacheln. Bei mehreren Funktionen gibt es je einen beschrifteten Bereich mit eigenem Zähler. Die Buchstaben stehen auf jeder Aufrufkachel. Bei Platzmangel scrollt nur die Registerliste innerhalb des Pults, während Befehlsleiste und Laufsteuerung erreichbar bleiben. Beim Ziehen an den Rand scrollt die Liste automatisch. Die aktive Karte bleibt beim Ausführen sichtbar.
 
 **Beispiel „Treppenlicht“.** Zwei Aufrufe sind bereits abgelegt. Das Kind zieht die dritte violette A-Kachel aus der Leiste auf Register 03. Beim Loslassen wechselt die Anzeige von 2/12 auf 3/12. Die vier Karten der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
 
@@ -113,7 +125,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 | 3 · Umwege | Portal überqueren, Reihenfolge wählen, Kreuzung erneut besuchen, knapper Weg | Verstehen, dass der kürzeste Weg zum Portal nicht immer genügt. |
 | 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, Treppe mit engem Budget | Ein Muster erkennen und als Funktion nutzen. |
 
-**L02 · Üben.** Alle Level starten mit zwölf Hauptregistern und vier Funktionsregistern. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. Spätere Level dürfen A voraussetzen. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
+**L02 · Üben.** Jedes Level startet mit den in der Werkstatt festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. Spätere Level dürfen auch mehrere Funktionen anbieten. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
 
 **L03 · Knobeln.** Mindestens acht der 16 Aufgaben haben ein zusätzliches knappes Budget. Die Karte bleibt identisch. Bei einer Aufgabe zum Erlernen von A muss der Prüfer zeigen, dass innerhalb des Knobelbudgets keine reine Folge aus F, S, L und R genügt. Bereits gelöste Übungsaufgaben bleiben beim Moduswechsel erhalten.
 
@@ -127,11 +139,11 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 **E02 · Zeichnen.** Werkzeuge sind Boden, Wand, Höhe +1, Höhe −1, Start mit Blickrichtung, Kristall, Portal und Radierer. Neue Felder starten auf Höhe 0. Höhenwerkzeuge heben oder senken eine Säule samt Inhalt innerhalb der Grenzen 0 bis 7. Einblendbare Höhenzahlen, Sprungsymbole und Richtungspfeile zeigen die Wirkung. Ab zwei Stufen Unterschied weist ein Pfeil von der höheren zur tieferen Seite auf den einseitigen Übergang hin. Die Auswahl trifft die sichtbare Oberfläche auch nach Kameradrehung. Zum Drehen per Ziehen gibt es in der Werkstatt einen eigenen Kameramodus, damit dabei kein Feld bemalt wird. Antippen oder Streichen setzt Zellen. Pfeiltasten bewegen den Rastercursor, Eingabe wendet das Werkzeug an. Ein neuer Start oder ein neues Portal versetzt das bisherige. Radieren ergibt Boden auf der bisherigen Höhe. Ein Strich zählt als eine rückgängig zu machende Änderung. Vor dem Abschneiden belegter Felder beim Verkleinern zeigt die Werkstatt die betroffenen Zellen und verlangt Bestätigung.
 
-**E03 · Konfiguration.** Einstellbar sind Titel, Rastergröße, optionales Knobelbudget, Eindeutigkeitsziel und die Vorgabe „Funktion erforderlich“. Ein Weltwechsel verändert nur die Vorschau. Die Werkstatt zeigt strukturelle Fehler sofort mit anklickbarer Position.
+**E03 · Konfiguration.** Einstellbar sind Titel, Rastergröße, Hauptprogrammlänge, Funktionsanzahl, Länge jeder Funktion, optionales Knobelbudget, Eindeutigkeitsziel und die Vorgabe „Funktion erforderlich“. Neue Funktionen erhalten zunächst vier Register. Bei null Funktionen ist die Vorgabe „Funktion erforderlich“ gesperrt. Die Vorschau zeigt sofort die verfügbaren Register. Beim Verkleinern weist die Werkstatt auf betroffene Testprogramme hin. Sie kürzt diese nie stillschweigend. Jede Änderung der Grenzwerte entwertet den Prüfbericht. Ein Weltwechsel verändert nur die Vorschau. Die Werkstatt zeigt strukturelle Fehler sofort mit anklickbarer Position.
 
 **E04 · Testen.** „Probespielen“ öffnet den aktuellen Stand im normalen Spieler mit eigenem Testprogramm. Die Rückkehr bewahrt Karte, Werkzeug und Änderungshistorie. Testläufe verändern keinen regulären Fortschritt. Das Spiel darf schon vor der vollständigen Suche getestet werden, sobald die Karte regelkonform ist.
 
-**E05 · Prüfen.** Die Werkstatt zeigt pro Modus Spielbarkeit, Lösbarkeit, minimale Kosten, Eindeutigkeit und gegebenenfalls die Notwendigkeit von A. Bei Mehrdeutigkeit lassen sich zwei verschiedene Programme schrittweise vergleichen. Eine zustandsverändernde Bearbeitung entwertet den Prüfbericht sofort. Ein verspätetes Ergebnis einer älteren Fassung wird ignoriert.
+**E05 · Prüfen.** Die Werkstatt zeigt pro Modus Spielbarkeit, Lösbarkeit, minimale Kosten, Eindeutigkeit und gegebenenfalls die Notwendigkeit von Funktionsaufrufen. Bei Mehrdeutigkeit lassen sich zwei verschiedene Programme schrittweise vergleichen. Eine zustandsverändernde Bearbeitung entwertet den Prüfbericht sofort. Ein verspätetes Ergebnis einer älteren Fassung wird ignoriert.
 
 **E06 · Speichern und Teilen.** Entwürfe dürfen unvollständig sein. „Als spielbares Level exportieren“ setzt bestandene Prüfungen für alle angebotenen Modi voraus. Bei zu engem Budget zeigt der Editor nach Möglichkeit die kleinste nachgewiesene Lockerung. Ohne vollständiges Ergebnis bleibt der Entwurf erhalten. Teilen erfolgt über eine JSON-Datei. Ein Import startet eine eigene Prüfung.
 
@@ -193,6 +205,8 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
     [0, 0, 0, 2, 2, 2],
     [0, 0, 3, 3, 3, 3]
   ],
+  "mainSlots": 12,
+  "functionSlots": [4],
   "challengeBudget": 7,
   "uniqueness": "budget",
   "requireFunction": true
@@ -224,9 +238,17 @@ Im Übungsmodus passt die ausgeschriebene Folge `LSRF LSRF LSRF` genau in die zw
 
 **D06 · Höhenmatrix.** `heights` enthält genau eine Zeile pro Rasterzeile und genauso viele Ganzzahlen je Zeile wie Felder in der Karte. `heights[y][x]` ist die Höhe z der Oberfläche und muss zwischen 0 und 7 liegen. Auch gesperrte Felder erhalten einen Wert für die Darstellung. Eine flache Karte verwendet ausschließlich Nullen. Die Kameraausrichtung ist eine lokale Einstellung und fehlt in der Leveldatei.
 
-**D03 · Grenzen.** `id` enthält 1 bis 64 Kleinbuchstaben a–z, Ziffern oder Bindestriche. Titel sind reiner Text mit 1 bis 80 Zeichen nach Entfernen äußerer Leerzeichen. Die 12 + 4 Register sind Teil der Spielregeln und in jeder Karte gleich. `challengeBudget` ist entweder `null` für keinen Knobelmodus oder eine ganze Zahl von 1 bis 16 als zusätzliche Obergrenze für die Summe belegter Register. Die Einzelgrenzen bleiben immer gültig.
+**D03 · Grenzen.** `id` enthält 1 bis 64 Kleinbuchstaben a–z, Ziffern oder Bindestriche. Titel sind reiner Text mit 1 bis 80 Zeichen nach Entfernen äußerer Leerzeichen. `mainSlots` ist eine ganze Zahl von 1 bis 24. `functionSlots` ist eine Liste mit null bis drei ganzen Zahlen von jeweils 1 bis 8. Die Listenlänge bestimmt die Anzahl der Funktionen. Die Werte stehen in der Reihenfolge A, B, C. Damit gibt es keine widersprüchlichen Angaben zur Funktionsanzahl.
 
-**D04 · Prüfauftrag.** `uniqueness` ist `none`, `optimal` oder `budget`. Die Vorgabe gilt für den Knobelmodus. Ohne diesen sind nur `none` und `requireFunction: false` zulässig. `requireFunction: true` verlangt eine Aufgabe, die im Knobelmodus ohne A unmöglich ist. Der Aufruf wird nicht künstlich erzwungen.
+| Beispiel | `mainSlots` | `functionSlots` | Pult |
+|---|---|---|---|
+| Einstieg | 6 | `[]` | Sechs Hauptregister, keine Aufrufe |
+| Treppenlicht | 12 | `[4]` | Zwölf Hauptregister, A mit vier Plätzen |
+| Zwei Muster | 8 | `[3, 5]` | Acht Hauptregister, A mit drei und B mit fünf Plätzen |
+
+`challengeBudget` ist entweder `null` für keinen Knobelmodus oder eine ganze Zahl von 1 bis zur Summe aller konfigurierten Register. Es begrenzt zusätzlich die Anzahl der insgesamt belegten Plätze. Die Einzelgrenzen bleiben immer gültig.
+
+**D04 · Prüfauftrag.** `uniqueness` ist `none`, `optimal` oder `budget`. Die Vorgabe gilt für den Knobelmodus. Ohne diesen sind nur `none` und `requireFunction: false` zulässig. `requireFunction: true` setzt mindestens eine verfügbare Funktion voraus und verlangt eine Aufgabe, die im Knobelmodus ohne Funktionsaufruf unmöglich ist. Die Verwendung aller verfügbaren Funktionen ist freiwillig. Der Aufruf wird nicht künstlich erzwungen.
 
 **D05 · Import.** Unbekannte Versionen, doppelte Schlüssel, fehlende oder zusätzliche Felder und Grenzverletzungen führen zu verständlichen Fehlermeldungen. Bei gleicher ID und anderem Inhalt wird eine Kopie mit neuer ID angeboten. Datei und Fortschritt werden nie still überschrieben. Lösungen, Prüfnachweise, Skin und Spielstand gehören nicht in die Leveldatei.
 
@@ -236,19 +258,21 @@ Im Übungsmodus passt die ausgeschriebene Folge `LSRF LSRF LSRF` genau in die zw
 
 Vom Start aus müssen alle Kristalle und das Portal erreichbar sein. Das ist eine notwendige Vorprüfung ohne Budget. Sie reicht allein nicht aus. Ein Fall in eine Senke kann den Rückweg zu einem anderen Kristall abschneiden. Erst eine vollständige Route mit allen Kristallen und anschließendem Zielbesuch belegt die Lösbarkeit. Unerreichbare leere Bodenflächen sind eine Warnung. Unerreichbare Pflichtziele sind ein Fehler.
 
-**V02 · Lösbarkeit.** Eine Lösung besteht aus dem geordneten Paar Hauptprogramm und Definition A. Fehlt A, ist ihre Definition leer. Das Programm erfüllt P01 bis P03 und erreicht genau nach seiner letzten Aktion den Erfolg S05. Der Prüfer muss eine konkrete Lösung liefern, die sich mit den Regeln des Spielers nachspielen lässt. In beiden Modi darf das Hauptprogramm höchstens zwölf und A höchstens vier Register belegen. Wo eine Lösung ohne A gefordert ist, muss der Prüfer sie separat nachweisen.
+**V02 · Lösbarkeit.** Eine Lösung besteht aus dem Hauptprogramm und den Definitionen aller verfügbaren Funktionen. Das Programm erfüllt P01 bis P03 und erreicht genau nach seiner letzten Aktion den Erfolg S05. Der Prüfer muss eine konkrete Lösung liefern, die sich mit den Regeln des Spielers nachspielen lässt. Er prüft die Länge des Hauptprogramms und jeder Funktion einzeln nach D03. Wo eine Lösung ohne Funktionsaufruf gefordert ist, muss der Prüfer sie separat nachweisen.
 
 **V03 · Drei verschiedene Vergleiche.**
 
 | Vergleich | Was gilt als gleich? | Zweck |
 |---|---|---|
-| Programm | Hauptprogramm und Funktion sind jeweils Zeichen für Zeichen identisch. | Maßgeblich für die Freigabe. |
+| Programm | Nach einheitlicher Benennung sind Hauptprogramm und alle verwendeten Definitionen identisch. | Maßgeblich für die Freigabe. |
 | Aktionen | Nach Ausschreiben aller A-Aufrufe steht dieselbe Folge aus F, S, L und R. | Zeigt unterschiedliche Schreibweisen derselben Bewegung. |
 | Weg | Dieselben besuchten Koordinaten (x, y, z) in derselben Reihenfolge, inklusive Start und Wiederbesuchen, ohne Drehungen. | Zeigt alternative Routen. |
 
+**Vertauschte Namen.** Der Prüfer kontrolliert zuerst die konkreten Platzgrenzen. Nur für den Vergleich gültiger Programme benennt er die Funktionen in der Reihenfolge ihres ersten Aufrufs um und ordnet ihre Definitionen entsprechend. `ABA` mit A = F und B = S zählt wie `BAB` mit A = S und B = F. Andere Aufteilungen derselben Aktionsfolge bleiben verschiedene Programme. Zum Nachspielen speichert der Bericht immer die gültige Originalbelegung.
+
 Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuchte Programmmenge. Ein optimales Programm minimiert belegte Plätze. Es muss weder den kürzesten Weg noch die wenigsten ausgeführten Schritte haben.
 
-**V04 · Eindeutigkeit.** Unter den erfolgreichen Programmen mit höchstens zwölf Hauptbefehlen und vier Funktionsbefehlen betrachten wir nur diejenigen, deren Gesamtzahl belegter Register das gewählte Budget einhält. Im Übungsmodus beträgt es 16. Bleibt die Menge leer, ist der Modus unlösbar. Sonst sei m die kleinste vorkommende Kostenzahl.
+**V04 · Eindeutigkeit.** Unter den erfolgreichen Programmen innerhalb aller Registergrenzen betrachten wir nur diejenigen, deren Gesamtzahl belegter Register das gewählte Budget einhält. Im Übungsmodus ist das die Summe der eingerichteten Register. Bleibt die Menge leer, ist der Modus unlösbar. Sonst sei m die kleinste vorkommende Kostenzahl.
 
 - **none** erfordert mindestens eine Lösung. Weitere sind willkommen.
 - **optimal** erfordert genau ein Programm aus dieser Menge mit Kosten m. Längere Lösungen sind erlaubt.
@@ -258,9 +282,11 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 10 · Suche, Nachweis und Grenzen
 
-**V06 · Grundbefehle.** Ohne A sucht der Prüfer in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine Nachfolger. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
+**V06 · Grundbefehle.** Ohne Funktionsaufrufe sucht der Prüfer in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine Nachfolger. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
 
-**V07 · Mit A.** Die Referenzsuche prüft steigende Gesamtkosten. Für jede Funktionslänge von null bis vier betrachtet sie alle Wörter aus F, S, L und R und alle dazu passenden Hauptprogramme mit ein bis zwölf Karten aus F, S, L, R und A. Die leere Definition schließt Aufrufe aus. Nichtleere Definitionen müssen aufgerufen werden. Ein Aufruf wird mit denselben Einzelschritten wie im Spieler ausgewertet. Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen Zweig. Kein Teilprogramm darf sich selbst aufrufen. Damit ist der Suchraum endlich.
+**V07 · Mit Funktionen.** Die Referenzsuche prüft steigende Gesamtkosten. Sie betrachtet Hauptprogramme innerhalb der vorgegebenen Länge aus F, S, L, R und den eingerichteten Aufrufen. Für jede aufgerufene Funktion prüft sie Definitionen aus Grundbefehlen von Länge eins bis zur jeweiligen Grenze. Unbenutzte Funktionen sind leer. Alle Aufrufe desselben Namens verwenden dieselbe Definition.
+
+Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen Zweig. Für mehrere Funktionen gilt die Namensregel aus V03. Unterschiedliche Längen können die Belegung einschränken. Bei A mit zwei und B mit fünf Plätzen muss die Suche auch Lösungen erfassen, die zuerst B aufrufen. Das Suchlimit aus V10 gilt auch bei großen Konfigurationen.
 
 **V08 · Wann ist ein Ergebnis belastbar?**
 
@@ -275,17 +301,17 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 11 · Rätselgenerator
 
-**G01 · Bedienelemente.** Schnellstart über „Einfach“, „Umwege“ oder „Muster“. Unter „Anpassen“ stehen Größe, Anzahl Kristalle, höchste erlaubte Höhenlage (0 bis 7), Mindestzahl der Höhenwechsel, gewünschte Mindestzahl an Drehungen, Knobelbudget, Eindeutigkeit und ein optionaler Startwert bereit. Der Startwert ist eine ganze Zahl von 0 bis 4294967295. Ohne Vorgabe erzeugt die App einen und zeigt ihn zum Teilen an.
+**G01 · Bedienelemente.** Schnellstart über „Einfach“, „Umwege“ oder „Muster“. Unter „Anpassen“ stehen Größe, Anzahl Kristalle, höchste erlaubte Höhenlage (0 bis 7), Mindestzahl der Höhenwechsel, gewünschte Mindestzahl an Drehungen, Hauptprogrammlänge, Anzahl und Länge der Funktionen, Knobelbudget, Eindeutigkeit und ein optionaler Startwert bereit. Der Startwert ist eine ganze Zahl von 0 bis 4294967295. Ohne Vorgabe erzeugt die App einen und zeigt ihn zum Teilen an.
 
 | Vorgabe | Karte | Kristalle | Knobelplätze | Ziel |
 |---|---|---|---|---|
-| Einfach | 5 × 4 | 1 | 4–7 | Mindestens eine Drehung, ohne A lösbar, optimal eindeutig |
-| Umwege | 6 × 5 | 2 | 7–12 | Mindestens drei Drehungen, ohne A lösbar, optimal eindeutig |
-| Muster | 6 × 5 | 2 | 6–8 | A erforderlich, im Budget eindeutig |
+| Einfach | 5 × 4 | 1 | 4–7 | Mindestens eine Drehung, ohne Aufruf lösbar, optimal eindeutig |
+| Umwege | 6 × 5 | 2 | 7–12 | Mindestens drei Drehungen, ohne Aufruf lösbar, optimal eindeutig |
+| Muster | 6 × 5 | 2 | 6–8 | Funktionsaufruf erforderlich, im Budget eindeutig |
 
 **G02 · Erzeugen.** Der Generator wählt zunächst eine lösbare Route oder ein wiederholtes Befehlsmuster, platziert die Figur, Kristalle und das Portal und ergänzt Hindernisse sowie alternative Wege. Auf der Zielroute führt S genau eine Stufe hinauf, F über ebene Flächen oder beliebig weit hinab auf das Nachbarfeld. Tiefe Absätze können Einbahnwege erzeugen. Der Prüfer berücksichtigt auch mögliche Abkürzungen durch Fallen und prüft, ob die Sammelreihenfolge noch zum Portal führt. „Einfach“ startet ebenerdig, „Umwege“ und „Muster“ verwenden standardmäßig die Höhen 0 bis 3 und mindestens einen Höhenwechsel. Die Zielroute ist nur ein Vorschlag. Der unabhängige Prüfer sucht auch nach Abkürzungen und alternativen Programmen. Die gewählte Schwierigkeit bezieht sich auf nachgewiesene Lösungen.
 
-**G03 · Auswählen.** Akzeptiert werden nur Kandidaten mit bestandenen Pflichtprüfungen, vom Start aus erreichbaren Bodenfeldern, mindestens einer Richtungsänderung und mindestens drei verschiedenen betretenen Feldern. Im Profil „Muster“ muss die optimale Lösung A mindestens zweimal verwenden und Plätze sparen. Die Mindestzahlen für Drehungen und Höhenwechsel müssen für jede kürzeste Programmlösung gelten. Ein Sprung und ein Fall zählen jeweils als ein Höhenwechsel, unabhängig von der Fallhöhe. Beim Prüfen auf Duplikate wird die Höhenmatrix zusammen mit den Feldern gedreht oder gespiegelt. Für die Profile gelten die angegebenen Kostenbereiche für das kürzeste Programm. Das Knobelbudget entspricht dort diesen Mindestkosten. Im Übungsmodus gelten die festen Registergrenzen aus P03. Von mehreren Kandidaten bevorzugt die Auswahl neue Wege und verschiedene Sammelreihenfolgen. Rotierte oder gespiegelte Duplikate der letzten 20 erzeugten Karten werden verworfen. Ein Prüfergebnis ersetzt keine pädagogische Erprobung.
+**G03 · Auswählen.** Akzeptiert werden nur Kandidaten mit bestandenen Pflichtprüfungen, vom Start aus erreichbaren Bodenfeldern, mindestens einer Richtungsänderung und mindestens drei verschiedenen betretenen Feldern. Im Profil „Muster“ muss die optimale Lösung mindestens eine Funktion zweimal oder häufiger verwenden und Plätze sparen. Ohne verfügbare Funktion ist dieses Profil gesperrt. Die Mindestzahlen für Drehungen und Höhenwechsel müssen für jede kürzeste Programmlösung gelten. Ein Sprung und ein Fall zählen jeweils als ein Höhenwechsel, unabhängig von der Fallhöhe. Beim Prüfen auf Duplikate wird die Höhenmatrix zusammen mit den Feldern gedreht oder gespiegelt. Für die Profile gelten die angegebenen Kostenbereiche für das kürzeste Programm. Das Knobelbudget entspricht dort diesen Mindestkosten. Im Übungsmodus gelten die je Level gewählten Registergrenzen aus P03. Von mehreren Kandidaten bevorzugt die Auswahl neue Wege und verschiedene Sammelreihenfolgen. Rotierte oder gespiegelte Duplikate der letzten 20 erzeugten Karten werden verworfen. Ein Prüfergebnis ersetzt keine pädagogische Erprobung.
 
 **G04 · Wiederholbarkeit.** Gleiche Generatorversion, Parameter, Startwert und Ausschlussliste ergeben dasselbe Ergebnis. Die Ausschlussliste ist in einem expliziten Wiederholungsmodus leer. Zur exakten Weitergabe dient die Leveldatei. Pro Auftrag höchstens 500 Kandidaten. Vorschläge mit widersprüchlichen Parametern, etwa mehr Kristallen als freien Feldern, werden vor der Suche mit Begründung abgewiesen. Bei Abbruch oder ausbleibendem Treffer folgt eine Meldung mit konkreten Optionen wie „Mehr Plätze erlauben“. Kein stilles Lockern der Regeln.
 
@@ -312,7 +338,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
-**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen oder Skinwechsel lässt ihn bestehen. Änderungen an Raster, Höhen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
+**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen oder Skinwechsel lässt ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
@@ -326,7 +352,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 14 · Abnahmebeispiele und Review
 
-Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Alle Fälle verwenden zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
+Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
 
 | ID | Eingabe oder Handlung | Erwartung |
 |---|---|---|
@@ -359,7 +385,12 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A27 | A auf ein Funktionsregister ziehen oder eine Karte außerhalb loslassen | Kein gültiges Ziel, keine Änderung am Programm. |
 | A28 | Auf Treppenlicht mit A = LS und Hauptprogramm AF drei Einzelschritte ausführen | Nach L und S kehrt die Markierung zum zweiten Hauptregister zurück. Dort folgt F. |
 | A29 | Einen Grundbefehl von Hauptregister 05 nach 02 verschieben und rückgängig machen | Die bisherige Reihenfolge wird durch einmaliges Rückgängig vollständig wiederhergestellt. |
+| A30 | Sechs Hauptregister und `[]` | Sechs verfügbare Plätze, keine Funktionsbereiche oder Aufrufkacheln. |
+| A31 | Acht Hauptregister und `[3, 5]` | Ein vierter Befehl passt in B, nicht in A. Nach Export und Import bleiben alle drei Grenzen erhalten. |
+| A32 | Auf `>..G` mit Höhen 0, 0, 1, 1 und `[1, 1]` die zwei Programme aus V03 vergleichen | Beide führen FSF aus. Allein durch das Vertauschen der Namen entsteht keine zweite Lösung. |
+| A33 | Auf `>...G` mit einem Hauptregister und `[2, 4]` | B mit FFFF löst. Eine auf den ersten Aufruf A beschränkte Suche würde die Lösung übersehen. |
+| A34 | Treppenlicht mit derselben Karte von `[4]` auf `[]` umstellen | Der bisherige Nachweis für AAA verfällt. Die Knobelvorgabe „Funktion erforderlich“ ist mit dieser Einstellung unzulässig. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A29 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A34 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
 
 **Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.
