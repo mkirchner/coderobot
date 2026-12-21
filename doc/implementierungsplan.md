@@ -10,7 +10,7 @@ Die Kampagne umfasst 40 frei wählbare Level in zehn Kapiteln. Alle Aufgaben sin
 
 | Etappe | Stand | Nächster Prüfpunkt |
 |---|---|---|
-| M0 · Entscheidungen | Spielregeln und Technik festgelegt | Lizenzwahl und Herkunftsnachweise abschließen |
+| M0 · Entscheidungen | Spielregeln, Technik und [Lizenzen](../README.md#lizenzen) festgelegt | Bei neuen Komponenten Herkunft und Lizenz dokumentieren |
 | M1 · Regelkern | Umgesetzt | Referenzläufe bei Regeländerungen wiederholen |
 | M2 · Spielansicht | Spielbar | Kameragesten und Pult auf echten Touchgeräten prüfen |
 | M3 · Bedienung und Spielstände | Pult, Menüs und lokale Profile umgesetzt | Sicherungsimport ergänzen, mehrere Funktionen und Barrierefreiheit prüfen |
@@ -19,14 +19,15 @@ Die Kampagne umfasst 40 frei wählbare Level in zehn Kapiteln. Alle Aufgaben sin
 | M6 · Lernkurve | Kampagne und Referenzprogramme vollständig | Parallel zu M5 mit Kindern erproben und Rückmeldungen auswerten |
 | Formale Prüfung | Offen | Mindestkosten, Eindeutigkeit und Funktionsbedarf für M5 und M7 nachweisen |
 | M7 · Generator | Offen | Nach Ausbau des Prüfers zuerst das Profil „Einfach“ umsetzen |
-| M8 · Offlinebetrieb und Freigabe | Tests und Auslieferung über GitHub Pages automatisiert | Offlinebetrieb, Geräteabnahme und Lizenzen abschließen |
+| M8 · Offlinebetrieb und Freigabe | Tests und Auslieferung über GitHub Pages automatisiert | Offlinebetrieb, Geräteabnahme und Quellcode-Link prüfen |
 
 ## M0 · Entscheidungen und Regelfassungen
 
 - Die [Entscheidungen R1 bis R10](spielspec.md#01--spielidee-und-entscheidungen) bilden den Rahmen. Die Kampagne bietet einen Spielmodus mit getrennten Registergrenzen für Hauptprogramm und Funktionen. Ein zusätzliches Gesamtbudget ist zurückgestellt (R3). Die Felder für spätere Prüfaufträge bleiben im Austauschformat.
 - Nach S05 gewinnt der Roboter beim Betreten des aktiven Portals sofort. Auf `>G` mit `FL` bleibt er nach dem ersten Schritt im Portal. Die zweite Kachel bleibt im Entwurf. Die Regel gilt auch in Funktionen.
 - Für Karten mit Zugbrücken gelten die Regelfassung 0.13 und die Ergänzungen S07 und D07. Karten ohne Brücken behalten die Regelfassung 0.12 und damit bei unveränderten Spieldaten ihren bisherigen Spielstand. Das Dateiformat bleibt bei Version 1.
-- Die statische Browser-App nutzt React, TypeScript, Vite und Three.js (T01). Neue Profile starten im Zauberwald mit der Lackierung Silber, dem Tempo „Mittel“ und eingeschaltetem Ton. Die Lackierungen Silber und Regenbogen sind unabhängig von der Welt wählbar. Die Lizenz für das Spiel bleibt offen (T09).
+- Die statische Browser-App nutzt React, TypeScript, Vite und Three.js (T01). Neue Profile starten im Zauberwald mit der Lackierung Silber, dem Tempo „Mittel“ und eingeschaltetem Ton. Die Lackierungen Silber und Regenbogen sind unabhängig von der Welt wählbar.
+- Für eigenen Programmcode und Dokumentationstexte gilt die GNU AGPL 3.0 oder später. Für eigene Grafiken, Medien und eigenständig geschützte Levelgestaltung gilt CC BY-NC-SA 4.0 International (T09). Die [Lizenzübersicht](../README.md#lizenzen) nennt die zugehörigen Dateien.
 
 ## M1 · Regelkern und Leveldateien
 
@@ -127,11 +128,13 @@ Der Generator setzt die formale Prüfung voraus. Die drei geplanten Generatorpro
 
 **Umgesetzt** · Lokal führt [`npm run check`](../package.json) den Build mit Typprüfung, die Vitest-Tests und die Playwright-Tests in Chromium aus. Der [Workflow für GitHub Pages](../.github/workflows/deploy.yml) prüft die Typen, führt beide Testreihen aus und baut die App mit `--base=/coderobot/`. Bei einem Push auf `main` oder einem manuellen Start auf diesem Branch veröffentlicht er nach erfolgreichem Build den Inhalt von `dist/`. Pull Requests durchlaufen Prüfungen und Build ohne Veröffentlichung. Tags lösen den Workflow nicht aus.
 
+Unter „Einstellungen → Quellcode und Lizenzen“ stehen die Lizenztexte und [Hinweise zu Drittanbietern](../public/THIRD-PARTY-NOTICES.txt) bereit. Der [Pages-Build](../README.md#auf-github-pages-veröffentlichen) verlinkt über `VITE_SOURCE_URL` den Quellcode des gebauten Commits. Ein [Browsertest](../src/app/licenses.e2e.ts) prüft den Quellcode-Link, die ausgelieferten Texte und die Rückkehr zur vorherigen Taste mit Escape.
+
 **Offen**
 
 - Einen Service Worker mit versioniertem Cache für die App, lokale Schrift, Welten, Kampagne und Prüf-Worker einrichten. Nach dem vollständigen Erstladen offline neu starten, ein Rätsel erzeugen, bearbeiten, prüfen, speichern und wieder öffnen (A14). Import, Export und ein Update mit ungesichertem Entwurf testen.
 - Die Zielbrowser und Geräte aus T08 einschließlich Safari auf iPadOS und Chrome auf Android direkt prüfen. Tastatur, Screenreader, Graustufen, Touch und die [Sichtprüfung](stil.md) einbeziehen. Auf den Zielgeräten prüfen, ob die Oberfläche einen Abbruch innerhalb einer Sekunde bestätigt.
-- Die Lösungen der Kampagne und die Generatorstichprobe reproduzieren. Lizenzwahl und Herkunftsnachweise nach T09 abschließen. Für die lokal geladene Schrift Jersey 10 liegt die [SIL Open Font License 1.1](../public/fonts/jersey-10-OFL.txt) bereits bei.
+- Die Lösungen der Kampagne und die Generatorstichprobe reproduzieren. In der veröffentlichten Fassung prüfen, ob „Quellcode dieser Version“ zum richtigen Commit führt und die Lizenztexte samt aktuellen Hinweisen zu Drittanbietern erreichbar sind (T09).
 
 **Freigabe** · Die Abnahmefälle aus Abschnitt 14, die Kampagnenberichte, die Generatorstichprobe und die manuellen Geräteprüfungen mit Ergebnis und getesteter Version festhalten. Offene Punkte als solche ausweisen.
 

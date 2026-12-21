@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { crystalCount, initialState, type Level } from '../core'
+import { Dialog } from '../app/Dialog'
 import { Gift, itemLabel } from '../app/Icons'
 import type { WorldProps } from '../world/stage'
 import World from '../world/World'
@@ -153,6 +155,33 @@ function Gallery<T extends string>({ title, choices, current, onChoose }: {
   </section>
 }
 
+function Licenses() {
+  const [open, setOpen] = useState(false)
+  const title = 'Quellcode und Lizenzen'
+  const source = import.meta.env.VITE_SOURCE_URL?.trim()
+  const base = import.meta.env.BASE_URL
+  const newTab = { target: '_blank', rel: 'noopener noreferrer' }
+  return <>
+    <button className="m-plate m-licenses" aria-haspopup="dialog" onClick={() => setOpen(true)}>{title}</button>
+    {open && createPortal(<Dialog title={title} onClose={() => setOpen(false)}>
+      <div className="m-notices">
+        © CodeRobot contributors
+        <a {...newTab} href={source || 'https://github.com/mkirchner/coderobot'}>
+          {source ? 'Quellcode dieser Version' : 'Projekt auf GitHub'}
+        </a>
+        <div>Code und Doku <a {...newTab} href={base + 'LICENSE.txt'}>GNU AGPL 3.0 oder später</a></div>
+        <div>Eigene Grafiken und Levelgestaltung
+          <a {...newTab} href={base + 'CC-BY-NC-SA-4.0.txt'}>CC BY-NC-SA 4.0 International</a>
+        </div>
+        <div>Schrift Jersey 10 <a {...newTab} href={base + 'fonts/jersey-10-OFL.txt'}>SIL OFL 1.1</a></div>
+        <a {...newTab} href={base + 'THIRD-PARTY-NOTICES.txt'}>Hinweise zu Drittanbietern</a>
+        <p>Du darfst das Spiel nach den Bedingungen der jeweiligen Lizenzen ändern und weitergeben.</p>
+        <p>Soweit gesetzlich zulässig, besteht keine Gewährleistung.</p>
+      </div>
+    </Dialog>, document.body)}
+  </>
+}
+
 const speeds = [[1, 'Langsam'], [2, 'Mittel'], [4, 'Schnell']] as const
 
 export function Settings({ prefs, onChange, onBack, onHelp, focusProfiles, ...profiles }: SettingsProps) {
@@ -195,6 +224,7 @@ export function Settings({ prefs, onChange, onBack, onHelp, focusProfiles, ...pr
             </button>
           </div>
         </section>
+        <Licenses />
       </div>
     </div>
   </div>

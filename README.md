@@ -84,6 +84,8 @@ Wähle im Repository unter **Settings → Pages → Build and deployment → Sou
 
 Nach einem erfolgreichen Lauf auf `main` veröffentlicht GitHub Pages den Inhalt von `dist/`. Ein Push auf `main` startet den Ablauf automatisch. Für eine erneute Veröffentlichung wähle **Actions → GitHub Pages → Run workflow → main**. Pull Requests durchlaufen Prüfungen und Build ohne Veröffentlichung. Versionstags wie `v0.1.0` lösen den Workflow nicht aus.
 
+Der Workflow setzt `VITE_SOURCE_URL` beim Build auf die GitHub-Adresse des gebauten Commits (`…/tree/<commit>`). So führt **Einstellungen → Quellcode und Lizenzen → Quellcode dieser Version** zum passenden Quellcode. Für eigene Veröffentlichungen setze die Variable auf die öffentlich zugängliche Quelle deiner Fassung. Ohne die Variable zeigt die App **Projekt auf GitHub** mit einem Link zum [Originalprojekt](https://github.com/mkirchner/coderobot).
+
 ## Dokumentation
 
 - Die [Spielspezifikation](doc/spielspec.md) beschreibt Regeln, Bedienung und das [Austauschformat für Level](doc/spielspec.md#08--austauschformat-für-level). Dazu gehört das [JSON-Schema](src/core/level.schema.json).
@@ -92,6 +94,24 @@ Nach einem erfolgreichen Lauf auf `main` veröffentlicht GitHub Pages den Inhalt
 
 ## Lizenzen
 
-Für das Spiel steht die Lizenzwahl noch aus.
+© CodeRobot contributors · [Roboter auf Kurs](https://github.com/mkirchner/coderobot). Die folgenden Lizenzen gelten, soweit die Mitwirkenden die jeweiligen Rechte besitzen.
+
+| Bestandteil | Lizenz |
+| --- | --- |
+| Eigener Programmcode einschließlich TypeScript, TSX, CSS, HTML, Levelschema, Tests und Buildskripten sowie die Texte der Projektdokumentation | [GNU Affero General Public License, Version 3 oder später](LICENSE) (`AGPL-3.0-or-later`) |
+| Eigene Grafiken und Medien, darunter die PNG- und SVG-Dateien in [`public/menus/`](public/menus/), [`src/app/`](src/app/) und [`src/pult/`](src/pult/) sowie die [Spielaufnahmen und Entwürfe](doc/bilder/) | [CC BY-NC-SA 4.0 International](public/CC-BY-NC-SA-4.0.txt) |
+| Eigenständig geschützte Gestaltung der Karten im [Beispiellevel](public/levels/treppenlicht.json) und in der [Kampagne](src/menus/levels.ts) einschließlich ihrer kreativen Zusammenstellung | [CC BY-NC-SA 4.0 International](public/CC-BY-NC-SA-4.0.txt) |
+
+**Software.** Die AGPL erlaubt auch die kommerzielle Nutzung des Codes. Dazu gehören die TypeScript-Anweisungen in [`levels.ts`](src/menus/levels.ts), die Modellierung, die Zeichenfunktionen und die Tonerzeugung. Für ein kommerzielles Spiel kannst du die CC-lizenzierten Inhalte durch eigene Grafiken, Level und weitere eigene Werke ersetzen oder eine gesonderte Erlaubnis einholen.
+
+Wenn du einen Build weitergibst, stelle den vollständigen zugehörigen Quellcode gemäß Abschnitt 6 der AGPL bereit. Bietest du eine geänderte Version über ein Netzwerk an, musst du allen, die darüber mit ihr interagieren, den vollständigen zugehörigen Quellcode dieser Version gut sichtbar und kostenlos zum Download anbieten (Abschnitt 13).
+
+**Spielinhalte.** CC BY-NC-SA 4.0 erlaubt die Nutzung, Bearbeitung und Weitergabe nur für nichtkommerzielle Zwecke. Veröffentlichst du eine Bearbeitung, musst du deine Beiträge unter denselben Bedingungen weitergeben (ShareAlike). Zulässig sind CC BY-NC-SA 4.0, eine spätere Version oder eine von Creative Commons anerkannte kompatible Lizenz. ShareAlike erstreckt sich weder auf den Programmcode noch auf eine bloße Sammlung eigenständiger Werke.
+
+**Namensnennung.** Nenne bei der Weitergabe der Inhalte die Urheber, verlinke Quelle und Lizenz und kennzeichne Änderungen. Behalte vorhandene Urheberrechtsvermerke, Haftungsausschlüsse und Hinweise auf frühere Änderungen bei. Für einen Bildausschnitt kannst du zum Beispiel diese Angabe verwenden.
+
+> [Roboter auf Kurs – Zauberwald](https://github.com/mkirchner/coderobot/blob/main/src/app/forest.png) © CodeRobot contributors · [CC BY-NC-SA 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Bild zugeschnitten.
+
+**Weitere Rechte.** Für fremde Inhalte und Bibliotheken gelten ihre jeweiligen Lizenzen. Die [Hinweise zu Drittanbietern](public/THIRD-PARTY-NOTICES.txt) führen die mitgelieferten Komponenten auf. Eigene Programme, Level und Exporte der Spielenden erhalten durch die Nutzung des Spiels keine automatische Lizenz.
 
 Die Pixelschrift [Jersey 10](https://github.com/scfried/soft-type-jersey) von The Soft Type Project Authors (© 2023) ist [lokal eingebunden](src/app/app.css). Die [WOFF2-Datei](public/fonts/jersey-10-latin-400-normal.woff2) (Latin, Regular) und der Lizenztext der [SIL Open Font License 1.1](public/fonts/jersey-10-OFL.txt) stammen unverändert aus [@fontsource/jersey-10 5.3.1](https://registry.npmjs.org/@fontsource/jersey-10/5.3.1).

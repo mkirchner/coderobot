@@ -29,7 +29,7 @@ Im einzigen Spielmodus begrenzen die verfügbaren Register die Programme. Das Pu
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
-**Projekt.** Die [Stilreferenz](stil.md) beschreibt die Gestaltung und unterscheidet Browseraufnahmen von früheren Entwürfen. Die Lizenzwahl für das Spiel ist offen (T09).
+**Projekt.** Die [Stilreferenz](stil.md) beschreibt die Gestaltung und unterscheidet Browseraufnahmen von früheren Entwürfen. Die [Lizenzübersicht](../README.md#lizenzen) ordnet Code, Dokumentation und Spielinhalte den jeweiligen Lizenzen zu (T09).
 
 ## 02 · Spielfeld und Regeln
 
@@ -158,7 +158,7 @@ Mit den Pfeiltasten links und rechts wechselt man um eine Nummer, mit oben und u
 | Spieltempo | Mittel | Langsam, Mittel oder Schnell. Das Tempo steuert die Befehlsausführung und die dazugehörige Bewegung nach P04. |
 | Ton | An | Schaltet sämtliche Spielgeräusche um. Ausschalten beendet laufende Klänge sofort. |
 
-Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. Bei geschlossener Profilliste führen „Zurück“ und Escape zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Welt, Skin, Tempo und Ton beeinflussen weder die Registergrenzen noch die Lösung. Programmlänge und Funktionen sind in der Leveldatei festgelegt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
+Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. Wenn weder Liste noch Dialog offen sind, führen „Zurück“ und Escape zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Welt, Skin, Tempo und Ton beeinflussen weder die Registergrenzen noch die Lösung. Programmlänge und Funktionen sind in der Leveldatei festgelegt. Über „?“ sind die Wirkungen der Optionen erklärt. „Quellcode und Lizenzen“ öffnet die Hinweise zum Projekt (T09). Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
 
 **U02 · Spieloberfläche.** Bei ausreichender Breite steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Im Pult gibt es drei Bereiche ohne sichtbare Überschriften. Geschlossene Rahmen gruppieren die Kacheln. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
 
@@ -345,6 +345,8 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Die Eisb
 }
 ```
 
+Für die schutzfähige Kartengestaltung von „Treppenlicht“ in Beispiel und Skizze gilt [CC BY-NC-SA 4.0 International](../public/CC-BY-NC-SA-4.0.txt) (© CodeRobot contributors). Das [Levelschema](../src/core/level.schema.json) und der Begleittext stehen unter der [GNU AGPL 3.0 oder später](../LICENSE).
+
 **Level 16 am Tisch durchspielen.** Die Figur startet rechts oben auf dem Pfeil und blickt nach Westen. Für eine Stufe dreht sie sich nach links, springt eine Stufe hinauf, dreht sich nach rechts und geht auf gleicher Höhe vor. So kommt sie pro Aufruf in der Kartenskizze eine Zeile nach Süden und ein Feld nach Westen. Jeder Aufruf gewinnt eine Höhenstufe.
 
 ```text
@@ -518,7 +520,9 @@ Nach dem Neuladen erscheint die Levelauswahl. „Weiterspielen“ öffnet den ge
 
 **T08 · Zielgeräte und offene Abnahme.** Ziel sind die aktuelle und die vorige Hauptversion von Chrome, Edge, Firefox und Safari einschließlich Safari auf iPadOS und Chrome auf Android. Vorgesehen sind Smartphone im Hochformat ab 360 CSS-Pixel Breite, Tablet und Desktop. Bei großen Karten soll in der Werkstatt nur das Raster horizontal scrollen. Das Ziel für den Abbruch einer Prüfung liegt bei einer Sekunde. Die [Chromium-Tests](../playwright.config.ts) mit verschiedenen Fenstergrößen und simulierten Touch-Eingaben decken nur einen Teil der Geräteabnahme ab.
 
-**T09 · Lizenzwahl offen.** Zur Diskussion stehen MIT für eigenen Code und CC BY 4.0 für selbst erstellte Welten, Dokumentation und Levelsets. Der Vorschlag erteilt noch keine Lizenz für das Spiel. Für die mitgelieferte [Schrift Jersey 10](../README.md#lizenzen) gilt die [SIL Open Font License 1.1](../public/fonts/jersey-10-OFL.txt). Die Lizenz und Herkunft jeder Fremdkomponente sollen vor der Freigabe dokumentiert sein. Eigene Exporte der Spielenden erhalten keine automatische Veröffentlichung oder Lizenzzuweisung.
+**T09 · Lizenzen und Quellcode.** Für eigenen Programmcode und Dokumentationstexte gilt die [GNU AGPL 3.0 oder später](../LICENSE). Eigene Grafiken, Medien und eigenständig geschützte Levelgestaltung stehen unter [CC BY-NC-SA 4.0 International](../public/CC-BY-NC-SA-4.0.txt). Die [Lizenzübersicht](../README.md#lizenzen) erläutert die Abgrenzung und die Namensnennung. Für [Drittkomponenten](../public/THIRD-PARTY-NOTICES.txt) gelten deren Lizenzen. Die App veröffentlicht eigene Inhalte der Spielenden nicht automatisch und weist ihnen keine Lizenz zu.
+
+Unter „Einstellungen“ öffnet „Quellcode und Lizenzen“ einen Dialog mit den Lizenztexten und Hinweisen zu Drittanbietern. In der [GitHub-Pages-Version](../README.md#auf-github-pages-veröffentlichen) führt „Quellcode dieser Version“ zum verwendeten Commit. Ohne konfigurierte Quelladresse führt „Projekt auf GitHub“ zum Originalprojekt.
 
 **Weitere Ideen.** Schleifen, Bedingungen, mehrere Roboter, weitere bewegliche Hindernisse, öffentliche Levelgalerie, Cloud-Synchronisierung und importierbare Grafikpakete bleiben offen. Eine Irisluke ist nur eine Gestaltungsidee. Das Ziel der Raumstation ist in v0 ein Torbogen.
 

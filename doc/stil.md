@@ -84,6 +84,8 @@ Rechts steht über der Vorschau die Levelnummer mit der Gesamtzahl der Kristalle
 
 Darunter zeigt links jede Welt eine kleine Insel mit Kristall oder Geschenk. Rechts stehen die beiden Roboter-Skins in gleicher Größe und Pose auf identischen Sockeln. Die ausgewählte Karte jeder Gruppe trägt einen goldenen Rahmen, einen Haken und ein cremefarbenes Namensfeld. Darunter liegen „Langsam“, „Mittel“ und „Schnell“ sowie der Tonschalter. Die gewählte Tempostufe ist cremefarben und mit einem Haken markiert. Der Schalter zeigt „An“ mit Knopf rechts oder „Aus“ mit Knopf links.
 
+**Quellcode und Lizenzen.** Die Taste unter den Einstellungen öffnet einen Dialog mit Links zum Quellcode, den [Lizenzen](../README.md#lizenzen) und den Hinweisen zu Drittanbietern.
+
 **Roboter-Skins.** Silber verwendet helles Blaugrau `#E9EDFF` mit kühlen Schatten. Regenbogen trägt auf Helm und Rumpf sechs Farbstreifen in `#FF657E`, `#FF974F`, `#FFDD5B`, `#69E4A0`, `#59BBFF` und `#AB8BFF`. Beide Lackierungen sind in allen drei Welten in Vorschau und Spiel sichtbar. Bei Robo-Santa bedeckt die Mütze die Antenne. Die feste Bildmarke im Logo bleibt gleich.
 
 **Hilfe und Prüfung.** Das Fragezeichen öffnet die Hilfe zur jeweiligen Ansicht. Im Spiel erklärt eine Legende die verfügbaren Symbole. „Blickrichtung zeigen“ markiert das Feld vor dem Roboter oder am Kartenrand die Kante. Die Lupe mit Haken öffnet „Level prüfen“. Erst „Eine Lösung zeigen“ blendet die gefundene Lösung in Reihen mit bis zu vier lavendelfarbenen Kacheln ein. Der eigene Entwurf bleibt erhalten. Beide Dialoge haben ein Schließkreuz oben rechts und lassen sich mit Escape schließen.

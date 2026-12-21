@@ -13,6 +13,7 @@ function level(
   }
 }
 
+// Für den Code gilt AGPL-3.0-or-later, für die schutzfähige Levelgestaltung CC BY-NC-SA 4.0 (README.md, „Lizenzen“).
 export const chapters = [
   'Erste Schritte', 'Orientierung', 'Umwege', 'Muster',
   'Rückwege', 'Höhenwege', 'Runden', 'Kombinationen',
