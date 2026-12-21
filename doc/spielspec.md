@@ -1,32 +1,32 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.11 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation und Regelfassung 0.12 · Erster spielbarer Stand und Ausblick**
 
 ## 01 · Spielidee und Entscheidungen
 
 Ein Kind zieht Befehlskacheln in die Register seines Programms, startet seinen Roboter und sieht, wie er das Programm Feld für Feld über die Stufen einer dreidimensionalen Blockwelt ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
 
-Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein Gehäuse lässt sich unabhängig von der Welt gestalten. Wer neue Rätsel möchte, kann selbst eine Karte malen oder sich eine erzeugen lassen. Der Editor prüft vor der Freigabe, ob die Aufgabe unter den vorgegebenen Regeln lösbar ist.
+Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein Gehäuse lässt sich unabhängig von der Welt gestalten. In einer späteren Ausbaustufe können Spielende eine Karte malen oder sich eine erzeugen lassen. Der Editor soll die Lösbarkeit vor der Freigabe prüfen.
 
 **Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält einen eigenen Roboter, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
-**Stand des Reviews.** R7 bis R9 und die [Standard-Spieloberfläche](stil.md) sind festgelegt. Die Levelauswahl ist der Startbildschirm. Die Einstellungen umfassen Spielwelt, Roboter-Skin, Spieltempo und Ton. Silber als Standard und die Zeitwerte der Tempostufen sind Vorschläge. Die übrigen Detailregeln sind Entwürfe. Die Kennungen helfen uns, einzelne Entscheidungen zu ändern, bevor wir mit der Umsetzung beginnen.
+**Umfang 0.12.** Zuerst wird die Kampagne mit 16 direkt wählbaren Leveln spielbar. Es gibt einen Spielmodus. Nur die vorhandenen Register begrenzen die Programme. Auf dem aktiven Portal endet der Versuch sofort mit Erfolg. Der einfache Prüfer sucht eine nachspielbare Lösung. Werkstatt, Generator, zusätzlicher Knobelmodus und formale Nachweise sind spätere Ausbaustufen. Die [Stilreferenz](stil.md) und die Einstellungen mit Silber und mittlerem Tempo als Vorgaben gelten für die erste Fassung.
 
 | ID | Regel | Begründung |
 |---|---|---|
-| R1 | Für Kinder ab etwa sechs Jahren, Einstieg auch gemeinsam mit Erwachsenen. | Bestimmt Textmenge, Hilfe und Touch-Bedienung. |
-| R2 | Alle Kristalle sind Pflicht. Das Portal darf vorher überquert werden. | Macht Umwege und die Reihenfolge der Besuche wichtig. |
-| R3 | Üben mit viel Platz, Knobeln mit knappem Budget. | Ein Kind kann denselben Weg erst verstehen und dann verkürzen. |
-| R4 | In Version 1 genügen Funktionsaufrufe für Wiederholungen. Schleifen und Bedingungen folgen gegebenenfalls später. | So bleibt die Befehlsauswahl überschaubar. |
-| R5 | Eindeutigkeit bezieht sich standardmäßig auf das kürzeste Programm. | Zwei verschiedene Programme können dieselbe Bewegung auslösen. |
-| R6 | Lokale Spielstände, Export als Datei, kein Konto. | Funktioniert offline. Gerätewechsel erfolgt von Hand. |
+| R1 ✓ | Für Kinder ab etwa sechs Jahren, Einstieg auch gemeinsam mit Erwachsenen. | Bestimmt Textmenge, Hilfe und Touch-Bedienung. |
+| R2 ✓ | Alle Kristalle sind Pflicht. Das Portal darf vorher überquert werden. | Macht Umwege und die Reihenfolge der Besuche wichtig. |
+| R3 | Zunächst eine Variante je Level. Ein gesonderter Knobelmodus ist zurückgestellt. | Kinder können jeden Weg im Rahmen der eingerichteten Register ausprobieren. |
+| R4 ✓ | In Version 1 genügen Funktionsaufrufe für Wiederholungen. Schleifen und Bedingungen folgen gegebenenfalls später. | So bleibt die Befehlsauswahl überschaubar. |
+| R5 ✓ | Für die spätere formale Prüfung bezieht sich Eindeutigkeit standardmäßig auf das kürzeste Programm. | Zwei verschiedene Programme können dieselbe Bewegung auslösen. |
+| R6 ✓ | Lokale Spielstände, Export als Datei, kein Konto. | Funktioniert offline. Gerätewechsel erfolgt von Hand. |
 | R7 ✓ | Eine Stufe hinauf mit „Sprung“. Mit „Vor“ fällt der Roboter gefahrlos auf tiefer gelegene Felder. | Tiefe Absätze können den direkten Rückweg versperren. |
 | R8 ✓ | Isometrische Ansicht mit fester Neigung. Seitliches Ziehen dreht die Welt, der Kompass unten rechts stellt die Standardansicht wieder her. | Gleich große Felder erleichtern das Zählen und Planen. |
 | R9 ✓ | Links zieht man die Kacheln von der oberen Befehlsleiste nach unten in die Register. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion `{1}` mit vier Plätzen. |
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
-**Stand.** Diese Spezifikation beschreibt den geplanten ersten spielbaren Release. Vor der Implementierung prüfen wir gemeinsam insbesondere R1 bis R6.
+**Stand.** Der [Implementierungsplan](implementierungsplan.md) trennt den spielbaren Umfang M1 bis M4 von späteren Vorhaben. Die Lizenz bleibt bis vor der Veröffentlichung offen.
 
 ## 02 · Spielfeld und Regeln
 
@@ -60,7 +60,7 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 
 **S04 · Sammeln.** Beim Betreten eines Kristallfelds wird dieser einmal automatisch eingesammelt. Die Anzeige nennt gesammelte und benötigte Anzahl. Alle Kristalle dürfen in beliebiger Reihenfolge besucht werden. Der letzte Kristall aktiviert das Portal. Bei null Kristallen ist es von Beginn an aktiv.
 
-**S05 · Erfolg.** Der erste Schritt auf das aktive Portal muss der letzte ausführbare Schritt des Programms sein. Sind noch Befehle übrig, stoppt der Versuch mit „Du bist schon da. Entferne die übrigen Befehle.“ Die Oberfläche bietet an, einen überflüssigen Rest im Hauptprogramm zu entfernen. Dabei entfernt sie in derselben rückgängig zu machenden Änderung auch die Definitionen der dadurch ungenutzten Funktionen. Innerhalb einer Funktion markiert sie den Rest, ohne die Funktion zu verändern.
+**S05 · Erfolg.** Sobald der Roboter auf dem aktiven Portal landet, ist das Level geschafft. Der Lauf endet nach der Landung, auch mitten in einer Funktion. Verbleibende Befehle in dieser Funktion und im Hauptprogramm werden übersprungen. Der Entwurf bleibt unverändert. Auf `>G` gewinnt `FL` nach genau einem Schritt, der Roboter blickt weiterhin nach Osten.
 
 **S06 · Ende.** Läuft das Programm vorher aus, bleibt der Roboter sichtbar stehen. Auf dem inaktiven Portal lautet der Hinweis „Sammle erst alle Kristalle.“ Sonst lautet er „Dein Programm ist zu Ende. Wie geht es weiter?“ Keine Leben, Zeitlimits oder Punktabzüge.
 
@@ -86,7 +86,7 @@ Jedes Hauptregister nimmt einen Grundbefehl oder einen der verfügbaren Aufrufe 
 
 Leere, unbenutzte Funktionen sind erlaubt. Aufrufe leerer Funktionen und belegte Funktionen ohne Aufruf dürfen im Entwurf stehen. Vor dem Start markiert das Pult diese Stellen und erklärt, was zu ändern ist.
 
-**P03 · Platz und Laufzeit.** Pro Level legt die Werkstatt drei Größen fest. Die Standardwerte entsprechen der Abbildung in Abschnitt 04. Die folgenden Grenzen sind ein Vorschlag für die erste Version.
+**P03 · Platz und Laufzeit.** Die Leveldatei legt drei Größen fest. Die Standardwerte entsprechen der Abbildung in Abschnitt 04. Die folgenden Grenzen sind ein Vorschlag für die erste Version.
 
 | Einstellung | Standard | Vorgeschlagener Bereich |
 |---|---|---|
@@ -96,7 +96,7 @@ Leere, unbenutzte Funktionen sind erlaubt. Aufrufe leerer Funktionen und belegte
 
 Freie Register sind nicht zwischen den Bereichen übertragbar. Die Oberfläche zeigt die Belegung jedes Bereichs getrennt. Die Zähler ändern sich erst nach erfolgreichem Ablegen, bei `{}` erst nach der Funktionswahl.
 
-Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Jede Funktionsdefinition zählt einmal. Nur beim Knobeln kann eine Zusatzaufgabe diese Summe weiter begrenzen. Die konfigurierten Register bleiben dabei sichtbar. Die maximale Zahl ausgeführter Einzelbefehle ist die Länge des Hauptprogramms multipliziert mit der größten Funktionslänge, ohne Funktionen einfach die Länge des Hauptprogramms. Der Standard erlaubt bis zu 48 Einzelbefehle. Ein Aufruf selbst erzeugt keinen weiteren Bewegungsschritt.
+Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Jede Funktionsdefinition zählt einmal. Die Summe beschreibt den Platzbedarf des gesamten Entwurfs, auch bei frühem Erfolg. In 0.12 gilt kein zusätzliches Gesamtbudget. Die maximale Zahl ausgeführter Einzelbefehle ist die Länge des Hauptprogramms multipliziert mit der größten Funktionslänge, ohne Funktionen einfach die Länge des Hauptprogramms. Der Standard erlaubt bis zu 48 Einzelbefehle. Ein Aufruf selbst erzeugt keinen weiteren Bewegungsschritt.
 
 **Beispiel.** Hauptprogramm `AAA`, Funktion `LSRF`. Die Anzeige meldet 3/12 und 4/4. Die Lösung belegt insgesamt sieben Register und führt zwölf Einzelbefehle aus.
 
@@ -113,7 +113,7 @@ Während der automatischen Ausführung sind „Start“ und „Schritt“ inakti
 
 In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Für den automatischen Lauf stehen „Langsam“, „Mittel“ und „Schnell“ zur Wahl. Standard ist „Mittel“.
 
-**Zeit je Grundbefehl.** Als erste Abstimmung sind 1.000 ms für „Langsam“, 500 ms für „Mittel“ und 250 ms für „Schnell“ vorgesehen. Diese Werte dienen der Umsetzung. Im Menü stehen nur die Namen. Interpreter, Bewegung und Registermarkierung folgen demselben Takt. Ein Funktionsaufruf hat keine eigene Wartezeit. Der Renderer zeichnet unabhängig davon mit der verfügbaren Bildrate. Bei einem langsamen Gerät darf die Darstellung länger dauern. Kein Befehl wird übersprungen. Ein Wechsel wirkt ab dem nächsten Grundbefehl. „Schritt“ führt genau einen Grundbefehl im gewählten Tempo aus und wartet dann wieder.
+**Zeit je Grundbefehl.** Es gelten 1.000 ms für „Langsam“, 500 ms für „Mittel“ und 250 ms für „Schnell“. Diese Werte dienen der Umsetzung. Im Menü stehen nur die Namen. Interpreter, Bewegung und Registermarkierung folgen demselben Takt. Ein Funktionsaufruf hat keine eigene Wartezeit. Der Renderer zeichnet unabhängig davon mit der verfügbaren Bildrate. Bei einem langsamen Gerät darf die Darstellung länger dauern. Kein Befehl wird übersprungen. Ein Wechsel wirkt ab dem nächsten Grundbefehl. „Schritt“ führt genau einen Grundbefehl im gewählten Tempo aus und wartet dann wieder.
 
 **P05 · Korrigieren.** Bearbeiten während der Ausführung ist gesperrt. Die erste Änderung nach einem Halt, Fehler oder Erfolg stellt die Ausgangslage wieder her. Ein leerer Entwurf darf gespeichert werden. „Start“ und „Schritt“ sind erst mit gültigem Programm möglich. Die Oberfläche erklärt jeweils, was fehlt. Zum Entfernen der Kacheln dient die separate, rückgängig zu machende Aktion „Alles löschen“.
 
@@ -121,15 +121,17 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 **U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Oben rechts öffnen Zahnrad und „Einstellungen“ die persönlichen Optionen. Das Fragezeichen daneben erklärt die aktuelle Ansicht.
 
-![Startbildschirm mit 16 frei wählbaren Übungsleveln, einer Vorschau von Treppenlicht und dem Zugang zu den Einstellungen.](bilder/start.png)
+![Früherer Entwurf mit 16 frei wählbaren Leveln, einer Vorschau von Treppenlicht und dem Zugang zu den Einstellungen.](bilder/start.png)
 
-- **Erster Besuch.** „Üben“ und Level 01 sind ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Name, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
-- **Rückkehr.** Die letzte Auswahl aus Level und Modus bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
-- **Weitere Wege.** „Sammlung“ öffnet eigene, importierte und erzeugte Aufgaben. „Rätsel erzeugen“ öffnet G01, „Werkstatt“ den Editor. Im Spiel öffnet ein Tipp auf die Tafel mit Nummer und Levelname die Navigation zu Levelauswahl und Einstellungen. Ihr Tooltip lautet „Levelauswahl und Einstellungen“. Ein laufender Versuch pausiert an der nächsten Befehlsgrenze. Escape öffnet dieselbe Navigation, wenn kein Popup oder anderer Dialog aktiv ist.
+*Die Abbildung zeigt eine frühere Planung. Anstelle der Modustasten steht der Fortschritt. Die zusätzlichen Wege zu Sammlung, Generator und Werkstatt entfallen.*
 
-**U07 · Fortschritt in der Levelauswahl.** Beide Modustasten zeigen gelöste und angebotene Aufgaben nach L04. Das Bild zeigt einen Beispielspielstand mit 11 von 16 Übungen und 3 von 8 Knobelaufgaben. Die Taste des gewählten Modus zeigt einen Haken auf Creme. Ein grünes Häkchen an einer Nummer bedeutet „in diesem Modus gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
+- **Erster Besuch.** Level 01 ist ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Name, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
+- **Rückkehr.** Die letzte Levelauswahl bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
+- **Navigation.** Im Spiel öffnet ein Tipp auf die Tafel mit Nummer und Levelname die Navigation zu Levelauswahl und Einstellungen. Ihr Tooltip lautet „Levelauswahl und Einstellungen“. Ein laufender Versuch pausiert an der nächsten Befehlsgrenze. Escape öffnet dieselbe Navigation, wenn kein Popup oder anderer Dialog aktiv ist.
 
-„Knobeln“ behält die Nummern und Kapitelplätze aus L01. Wo keine Variante existiert, steht ein Strich anstelle der Taste. Die Hilfe erklärt „Für dieses Level gibt es keine Knobelaufgabe.“ Der Wechsel behält das Level bei, wenn es im Zielmodus verfügbar ist. Sonst wählt das Spiel die letzte gültige Nummer dieses Modus oder die erste verfügbare. Beim Knobeln nennt die Vorschau zusätzlich das Platzbudget. Pfeiltasten wechseln zwischen verfügbaren Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Titel, Modus, Auswahl und Lösungsstatus.
+**U07 · Fortschritt in der Levelauswahl.** Ein gemeinsamer Zähler zeigt die Anzahl gelöster Level von insgesamt 16. Ein grünes Häkchen an einer Nummer bedeutet „gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
+
+Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Titel, Auswahl und Lösungsstatus.
 
 **U08 · Persönliche Einstellungen.** Oben stehen zwei unabhängige Auswahlen für die Spielwelt und den Roboter-Skin. Darunter liegen Spieltempo und Ton. Die Abbildung zeigt den ersten Besuch.
 
@@ -142,7 +144,7 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 | Spieltempo | Mittel | Langsam, Mittel oder Schnell. Das Tempo steuert die Befehlsausführung und die dazugehörige Bewegung nach P04. |
 | Ton | An | Schaltet sämtliche Spielgeräusche um. Ausschalten beendet laufende Klänge sofort. |
 
-Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und Escape führen zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Die Einstellungen verändern weder Levelgrenzen noch Prüfberichte. Programmlänge, Funktionen und Budgets gehören in die Werkstatt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
+Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und Escape führen zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Die Einstellungen verändern weder Levelgrenzen noch Prüfberichte. Programmlänge und Funktionen sind in der Leveldatei festgelegt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
 
 **U02 · Standard-Spieloberfläche.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Im Pult gibt es drei Bereiche ohne sichtbare Überschriften. Geschlossene Rahmen gruppieren die Kacheln. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
 
@@ -171,7 +173,7 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 ![Links die Auswahl zwischen Funktion 1 und 2 am dritten Register. Rechts steht dort der gewählte Aufruf von Funktion 2.](bilder/funktionswahl.png)
 
-**U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Erfolg bietet „Noch einmal“, „Knobelaufgabe“ sofern vorhanden und „Weiter“. Nach dem letzten Level geht es zur Werkstatt oder zum Generator.
+**U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Nach einem Erfolg kann man das Level wiederholen oder weiterspielen. Nach dem letzten Level geht es zur Levelauswahl.
 
 **U04 · Hilfe.** Unter den Befehlskacheln stehen keine Beschriftungen. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name als Tooltip, etwa „Sprung“, „Wende um 180°“ oder „Funktion aufrufen“. Bei einem zugewiesenen Aufruf nennt der Tooltip die Nummer, etwa „Funktion 1 aufrufen“. Beim Ziehen, Verlassen oder Drücken von Escape verschwindet er. Das gilt auch für die vier Steuertasten. Die Symbolnamen bleiben für Screenreader verfügbar.
 
@@ -198,17 +200,19 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 | 1 · Erste Schritte | Geradeaus, erster Kristall, Linkskurve, Rechtskurve | Programmieren und Beobachten unterscheiden. |
 | 2 · Orientierung | Wende nach Süden, erster Sprung, sicherer Fall, Rückweg um die Steilkante | Die Blickrichtung der Figur und die Höhe des nächsten Felds gemeinsam beachten. |
 | 3 · Umwege | Portal überqueren, Reihenfolge wählen, Kreuzung erneut besuchen, knapper Weg | Verstehen, dass der kürzeste Weg zum Portal nicht immer genügt. |
-| 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, Treppe mit engem Budget | Ein Muster erkennen und als Funktion nutzen. |
+| 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, Treppenlicht | Ein Muster erkennen und als Funktion nutzen. |
 
-**L02 · Üben.** Jedes Level startet mit den in der Werkstatt festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. Spätere Level dürfen auch mehrere Funktionen anbieten. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
+**L02 · Spielen.** Jedes Level startet mit den in der Leveldatei festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. Spätere Level dürfen auch mehrere Funktionen anbieten. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
 
-**L03 · Knobeln.** Mindestens acht der 16 Aufgaben haben ein zusätzliches knappes Budget. Die Karte bleibt identisch. Bei einer Aufgabe zum Erlernen von A muss der Prüfer zeigen, dass innerhalb des Knobelbudgets keine reine Folge aus F, S, L, R und U genügt. Bereits gelöste Übungsaufgaben bleiben beim Moduswechsel erhalten.
+**L03 · Zurückgestellt.** Für eine spätere Variante könnte ein zusätzliches Gesamtbudget Anreize zum Kürzen des Programms schaffen. Die Felder dafür bleiben im Austauschformat. Die aktuelle Oberfläche bietet weder Moduswahl noch Budgetanzeige.
 
-**L04 · Fortschritt.** Die Levelauswahl zeigt getrennt, welche Übungs- und Knobelaufgaben geschafft sind. Es gibt keine Rangliste. Für den Wechsel zwischen beiden Modi werden getrennte Programmentwürfe aufbewahrt. „Programm übernehmen“ kopiert auf Wunsch eine Lösung in den anderen Modus, wenn sie in dessen Grenzen passt. Eigene Aufgaben und erzeugte Rätsel haben eine separate Sammlung.
+**L04 · Fortschritt.** Die Levelauswahl zeigt den Fortschritt nach U07. Für jedes Level bleiben Entwurf und Lösungsstatus erhalten. Eine erneute Lösung zählt nicht doppelt. Es gibt keine Rangliste.
 
 **L05 · Ausprobieren mit Kindern.** Im Review mit Testspielenden beobachten wir, ob sie nach einer falschen Drehung die Ursache finden, ob sie erkennen, wann das Portal aktiv ist, und ob sie den Unterschied zwischen Plätzen und Schritten erklären können. Die formale Prüfung beantwortet diese Fragen nicht.
 
 ## 06 · Werkstatt für eigene Level
+
+*Ausblick ab M5. Aussagen zu Knobelaufgaben und vollständigen Prüfberichten setzen die spätere formale Prüfung voraus.*
 
 **E01 · Einstieg.** „Neu“ öffnet ein leeres 6 × 5-Raster. Daneben gibt es „Öffnen“, „Kopie bearbeiten“ und „Datei importieren“. Mitgelieferte Aufgaben bleiben erhalten. Ein erzeugtes Rätsel lässt sich als Entwurf übernehmen.
 
@@ -249,7 +253,7 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 
 **W03 · Schnittstelle.** Die Auswahl führt getrennte Listen für Welten und Roboter-Skins. Eine Welt liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Ein Roboter-Skin liefert eine stabile Kennung, einen Anzeigenamen und die Farben oder Texturen für das gemeinsame Modell. Jeder neue Skin steht automatisch in allen Welten bereit. Bei fehlender Lackierung greift das Spiel auf Silber zurück. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
 
-**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Welt und Roboter-Skin werden getrennt lokal gespeichert. Beim Weltwechsel bleibt der Skin erhalten und umgekehrt.
+**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Laufindex und Prüfergebnis bleiben erhalten. Welt und Roboter-Skin werden getrennt lokal gespeichert. Beim Weltwechsel bleibt der Skin erhalten und umgekehrt.
 
 **W05 · Ton.** Ton ist abschaltbar. Alle nötigen Informationen stehen auch visuell und als Text zur Verfügung. Beim Wechsel in einen anderen Browser-Tab pausieren Ausführung und Ton. Die Rückkehr erfordert ein bewusstes Fortsetzen.
 
@@ -277,7 +281,7 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
 
 ## 08 · Austauschformat für Level
 
-**D01 · Datei.** Ein Level ist ein UTF-8-JSON-Objekt, maximal 64 KiB. Der Vorschlag für Version 1 enthält genau die folgenden Felder. Die Karte „Treppenlicht“ ist ein eigenes Beispiel für das gemeinsame Review.
+**D01 · Datei.** Ein Level ist ein UTF-8-JSON-Objekt, maximal 64 KiB. Das Dateiformat bleibt bei Version 1. Es enthält genau die folgenden Felder. [Treppenlicht](../public/levels/treppenlicht.json) dient zugleich als Testdatei.
 
 ```json
 {
@@ -319,7 +323,7 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
 | Nach dem zweiten A | (4, 3, 2) → (3, 3, 2) | West | 1 von 2 |
 | Nach dem dritten A | (3, 4, 3) → (2, 4, 3) | West | 2 von 2, im Portal |
 
-Im Übungsmodus passt die ausgeschriebene Folge `LSRF LSRF LSRF` genau in die zwölf Hauptregister. Beim Knobeln passt `AAA` mit `A = LSRF` in sieben Plätze. Eine vollständige Durchzählung für dieses Beispiel mit den fünf Grundbefehlen und höchstens sieben belegten Plätzen ergab nur diese Lösung, auch mit der neuen Wende. Damit spart die Funktion hier Platz und ist für das Knobelbudget erforderlich. Die Werkstatt muss das beim Prüfen der Leveldatei selbst nachweisen.
+Die ausgeschriebene Folge `LSRF LSRF LSRF` passt genau in die zwölf Hauptregister. `AAA` mit `A = LSRF` belegt insgesamt sieben Plätze. Beide Programme gewinnen in zwölf Schritten. Die drei letzten Felder der Datei bleiben als Testdaten für spätere Prüfaufträge erhalten. In der Kampagne stehen sie auf `null`, `"none"` und `false`. Beide Fassungen sind ohne zusätzliches Budget spielbar.
 
 **D02 · Raster.** Die erste Zeichenkette ist die oberste Zeile. Ursprung links oben, x nach rechts, y nach unten, Zählung ab null. Ein Zeichen pro Feld, gleiche Zeilenlängen, jeweils 1 bis 16 Spalten und Zeilen. Punkt bedeutet Boden, `#` Wand, `*` Kristall, `G` Portal. Genau eines von `^`, `>`, `v`, `<` markiert Start und Blickrichtung. Weitere Zeichen sind unzulässig.
 
@@ -333,47 +337,51 @@ Im Übungsmodus passt die ausgeschriebene Folge `LSRF LSRF LSRF` genau in die zw
 | Treppenlicht | 12 | `[4]` | Zwölf Hauptregister, A mit vier Plätzen |
 | Zwei Muster | 8 | `[3, 5]` | Acht Hauptregister, A mit drei und B mit fünf Plätzen |
 
-`challengeBudget` ist entweder `null` für keinen Knobelmodus oder eine ganze Zahl von 1 bis zur Summe aller konfigurierten Register. Es begrenzt zusätzlich die Anzahl der insgesamt belegten Plätze. Die Einzelgrenzen bleiben immer gültig.
+`challengeBudget` ist entweder `null` oder eine ganze Zahl von 1 bis zur Summe aller konfigurierten Register. Erst eine spätere Knobelvariante würde die Summe der belegten Plätze zusätzlich begrenzen.
 
-**D04 · Prüfauftrag.** `uniqueness` ist `none`, `optimal` oder `budget`. Die Vorgabe gilt für den Knobelmodus. Ohne diesen sind nur `none` und `requireFunction: false` zulässig. `requireFunction: true` setzt mindestens eine verfügbare Funktion voraus und verlangt eine Aufgabe, die im Knobelmodus ohne Funktionsaufruf unmöglich ist. Die Verwendung aller verfügbaren Funktionen ist freiwillig. Der Aufruf wird nicht künstlich erzwungen.
+**D04 · Prüfauftrag für spätere Knobelvarianten.** `uniqueness` ist `none`, `optimal` oder `budget`. Die Vorgabe gilt für den Knobelmodus. Ohne diesen sind nur `none` und `requireFunction: false` zulässig. `requireFunction: true` setzt mindestens eine verfügbare Funktion voraus und verlangt eine Aufgabe, die im Knobelmodus ohne Funktionsaufruf unmöglich ist. Die Verwendung aller verfügbaren Funktionen ist freiwillig. Der Aufruf wird nicht künstlich erzwungen.
 
 **D05 · Import.** Unbekannte Versionen, doppelte Schlüssel, fehlende oder zusätzliche Felder und Grenzverletzungen führen zu verständlichen Fehlermeldungen. Bei gleicher ID und anderem Inhalt wird eine Kopie mit neuer ID angeboten. Datei und Fortschritt werden nie still überschrieben. Lösungen, Prüfnachweise, persönliche Einstellungen und Spielstand gehören nicht in die Leveldatei.
 
 ## 09 · Was der Prüfer nachweisen muss
 
+**Erster Durchgang (M4).** Nach der Erreichbarkeitsprüfung sucht der Prüfer innerhalb der Registergrenzen eine einzige Lösung und spielt sie mit dem Regelkern nach. Er darf beim ersten Treffer aufhören. Bleibt die begrenzte Suche ohne Nachweis, bleibt die Frage offen. Die Schnittstelle trennt Ergebnis, Programm und geprüfte Leveldaten, damit ein späterer Prüfer stärkere Aussagen ergänzen kann.
+
 **V01 · Formale Spielbarkeit.** Eine Karte ist strukturell gültig, wenn sie D01 bis D04, D06 und S01 erfüllt. Der Prüfer betrachtet begehbare Nachbarfelder in den vier Himmelsrichtungen. Er prüft jede Richtung getrennt nach S03. Gleich hoch oder abwärts gilt F, genau eine Stufe aufwärts gilt S. Bei größeren Höhenunterschieden führt die Verbindung nur abwärts.
 
 Vom Start aus müssen alle Kristalle und das Portal erreichbar sein. Das ist eine notwendige Vorprüfung ohne Budget. Sie reicht allein nicht aus. Ein Fall in eine Senke kann den Rückweg zu einem anderen Kristall abschneiden. Erst eine vollständige Route mit allen Kristallen und anschließendem Zielbesuch belegt die Lösbarkeit. Unerreichbare leere Bodenflächen sind eine Warnung. Unerreichbare Pflichtziele sind ein Fehler.
 
-**V02 · Lösbarkeit.** Eine Lösung besteht aus dem Hauptprogramm und den Definitionen aller verfügbaren Funktionen. Das Programm erfüllt P01 bis P03 und erreicht genau nach seiner letzten Aktion den Erfolg S05. Der Prüfer muss eine konkrete Lösung liefern, die sich mit den Regeln des Spielers nachspielen lässt. Er prüft die Länge des Hauptprogramms und jeder Funktion einzeln nach D03. Wo eine Lösung ohne Funktionsaufruf gefordert ist, muss der Prüfer sie separat nachweisen.
+**V02 · Lösbarkeit.** Eine Lösung besteht aus dem Hauptprogramm und den Definitionen aller verfügbaren Funktionen. Das gesamte gespeicherte Programm erfüllt P01 bis P03. Beim Nachspielen erreicht der Roboter das aktive Portal nach S05. Der letzte ausgeführte Befehl darf vor dem letzten belegten Register liegen. Der Prüfer muss eine konkrete Lösung liefern, die sich mit den Regeln des Spielers nachspielen lässt. Er prüft die Länge des Hauptprogramms und jeder Funktion einzeln nach D03.
+
+*Ausblick. Die folgenden Vergleiche V03 bis V10 beschreiben die spätere formale Prüfung. Sie sind keine Abnahmekriterien für M4.*
 
 **V03 · Drei verschiedene Vergleiche.**
 
 | Vergleich | Was gilt als gleich? | Zweck |
 |---|---|---|
-| Programm | Nach einheitlicher Benennung sind Hauptprogramm und alle verwendeten Definitionen identisch. | Maßgeblich für die Freigabe. |
-| Aktionen | Nach Ausschreiben aller Funktionsaufrufe steht dieselbe Folge aus F, S, L, R und U. | Zeigt unterschiedliche Schreibweisen derselben Bewegung. |
+| Programm | Nach einheitlicher Benennung sind das gesamte gespeicherte Hauptprogramm und alle Definitionen identisch, einschließlich übersprungener Befehle. | Maßgeblich für die Freigabe. |
+| Aktionen | Dieselbe Folge tatsächlich ausgeführter Grundbefehle bis zum Erfolg. | Zeigt unterschiedliche Schreibweisen derselben Bewegung. |
 | Weg | Dieselben besuchten Koordinaten (x, y, z) in derselben Reihenfolge, inklusive Start und Wiederbesuchen, ohne Drehungen. | Zeigt alternative Routen. |
 
 **Vertauschte Namen.** Der Prüfer kontrolliert zuerst die konkreten Platzgrenzen. Nur für den Vergleich gültiger Programme benennt er die Funktionen in der Reihenfolge ihres ersten Aufrufs um und ordnet ihre Definitionen entsprechend. `ABA` mit A = F und B = S zählt wie `BAB` mit A = S und B = F. Andere Aufteilungen derselben Aktionsfolge bleiben verschiedene Programme. Zum Nachspielen speichert der Bericht immer die gültige Originalbelegung.
 
-Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuchte Programmmenge. Ein optimales Programm minimiert belegte Plätze. Es muss weder den kürzesten Weg noch die wenigsten ausgeführten Schritte haben.
+Auf `>G` sind `F`, `FL` und `A` mit `A = FL` verschiedene Programme mit Kosten 1, 2 und 3. Alle führen nur `F` aus und nehmen denselben Weg. Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuchte Programmmenge. Ein optimales Programm minimiert belegte Plätze. Es muss weder den kürzesten Weg noch die wenigsten ausgeführten Schritte haben.
 
-**V04 · Eindeutigkeit.** Unter den erfolgreichen Programmen innerhalb aller Registergrenzen betrachten wir nur diejenigen, deren Gesamtzahl belegter Register das gewählte Budget einhält. Im Übungsmodus ist das die Summe der eingerichteten Register. Bleibt die Menge leer, ist der Modus unlösbar. Sonst sei m die kleinste vorkommende Kostenzahl.
+**V04 · Eindeutigkeit.** Unter den erfolgreichen Programmen innerhalb aller Registergrenzen betrachten wir nur diejenigen, deren Gesamtzahl belegter Register das gewählte Budget einhält. Ohne zusätzliches Budget ist das die Summe der eingerichteten Register. Bleibt die Menge leer, ist der Modus unlösbar. Sonst sei m die kleinste vorkommende Kostenzahl.
 
 - **none** erfordert mindestens eine Lösung. Weitere sind willkommen.
 - **optimal** erfordert genau ein Programm aus dieser Menge mit Kosten m. Längere Lösungen sind erlaubt.
 - **budget** erfordert genau ein Programm in der gesamten Menge. Das ist die strengste Einstellung.
 
-**V05 · Beispiel für die beiden Eindeutigkeitsziele.** Auf `<G` blickt der Roboter vom Portal weg. `UF` ist mit zwei Plätzen die einzige optimale Lösung. Bei drei verfügbaren Plätzen gewinnen auch `LLF` und `RRF`. Alle drei Folgen nehmen denselben Weg. Das Level erfüllt `optimal`, verfehlt bei Budget 3 aber `budget`. Der Prüfer darf die beiden Vierteldrehungen weder vor dem Zählen noch beim Kostenvergleich zu U zusammenfassen.
+**V05 · Beispiel für die beiden Eindeutigkeitsziele.** Auf `<G` blickt der Roboter vom Portal weg. `UF` ist mit zwei Plätzen die einzige optimale Lösung. Bei drei verfügbaren Plätzen gewinnen auch `LLF` und `RRF`. Auch `UFL` gewinnt mit drei belegten Plätzen, weil die letzte Drehung entfällt. Alle vier Programme nehmen denselben Weg. Das Level erfüllt `optimal`, verfehlt bei Budget 3 aber `budget`. Der Prüfer darf die beiden Vierteldrehungen weder vor dem Zählen noch beim Kostenvergleich zu U zusammenfassen.
 
 ## 10 · Suche, Nachweis und Grenzen
 
-**V06 · Grundbefehle.** Ohne Funktionsaufrufe durchsucht der Prüfer die Folgen aus F, S, L, R und U in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine Nachfolger. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
+**V06 · Grundbefehle.** Ohne Funktionsaufrufe durchsucht der Prüfer die Folgen aus F, S, L, R und U in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine weiteren Bewegungsschritte. Für den Programmvergleich im Budget zählen auch alle gültigen, noch bezahlbaren Ergänzungen hinter dem Erfolg. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
 
 **V07 · Mit Funktionen.** Die Referenzsuche prüft steigende Gesamtkosten. Sie betrachtet Hauptprogramme innerhalb der vorgegebenen Länge aus F, S, L, R, U und den eingerichteten Aufrufen. Für jede aufgerufene Funktion prüft sie Definitionen aus Grundbefehlen von Länge eins bis zur jeweiligen Grenze. Unbenutzte Funktionen sind leer. Alle Aufrufe desselben Namens verwenden dieselbe Definition.
 
-Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen Zweig. Für mehrere Funktionen gilt die Namensregel aus V03. Unterschiedliche Längen können die Belegung einschränken. Bei A mit zwei und B mit fünf Plätzen muss die Suche auch Lösungen erfassen, die zuerst B aufrufen. Das Suchlimit aus V10 gilt auch bei großen Konfigurationen.
+Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des aktiven Portals zählt das gesamte gültige Programm als Lösung. Zum Zählen der Programme sind auch unterschiedliche ungenutzte Enden von Funktionsdefinitionen und Hauptprogramm zu berücksichtigen. Für mehrere Funktionen gilt die Namensregel aus V03. Unterschiedliche Längen können die Belegung einschränken. Bei A mit zwei und B mit fünf Plätzen muss die Suche auch Lösungen erfassen, die zuerst B aufrufen. Das Suchlimit aus V10 gilt auch bei großen Konfigurationen.
 
 **V08 · Wann ist ein Ergebnis belastbar?**
 
@@ -382,11 +390,13 @@ Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen
 - Eindeutigkeit im Budget oder Unlösbarkeit erfordert eine vollständige Suche im jeweiligen Bereich oder einen gleichwertigen mathematischen Nachweis.
 - Ein abgebrochener oder erschöpfter Lauf liefert für offene Fragen **ungeklärt**. Bereits bewiesene Teilergebnisse bleiben sichtbar. Ein ungeklärtes Pflichtkriterium verhindert die Freigabe.
 
-**V09 · Bericht.** Die Höhenmatrix geht in den Fingerabdruck ein. Höhenänderungen und Änderungen am Befehlssatz entwerten frühere Prüfergebnisse. Für die Wende ist eine neue Regelfassung erforderlich. Pro Modus stehen Regelversion, Prüferkennung, Fingerabdruck der geprüften Leveldaten, untersuchte Grenzen, Suchaufwand, Abschlussgrund, minimale Kosten soweit bekannt und bis zu zwei verschiedene Zeugen je Vergleich zur Verfügung. Beim Vergleich von Wegen werden die dazugehörigen Programme mitgeführt. Ein gespeicherter Bericht dient der Wiederholung und Diagnose. Ein Import vertraut ihm nicht.
+**V09 · Bericht.** Die Höhenmatrix geht in den Fingerabdruck ein. Höhenänderungen und Änderungen am Befehlssatz entwerten frühere Prüfergebnisse. Die Regel für den sofortigen Erfolg trägt die Fassung 0.12. Im späteren vollständigen Bericht stehen Regelversion, Prüferkennung, Fingerabdruck der geprüften Leveldaten, untersuchte Grenzen, Suchaufwand, Abschlussgrund, minimale Kosten soweit bekannt und bis zu zwei verschiedene Zeugen je Vergleich zur Verfügung. Beim Vergleich von Wegen werden die dazugehörigen Programme mitgeführt. Ein gespeicherter Bericht dient der Wiederholung und Diagnose. Ein Import vertraut ihm nicht.
 
 **V10 · Suchgrenze.** Vorgeschlagen sind zunächst eine Million untersuchte Suchknoten pro Auftrag und ein sichtbarer Abbruchknopf. Die Werkstatt kann die Grenze ausdrücklich erhöhen. Ein Lauf im Hintergrund darf Eingaben nicht blockieren. Für die Freigabe zählt die Vollständigkeit des Nachweises, unabhängig von der Rechenzeit.
 
 ## 11 · Rätselgenerator
+
+*Ausblick ab M7. Die Profile setzen die spätere formale Prüfung voraus.*
 
 **G01 · Bedienelemente.** Schnellstart über „Einfach“, „Umwege“ oder „Muster“. Unter „Anpassen“ stehen Größe, Anzahl Kristalle, höchste erlaubte Höhenlage (0 bis 7), Mindestzahl der Höhenwechsel, gewünschte Mindestzahl an Drehungen, Hauptprogrammlänge, Anzahl und Länge der Funktionen, Knobelbudget, Eindeutigkeit und ein optionaler Startwert bereit. Der Startwert ist eine ganze Zahl von 0 bis 4294967295. Ohne Vorgabe erzeugt die App einen und zeigt ihn zum Teilen an.
 
@@ -398,7 +408,7 @@ Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen
 
 **G02 · Erzeugen.** Der Generator wählt zunächst eine lösbare Route oder ein wiederholtes Befehlsmuster, platziert die Figur, Kristalle und das Portal und ergänzt Hindernisse sowie alternative Wege. Auf der Zielroute führt S genau eine Stufe hinauf, F über ebene Flächen oder beliebig weit hinab auf das Nachbarfeld. Tiefe Absätze können Einbahnwege erzeugen. Der Prüfer berücksichtigt auch mögliche Abkürzungen durch Fallen und prüft, ob die Sammelreihenfolge noch zum Portal führt. „Einfach“ startet ebenerdig, „Umwege“ und „Muster“ verwenden standardmäßig die Höhen 0 bis 3 und mindestens einen Höhenwechsel. Die Zielroute ist nur ein Vorschlag. Der unabhängige Prüfer sucht auch nach Abkürzungen und alternativen Programmen. Die gewählte Schwierigkeit bezieht sich auf nachgewiesene Lösungen.
 
-**G03 · Auswählen.** Akzeptiert werden nur Kandidaten mit bestandenen Pflichtprüfungen, vom Start aus erreichbaren Bodenfeldern, mindestens einer Richtungsänderung und mindestens drei verschiedenen betretenen Feldern. Im Profil „Muster“ muss die optimale Lösung mindestens eine Funktion zweimal oder häufiger verwenden und Plätze sparen. Ohne verfügbare Funktion ist dieses Profil gesperrt. Die Mindestzahlen für Drehungen und Höhenwechsel müssen für jede kürzeste Programmlösung gelten. Jedes ausgeführte L, R oder U zählt als eine Drehung, auch bei wiederholten Funktionsaufrufen. Ein Sprung und ein Fall zählen jeweils als ein Höhenwechsel, unabhängig von der Fallhöhe. Beim Prüfen auf Duplikate wird die Höhenmatrix zusammen mit den Feldern gedreht oder gespiegelt. Für die Profile gelten die angegebenen Kostenbereiche für das kürzeste Programm. Das Knobelbudget entspricht dort diesen Mindestkosten. Im Übungsmodus gelten die je Level gewählten Registergrenzen aus P03. Von mehreren Kandidaten bevorzugt die Auswahl neue Wege und verschiedene Sammelreihenfolgen. Rotierte oder gespiegelte Duplikate der letzten 20 erzeugten Karten werden verworfen. Ein Prüfergebnis ersetzt keine pädagogische Erprobung.
+**G03 · Auswählen.** Akzeptiert werden nur Kandidaten mit bestandenen Pflichtprüfungen, vom Start aus erreichbaren Bodenfeldern, mindestens einer Richtungsänderung und mindestens drei verschiedenen betretenen Feldern. Im Profil „Muster“ muss die optimale Lösung mindestens eine Funktion zweimal oder häufiger verwenden und Plätze sparen. Ohne verfügbare Funktion ist dieses Profil gesperrt. Die Mindestzahlen für Drehungen und Höhenwechsel müssen für jede kürzeste Programmlösung gelten. Jedes ausgeführte L, R oder U zählt als eine Drehung, auch bei wiederholten Funktionsaufrufen. Ein Sprung und ein Fall zählen jeweils als ein Höhenwechsel, unabhängig von der Fallhöhe. Beim Prüfen auf Duplikate wird die Höhenmatrix zusammen mit den Feldern gedreht oder gespiegelt. Für die Profile gelten die angegebenen Kostenbereiche für das kürzeste Programm. Das Knobelbudget entspricht dort diesen Mindestkosten. Beim Spielen gelten die je Level gewählten Registergrenzen aus P03. Von mehreren Kandidaten bevorzugt die Auswahl neue Wege und verschiedene Sammelreihenfolgen. Rotierte oder gespiegelte Duplikate der letzten 20 erzeugten Karten werden verworfen. Ein Prüfergebnis ersetzt keine pädagogische Erprobung.
 
 **G04 · Wiederholbarkeit.** Gleiche Generatorversion, Parameter, Startwert und Ausschlussliste ergeben dasselbe Ergebnis. Die Ausschlussliste ist in einem expliziten Wiederholungsmodus leer. Zur exakten Weitergabe dient die Leveldatei. Pro Auftrag höchstens 500 Kandidaten. Vorschläge mit widersprüchlichen Parametern, etwa mehr Kristallen als freien Feldern, werden vor der Suche mit Begründung abgewiesen. Bei Abbruch oder ausbleibendem Treffer folgt eine Meldung mit konkreten Optionen wie „Mehr Plätze erlauben“. Kein stilles Lockern der Regeln.
 
@@ -406,7 +416,7 @@ Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen
 
 ## 12 · Browser-Architektur und Betrieb
 
-**T01 · Stack-Vorschlag.** Eine statisch auslieferbare Browser-App mit TypeScript, [Vite](https://vite.dev/guide/) und [React](https://react.dev/learn/extracting-state-logic-into-a-reducer). React verwaltet Menüs, Programmreihen und Editorwerkzeuge. [Three.js](https://threejs.org/) zeichnet die Blockwelt mit WebGL 2 und einer orthografischen Kamera. Der Drehpunkt liegt in der Kartenmitte. Pixeltexturen behalten durch Nächster-Nachbar-Filterung scharfe Kanten. Für die Feldwahl in der Werkstatt wird der Blickstrahl mit den Blockoberseiten geschnitten. Programm und Werkzeuge bleiben zugängliche HTML-Bedienelemente. Die kleinen Raster und die rundenweise Darstellung kommen ohne Physiksystem aus.
+**T01 · Technik.** Eine statisch auslieferbare Browser-App mit TypeScript, [Vite](https://vite.dev/guide/) und [React](https://react.dev/learn/extracting-state-logic-into-a-reducer). React verwaltet Menüs, Programmreihen und Editorwerkzeuge. [Three.js](https://threejs.org/) zeichnet die Blockwelt mit WebGL 2 und einer orthografischen Kamera. Der Drehpunkt liegt in der Kartenmitte. Pixeltexturen behalten durch Nächster-Nachbar-Filterung scharfe Kanten. Für die Feldwahl in der Werkstatt wird der Blickstrahl mit den Blockoberseiten geschnitten. Programm und Werkzeuge bleiben zugängliche HTML-Bedienelemente. Die kleinen Raster und die rundenweise Darstellung kommen ohne Physiksystem aus.
 
 | Baustein | Verantwortung | Darf nicht entscheiden über |
 |---|---|---|
@@ -419,13 +429,13 @@ Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen
 
 **T02 · Datenfluss.** Beim Start erhält der Regelkern eine unveränderliche Kopie der Karte und des Programms. Er liefert pro Einzelbefehl den Folgezustand und Ereignisse wie „Kristall eingesammelt“. Animationen folgen diesen Ereignissen. Spieler und Werkstatt verwenden dieselbe Darstellung. Der Prüfer nutzt denselben Regelkern unabhängig von der Bildrate.
 
-**T03 · Hintergrundarbeit.** Suche und Generator laufen in einem [Web Worker](https://developer.mozilla.org/de/docs/Web/API/Web_Workers_API). Jeder Auftrag trägt eine Kennung und die Fassung der Eingabe. Fortschritt und Abbruch bleiben vom Hauptfenster aus zugänglich. Eine Änderung der persönlichen Einstellungen löst keine neue Suche aus.
+**T03 · Hintergrundarbeit.** Für die Suche steht ein [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) zur Verfügung. Auch die spätere formale Suche und der Generator laufen in einem [Web Worker](https://developer.mozilla.org/de/docs/Web/API/Web_Workers_API). Jeder Auftrag trägt eine Kennung und die Fassung der Eingabe. Fortschritt und Abbruch bleiben vom Hauptfenster aus zugänglich. Eine Änderung der persönlichen Einstellungen löst keine neue Suche aus.
 
-**T04 · Qualitätssicherung.** Vorgesehen sind [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) für den Dateiaufbau mit ergänzender semantischer Prüfung, Vitest für Regelkern und Suche sowie Playwright für Browserabläufe. Kleine Suchräume werden zusätzlich mit einer unabhängig formulierten vollständigen Aufzählung verglichen.
+**T04 · Qualitätssicherung.** Vorgesehen sind [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) für den Dateiaufbau mit ergänzender semantischer Prüfung, Vitest für Regelkern und Suche sowie Playwright für Browserabläufe. Für die spätere formale Prüfung werden kleine Suchräume zusätzlich mit einer unabhängig formulierten vollständigen Aufzählung verglichen.
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
-**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
+**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält Entwürfe, Einstellungen und Fortschritt. Eigene Karten kommen mit der Werkstatt hinzu. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung und spielrelevanten Karteninhalt. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
@@ -439,17 +449,17 @@ Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen
 
 ## 14 · Abnahmebeispiele und Review
 
-Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
+Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fälle aus M1 bis M4 nach [Implementierungsplan](implementierungsplan.md). Vergleiche von Eindeutigkeit und Budgets sind für die spätere formale Prüfung reserviert. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
 
 | ID | Eingabe oder Handlung | Erwartung |
 |---|---|---|
 | A01 | `>G`, Budget 1 | Nur F löst. Beide Eindeutigkeitskriterien sind erfüllt. |
-| A02 | `>G`, Budget 3 | F ist optimal eindeutig. LRF, RLF und UUF sind weitere Lösungen im Budget. |
+| A02 | `>G`, Budget 3 | F ist optimal eindeutig. FL, LRF, RLF und UUF sind weitere Lösungen im Budget. FL führt nur F aus. |
 | A03 | `<G`, Budget 3 | UF ist mit Kosten 2 optimal eindeutig. LLF und RRF benötigen je drei Plätze. Das Budget erlaubt mehrere Lösungen mit demselben Weg. |
-| A04 | `>#G` | Portal nicht erreichbar. Strukturelle Prüfung weist die Karte zurück. |
+| A04 | `>#G` | Portal nicht erreichbar. Die gerichtete Erreichbarkeitsprüfung scheitert. |
 | A05 | `>.G`, Knobelbudget 1 | Erreichbar, aber zu wenig Platz. FF braucht zwei Plätze. |
-| A06 | `>G*`, Budget 5 | F reicht nicht. FFUF holt den Kristall und kehrt in vier Schritten zurück. FFLLF braucht fünf. |
-| A07 | `>G`, Programm FL | Portal zu früh erreicht. Überzählige Karte L markieren. |
+| A06 | `>G*`, fünf Hauptregister | F reicht nicht. FFUF holt den Kristall und kehrt in vier Schritten zurück. FFLLF braucht fünf. |
+| A07 | `>G`, Programm FL | Erfolg nach einem Schritt. L bleibt im Programm und wird übersprungen. Dasselbe gilt für A mit A = FL. |
 | A08 | `>.....G`, Budget 5 | Hauptprogramm AAA mit A = FF und AA mit A = FFF sind optimal. Beide ergeben sechs Vorwärtsschritte. |
 | A09 | Treppenlicht aus Abschnitt 08 | AAA mit A = LSRF sammelt beide Kristalle. Zwölf Einzelbefehle kosten sieben Plätze. |
 | A10 | Prüfung vor dem ersten Nachweis abbrechen | Ergebnis ungeklärt, kein Export als geprüftes Level. |
@@ -494,8 +504,8 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A49 | Beim Ersetzen einer Kachel die Funktionswahl mit Escape oder einem Tipp auf „Start“ außerhalb abbrechen | Nur die nummerierten Optionen sind sichtbar. Das Popup schließt. Kein Programmstart. Belegung, Reihenfolge, Laufzustand und Rückgängig-Verlauf bleiben erhalten. |
 | A50 | Eine vorhandene `{2}` innerhalb des Hauptprogramms verschieben | Die Nummer bleibt erhalten. Es öffnet sich kein Popup. |
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
-| A52 | Erster Besuch, dann Level 16 antippen | Zunächst sind Üben und 01 gewählt. Die Vorschau wechselt auf Treppenlicht mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
-| A53 | Gelöstes Level wählen, auf Knobeln und wieder zurück wechseln | Nummern bleiben an ihrem Platz. Beide Zähler, Markierungen und Entwürfe bleiben getrennt. Bei fehlender Variante greift U07. |
+| A52 | Erster Besuch, dann Level 16 antippen | Zunächst ist 01 gewählt. Die Vorschau wechselt auf Treppenlicht mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
+| A53 | Gelöstes Level wählen, ein anderes öffnen und zum ersten zurückkehren | Lösungsmarkierung und Entwurf bleiben erhalten. Jede Nummer zählt höchstens einmal. |
 | A54 | Aus einem laufenden Versuch über die Leveltafel zu den Einstellungen gehen. Mit Regenbogen zur Raumstation wechseln, dort Silber wählen und zurückkehren. | Beim Weltwechsel bleibt Regenbogen aktiv. Beim Skinwechsel bleibt die Raumstation sichtbar. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
 | A55 | „Schnell“ und Ton aus wählen, dann neu laden und „Schritt“ betätigen | Beide Einstellungen bleiben erhalten. Genau ein Grundbefehl läuft ohne Ton. |
 | A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
@@ -503,6 +513,6 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A58 | Treppenlicht mit `AAA` und `A = LSRF` in allen drei Tempostufen ausführen | Ausgehend von den Zeitwerten aus P04 dauern die zwölf Grundbefehle ohne Verzögerungen 12, 6 und 3 Sekunden. Registerfolge, Sammelstand und Ziel sind gleich. |
 | A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Es gibt genau vier Gruppen. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A59 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 
-**Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.
+**Spätere Freigabe.** Nach Ausbau der Werkstatt, der formalen Prüfung und des Generators werden auch die dafür vorgesehenen Fälle geprüft. Für den Generator sind je Profil 100 feste Startwerte vorgesehen. Ziel sind mindestens 95 gültige Aufgaben pro Profil. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.

@@ -1,0 +1,180 @@
+import { useMemo, useRef, type KeyboardEvent } from 'react'
+import { crystalCount, initialState, type Level } from '../core'
+import World from '../world/World'
+import { chapters } from './levels'
+import './menus.css'
+
+export type Preferences = {
+  world: 'forest' | 'space'
+  skin: 'silver' | 'rainbow'
+  speed: 1 | 2 | 4
+  sound: boolean
+}
+
+type HomeProps = {
+  levels: Level[]
+  selected: Level
+  prefs: Preferences
+  onSelect: (level: Level) => void
+  onPlay: () => void
+  onSettings: () => void
+  onHelp: () => void
+  solved: (level: Level) => boolean
+  hasDraft: boolean
+}
+
+type SettingsProps = {
+  prefs: Preferences
+  onChange: (p: Preferences) => void
+  onBack: () => void
+  onHelp: () => void
+}
+
+const artwork = (name: string) => `${import.meta.env.BASE_URL}menus/${name}.png`
+const number = (index: number) => String(index + 1).padStart(2, '0')
+
+function Icon({ name }: { name: string }) {
+  return <img alt="" className={`m-icon m-${name}`} src={artwork(name)} draggable={false} />
+}
+
+function Help({ onHelp }: Pick<HomeProps, 'onHelp'>) {
+  return <button className="m-plate m-help" aria-label="Hilfe" onClick={onHelp}>?</button>
+}
+
+export function Home({ levels, selected, prefs, onSelect, onPlay, onSettings, onHelp, solved, hasDraft }: HomeProps) {
+  const tiles = useRef<(HTMLButtonElement | null)[]>([])
+  const active = levels.findIndex(level => level.id === selected.id)
+  const state = useMemo(() => initialState(selected), [selected])
+  const crystals = crystalCount(selected)
+  const completed = levels.map(solved)
+  const solvedCount = completed.filter(Boolean).length
+
+  function navigate(event: KeyboardEvent, from: number) {
+    const moves: Record<string, number> = {
+      ArrowLeft: from - 1, ArrowRight: from + 1, ArrowUp: from - 4, ArrowDown: from + 4,
+      Home: 0, End: levels.length - 1,
+    }
+    const to = moves[event.key]
+    if (to == null) return
+    event.preventDefault()
+    const level = levels[to]
+    if (level) {
+      onSelect(level)
+      tiles.current[to]?.focus()
+    }
+  }
+
+  return <main className="m-screen">
+    <div className="m-stage">
+      <header className="m-title">
+        <h1><img src={artwork('logo')} alt="Roboter auf Kurs" draggable={false} /></h1>
+        <button className="m-plate m-options" onClick={onSettings}><Icon name="gear" />Einstellungen</button>
+        <Help onHelp={onHelp} />
+      </header>
+      <div className="m-home">
+        <section className="m-levels" aria-labelledby="m-heading">
+          <div className="m-progress">
+            <h2 id="m-heading">Levelauswahl</h2>
+            <span aria-label={`${solvedCount} von ${levels.length} gelöst`} role="img">
+              <Icon name="badge" />{solvedCount} / {levels.length}
+            </span>
+          </div>
+          <div className="m-panel m-chapters">
+            {chapters.map((title, row) => <section key={title}>
+              <h3>{title}</h3>
+              <div className="m-row">
+                {levels.slice(row * 4, row * 4 + 4).map((level, column) => {
+                  const index = row * 4 + column
+                  return <button key={level.id} className="m-plate m-level"
+                    ref={node => { tiles.current[index] = node }}
+                    aria-label={`Level ${number(index)}, ${level.title}, ${completed[index] ? 'gelöst' : 'noch offen'}`}
+                    aria-pressed={index === active} tabIndex={index === active ? 0 : -1}
+                    onKeyDown={event => navigate(event, index)}
+                    onClick={() => onSelect(level)}>
+                    {number(index)}{completed[index] && <Icon name="badge" />}
+                  </button>
+                })}
+              </div>
+            </section>)}
+          </div>
+        </section>
+        <section className="m-preview" aria-label="Levelvorschau">
+          <h2 className="m-plate m-name" aria-live="polite" aria-atomic="true">
+            <span>{number(active)}</span>{selected.title}
+            <span role="img" aria-label={`${crystals} ${crystals === 1 ? 'Kristall' : 'Kristalle'}`}>
+              <Icon name="gem" />{crystals}
+            </span>
+          </h2>
+          <div className="m-map">
+            <World level={selected} state={state} world={prefs.world} skin={prefs.skin} duration={0} preview />
+          </div>
+          <button className="m-plate m-go" onClick={onPlay}>
+            <Icon name="play" />{hasDraft ? 'Weiterspielen' : 'Losspielen'}
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+}
+
+function Gallery<T extends string>({ title, choices, current, onChoose }: {
+  title: string
+  choices: [T, string][]
+  current: T
+  onChoose: (choice: T) => void
+}) {
+  return <section className="m-panel m-gallery" aria-label={title}>
+    <h2>{title}</h2>
+    <div className="m-row">
+      {choices.map(([value, name]) =>
+        <button key={value} className="m-card" aria-pressed={current === value} onClick={() => onChoose(value)}>
+          <img alt="" className="m-art" src={artwork(value)} draggable={false} />
+          <span>{name}</span>
+          {current === value && <Icon name="badge" />}
+        </button>
+      )}
+    </div>
+  </section>
+}
+
+const speeds = [[1, 'Langsam'], [2, 'Mittel'], [4, 'Schnell']] as const
+
+export function Settings({ prefs, onChange, onBack, onHelp }: SettingsProps) {
+  return <div className="m-screen">
+    <div className="m-stage">
+      <header className="m-title m-settings-title">
+        <button className="m-plate m-return" onClick={onBack}><Icon name="back" />Zurück</button>
+        <h1><Icon name="settings-gear" />Einstellungen</h1>
+        <Help onHelp={onHelp} />
+      </header>
+      <div className="m-settings">
+        <Gallery title="Spielwelt" current={prefs.world}
+          choices={[['forest', 'Zauberwald'], ['space', 'Raumstation']]}
+          onChoose={world => onChange({ ...prefs, world })} />
+        <Gallery title="Roboter-Skin" current={prefs.skin}
+          choices={[['silver', 'Silber'], ['rainbow', 'Regenbogen']]}
+          onChoose={skin => onChange({ ...prefs, skin })} />
+        <section className="m-panel m-speed" aria-label="Spieltempo">
+          <h2><Icon name="tempo" />Spieltempo</h2>
+          <div className="m-row">
+            {speeds.map(([speed, name]) =>
+              <button key={speed} className="m-plate" aria-pressed={prefs.speed === speed}
+                onClick={() => onChange({ ...prefs, speed })}>
+                {name}{prefs.speed === speed && <Icon name="tick" />}
+              </button>)}
+          </div>
+        </section>
+        <section className="m-panel m-audio" aria-label="Ton">
+          <h2><Icon name="sound" />Ton</h2>
+          <div className="m-row">
+            <span id="m-sounds">Bewegungen und Spielsignale</span>
+            <button role="switch" aria-label="Ton" aria-checked={prefs.sound} aria-describedby="m-sounds"
+              onClick={() => onChange({ ...prefs, sound: !prefs.sound })}>
+              {prefs.sound ? 'An' : 'Aus'}
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+}

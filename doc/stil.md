@@ -62,7 +62,7 @@ Im Pult übernehmen Rahmen die Gruppierung. Die einzigen dauerhaften Texte darin
 
 ## 5 · Übertragung auf die Menüs
 
-**[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Links bündelt die braune Leiste die beiden Modi. Darunter liegen vier Kapitelzeilen mit je vier Nummern. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Der grüne Hauptknopf liegt unter der Vorschau. Die drei kleineren Wege zur Sammlung, zum Generator und zur Werkstatt bleiben optisch nachgeordnet.
+**[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Links steht in der braunen Leiste der Fortschritt für alle 16 Level. Darunter liegen vier Kapitelzeilen mit je vier Nummern. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Der grüne Hauptknopf liegt unter der Vorschau. Die Modustasten und die drei Wege zu Sammlung, Generator und Werkstatt im älteren Bildentwurf entfallen in Fassung 0.12.
 
 **[Einstellungen](bilder/einstellungen.png).** Links oben zeigt jede Welt eine kleine Insel mit Kristall. Rechts oben stehen die Roboter-Skins auf identischen Sockeln. Gleicher Kamerawinkel, gleiche Größe und gleiche Pose machen die Lackierungen vergleichbar. Die ausgewählte Karte jeder Gruppe trägt einen goldenen Rahmen, einen Haken und ein cremefarbenes Namensfeld. Neue Welten und Skins ergänzen ihre jeweilige Galerie. Bei Überlauf scrollt jede Galerie für sich. Darunter liegen die drei Tasten „Langsam“, „Mittel“ und „Schnell“ sowie der Tonschalter. Die gewählte Tempostufe ist cremefarben und mit einem Haken markiert.
 

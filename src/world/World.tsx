@@ -1,0 +1,49 @@
+import { useLayoutEffect, useRef } from 'react'
+import { Stage, type WorldProps } from './stage'
+import './world.css'
+
+export default function World(props: WorldProps) {
+  const view = useRef<HTMLCanvasElement>(null)
+  const guides = useRef<HTMLCanvasElement>(null)
+  const compass = useRef<HTMLCanvasElement>(null)
+  const stage = useRef<Stage | null>(null)
+  const latest = useRef(props)
+  useLayoutEffect(() => {
+    latest.current = props
+    stage.current?.update(props)
+  })
+  useLayoutEffect(() => {
+    const current = new Stage(view.current!, guides.current!, compass.current, latest.current)
+    stage.current = current
+    return () => {
+      current.dispose()
+      stage.current = null
+    }
+  }, [props.preview])
+
+  const { x, y, z, dir } = props.state
+  const heading = { N: 'Norden', E: 'Osten', S: 'Süden', W: 'Westen' }[dir]
+  return (
+    <div className="island-world" data-preview={!!props.preview}>
+      <canvas
+        className="island-view"
+        ref={view}
+        role="img"
+        style={{ cursor: props.preview ? 'default' : props.onCell ? 'crosshair' : 'grab' }}
+        aria-label={`Spielfeld. Roboter auf (${x}, ${y}), Höhe ${z}. Blick nach ${heading}.`}
+      />
+      <canvas className="island-guides" ref={guides} aria-hidden="true" />
+      {!props.preview && (
+        <button
+          type="button"
+          className="island-compass"
+          title="Kompass – Startansicht"
+          aria-label="Kompass – Startansicht"
+          onClick={() => stage.current?.reset()}
+        >
+          <canvas ref={compass} width="33" height="33" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  )
+}

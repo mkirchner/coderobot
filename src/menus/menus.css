@@ -1,0 +1,262 @@
+.m-screen {
+  width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  color: #fff4d8;
+  font: bold 1rem/1.2 'DejaVu Sans', sans-serif;
+  scrollbar-color: #827bb2 #19182e;
+}
+
+.m-screen *, .m-screen *::before, .m-screen *::after { box-sizing: border-box }
+.m-screen :is(h1,h2,h3,button) { margin: 0; font: inherit; color: inherit }
+.m-screen button {
+  appearance: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+  min-height: 44px;
+  min-width: 44px;
+}
+.m-screen img { display: block; user-select: none }
+.m-screen img, .m-plate, .m-progress, .m-panel { image-rendering: pixelated }
+.m-screen button:focus-visible { outline: 3px solid #fff4d8; outline-offset: 4px }
+.m-screen button:active { transform: translateY(3px) }
+@media (hover: hover) {
+  .m-screen button:hover { filter: brightness(1.13) }
+}
+
+/* Die Vorlage misst 1440 × 888. Eine Einheit skaliert mit der Breite der Menüfläche. */
+.m-stage {
+  container-type: inline-size;
+  width: min(100%, clamp(900px, 162dvh, 1800px));
+  min-height: 100%;
+  margin-inline: auto;
+  display: grid;
+  align-content: center;
+}
+.m-stage > * {
+  --u: calc(100cqw / 1440);
+  font-size: max(.9375rem, 22 * var(--u));
+  margin-inline: calc(48 * var(--u));
+}
+.m-stage h2 { font-size: max(1.125rem, 28 * var(--u)) }
+.m-title, .m-progress, .m-progress span, .m-name span, .m-settings h2, .m-settings-title h1 {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+}
+.m-title { margin-block: calc(24 * var(--u)) calc(34 * var(--u)); min-height: calc(90 * var(--u)) }
+.m-title h1 { margin-right: auto }
+.m-title h1 > img:only-child:not(.m-icon) { width: calc(856 * var(--u)) }
+.m-screen .m-plate {
+  --plate: url('/menus/plum.png');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(15 * var(--u));
+  position: relative;
+  height: calc(68 * var(--u));
+  padding-bottom: 3px;
+  border-image: var(--plate) 17 fill / clamp(12px, 17 * var(--u), 18px) / 0 0 4px;
+}
+.m-options { width: calc(254 * var(--u)) }
+.m-icon { width: 1.25em; flex: none }
+.m-gear { width: 1.36em }
+.m-title .m-help { font-size: max(1.35rem, 30 * var(--u)); width: calc(76 * var(--u)) }
+.m-home, .m-settings { display: grid; margin-bottom: calc(48 * var(--u)) }
+.m-home { grid-template-columns: 546fr 753fr; gap: calc(45 * var(--u)) }
+.m-panel, .m-progress {
+  position: relative;
+  isolation: isolate;
+}
+.m-panel::before, .m-progress::before, .m-level[aria-pressed=true]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.m-panel::before {
+  inset: -2px -3px -7px;
+  z-index: -3;
+  border-image: url('/menus/group.png') 23 fill / clamp(17px, 23 * var(--u), 23px);
+}
+.m-progress {
+  height: max(58px, 102 * var(--u));
+  justify-content: space-between;
+  padding-inline: calc(32 * var(--u));
+}
+.m-progress::before {
+  inset: -3px -3px -5px;
+  border-image: url('/menus/rail.png') 28 fill / clamp(19px, 28 * var(--u), 28px);
+}
+.m-progress span { font-size: max(1rem, 24 * var(--u)) }
+.m-badge { width: calc(32 * var(--u)) }
+.m-chapters {
+  margin-top: max(16px, 20 * var(--u));
+  display: grid;
+  gap: max(16px, 30 * var(--u));
+  padding: calc(26 * var(--u)) calc(31 * var(--u)) calc(24 * var(--u));
+}
+.m-chapters h3 { margin-bottom: max(8px, 9.5 * var(--u)) }
+.m-row { display: flex; gap: max(10px, 16 * var(--u)) }
+.m-row > * { flex: 1 }
+.m-row .m-level {
+  --plate: url('/menus/purple.png');
+  height: calc(71 * var(--u));
+  font-size: max(1.125rem, 28 * var(--u));
+  color: #302843;
+}
+.m-level .m-badge, .m-card .m-badge {
+  position: absolute;
+  top: calc(-7 * var(--u));
+  right: calc(-3 * var(--u));
+}
+.m-screen .m-plate[aria-pressed=true] { --plate: url('/menus/cream.png'); color: #302843 }
+.m-level[aria-pressed=true]::before {
+  inset: -5px -5px -9px;
+  border-image: url('/menus/selection.png') 16 / 16px;
+}
+.m-preview {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  min-width: 0;
+}
+.m-preview .m-name {
+  font-size: max(1.125rem, 26 * var(--u));
+  width: max(19rem, 443 * var(--u));
+  max-width: 100%;
+  min-height: 44px;
+  justify-content: start;
+  padding-inline: 1em;
+  gap: 1em;
+}
+.m-name span:first-child { color: #ffd45a; font-size: .92em }
+.m-name span:last-child { margin-left: auto; font-size: .86em; gap: .55em }
+.m-gem { width: 1.5em }
+.m-map { position: relative; width: 100%; min-height: 0; margin-block: calc(22 * var(--u)) }
+.m-preview .m-go {
+  --plate: url('/menus/green.png');
+  color: #302843;
+  font-size: max(1.125rem, 28 * var(--u));
+  width: max(14rem, 360 * var(--u));
+  height: max(52px, 78 * var(--u));
+}
+.m-play { width: 1em }
+
+/* Einstellungen */
+.m-title .m-return { width: calc(192 * var(--u)) }
+.m-title.m-settings-title { justify-content: space-between }
+.m-title.m-settings-title h1 { font-size: max(1.5rem, 38 * var(--u)); margin: 0 }
+.m-title .m-settings-gear { width: 1.18em }
+.m-settings {
+  grid-template-columns: 650fr 654fr;
+  gap: calc(32 * var(--u)) calc(40 * var(--u));
+}
+.m-settings .m-panel { padding: calc(32 * var(--u)) calc(34 * var(--u)) calc(27 * var(--u)) }
+.m-settings .m-gallery { padding-bottom: calc(41 * var(--u)) }
+.m-settings h2 { min-height: calc(36 * var(--u)); margin-bottom: calc(16 * var(--u)) }
+.m-gallery h2 { margin-bottom: calc(21 * var(--u)) }
+.m-gallery .m-row { margin-inline: calc(-5 * var(--u)) }
+.m-settings .m-card {
+  --edge: max(3px, 5 * var(--u));
+  --cut: max(4px, 6 * var(--u));
+  --shape: polygon(
+    2em 0, calc(100% - 2em) 0, calc(100% - 2em) 1em, calc(100% - 1em) 1em,
+    calc(100% - 1em) 2em, 100% 2em, 100% calc(100% - 2em), calc(100% - 1em) calc(100% - 2em),
+    calc(100% - 1em) calc(100% - 1em), calc(100% - 2em) calc(100% - 1em), calc(100% - 2em) 100%,
+    2em 100%, 2em calc(100% - 1em), 1em calc(100% - 1em), 1em calc(100% - 2em),
+    0 calc(100% - 2em), 0 2em, 1em 2em, 1em 1em, 2em 1em);
+  isolation: isolate;
+  position: relative;
+  font-size: var(--cut);
+  padding: calc(2.4 * var(--edge));
+}
+.m-card::before, .m-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #716293;
+  clip-path: var(--shape);
+  z-index: -2;
+}
+.m-card::after { inset: var(--edge); background: #101128; z-index: -1; font-size: .75em }
+.m-card[aria-pressed=true]::before { background: #ffd45a }
+.m-card .m-badge { top: calc(1.8 * var(--edge)); right: calc(1.8 * var(--edge)) }
+.m-art { width: 100% }
+.m-card span {
+  display: grid;
+  place-items: center;
+  height: max(36px, 61 * var(--u));
+  margin-top: 2px;
+  font-size: max(.95rem, 23 * var(--u));
+  background: #43375f;
+}
+.m-card[aria-pressed=true] span { color: #302843; background: #ffedcb }
+.m-settings .m-speed .m-row { gap: max(5px, 12 * var(--u)) }
+.m-speed .m-plate { height: calc(66 * var(--u)); gap: .45em }
+.m-tick { width: 1em }
+.m-settings h2 .m-icon { width: 1.4em }
+.m-audio .m-row { align-items: center; min-height: max(44px, 66 * var(--u)) }
+.m-audio span { color: #cdc6ed; font-size: .95em }
+.m-audio button {
+  position: relative;
+  background: #514a73;
+  flex: 0 0 auto;
+  width: max(95px, 128 * var(--u));
+  height: max(44px, 60 * var(--u));
+  border: 4px solid #101128;
+  padding-left: 2.4em;
+  font-size: max(.94rem, 20 * var(--u));
+}
+.m-audio button::after {
+  content: '';
+  position: absolute;
+  inset: 8% auto 13% 4%;
+  aspect-ratio: 1;
+  background: #ffedcb;
+  box-shadow: 0 3px #292442;
+}
+.m-audio button[aria-checked=true] { background: #6fe2a1; color: #302843; padding: 0 2.4em 0 0 }
+.m-audio button[aria-checked=true]::after { inset-inline: auto 4%; box-shadow: 0 3px #2a8868 }
+.m-panel::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 9px;
+  pointer-events: none;
+  background: repeating-linear-gradient(#19152c64 0 1px, transparent 1px 4px);
+}
+@container (max-width: 860px) {
+  .m-stage > * {
+    --u: min(.7px, 0.1cqw);
+    width: min(94cqw, 550px);
+    justify-self: center;
+    margin-inline: 0;
+  }
+  .m-title { margin-block: 16px; flex-wrap: wrap; justify-content: center; gap: 12px }
+  .m-title h1 { width: 100%; margin: 0; display: flex; justify-content: center }
+  .m-title h1 > img:only-child:not(.m-icon) { width: 100% }
+  .m-title .m-options { width: 192px }
+  .m-title .m-help { width: 52px }
+  .m-home, .m-settings { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 24px }
+  .m-preview { grid-row: 1 }
+  .m-preview .m-name { width: min(100%, 340px); font-size: 1rem; gap: .75em; padding-inline: 1.15em }
+  .m-preview .m-go { height: 48px; font-size: 1.125rem }
+  .m-map { height: clamp(165px, 28svh, 308px); margin-block: 6px }
+  .m-progress { padding-inline: 22px }
+  .m-badge { width: 22px }
+  .m-chapters { padding: 18px 20px 24px; gap: 16px }
+  .m-row .m-level { height: max(45px, 8cqw); font-size: 1.125rem }
+  .m-level .m-badge { top: -5px; right: -3px }
+  .m-title.m-settings-title h1 { order: -1 }
+  .m-title .m-return { width: 125px }
+  .m-settings .m-panel { padding: 16px 16px 20px }
+  .m-settings h2 { margin-bottom: 12px }
+  .m-settings .m-gallery { padding-bottom: 16px }
+  .m-card span { font-size: clamp(.85rem, 3.8cqw, 1.25rem) }
+  .m-speed .m-plate { font-size: clamp(.78rem, 3.5cqw, 1.125rem); gap: .25em }
+  .m-audio span { font-size: .9rem }
+}

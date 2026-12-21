@@ -1,24 +1,56 @@
 # Roboter auf Kurs
 
-Ein geplantes Browser-Rätselspiel mit programmierbarem Roboter in einer isometrischen, drehbaren 3D-Blockwelt, wechselbaren Pixelwelten und einer Werkstatt für eigene und automatisch erzeugte Aufgaben.
+Ein Browser-Rätselspiel mit 16 frei wählbaren Aufgaben. Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Die Levelauswahl ist der Startbildschirm. Du kannst direkt mit **01 Geradeaus** beginnen oder auf **16 Treppenlicht** die Funktionen ausprobieren.
 
-**[Spielspezifikation 0.11 zum gemeinsamen Review](doc/spielspec.md)**
+## Lokal starten
 
-Der [Implementierungsplan](doc/implementierungsplan.md) beschreibt den Weg vom gemeinsamen Review über das erste spielbare Level „Treppenlicht“ bis zur Offline-Version. Er ordnet alle 59 Abnahmefälle den Etappen zu.
+Du brauchst Node.js 22.12 oder neuer mit npm. Im Projektordner genügen zwei Befehle.
 
-Der Entwurf beginnt mit neun Entscheidungen und endet mit konkreten Abnahmebeispielen. R7 bis R9 und die Standard-Spieloberfläche sind festgelegt. Die Levelauswahl ist der Startbildschirm. Der Roboter trägt in jeder Welt den gewählten Skin. Links stehen standardmäßig zwölf Hauptregister und vier Register für Funktion `{1}`. Pro Level sind Programmlänge, Anzahl der Funktionen und ihre jeweilige Länge einstellbar. Der Roboter springt eine Stufe hinauf, fällt ohne Schaden und kann mit einem U-Pfeil in einem Schritt um 180° wenden. Dieses Repository enthält derzeit nur Dokumentation.
+```sh
+npm ci
+npm run dev
+```
 
-| Dokument | Inhalt |
-|---|---|
-| [Spiel-Spec](doc/spielspec.md) | Spielablauf, Bedienung, Level, Skins, Editor, Generator, formale Prüfung, Architektur und Abnahme |
-| [Stilreferenz](doc/stil.md) | Standard-Spieloberfläche, Maße, Farben, Zustände und Layout auf kleinen Bildschirmen |
-| [Startbildschirm](doc/bilder/start.png) | Levelauswahl mit Vorschau und Fortschritt pro Modus |
-| [Einstellungen](doc/bilder/einstellungen.png) | Spielwelt, Roboter-Skin, Spieltempo und Ton |
-| [Spielansicht](doc/bilder/programm.png) | Die gemeinsame `{}`-Kachel wird von oben ins dritte Register gezogen |
-| [Funktionswahl](doc/bilder/funktionswahl.png) | Auswahl beim Ablegen und Register 03 nach Bestätigung von `{2}` |
-| [Zwei Funktionen](doc/bilder/register-scroll.png) | Braune Leisten und lavendelfarbene Register vor und nach dem Scrollen |
-| [Kameravergleich](doc/bilder/blockwelt.png) | Die linke, isometrische Ansicht ist ausgewählt |
-| [Recherche zum Maus-Roboter-Spiel](doc/recherche.md) | Gesicherte Informationen, Erfahrungen aus Rezensionen und offene Fragen |
-| [Quellenprotokoll](doc/quellen.md) | WDR, App-Stores, Fundstellen, Versionen und Grenzen der Recherche |
+Öffne die von Vite angezeigte Adresse im Browser, normalerweise [http://localhost:5173](http://localhost:5173). Die App wird über HTTP geladen. Auch für die gebaute Fassung ist ein lokaler oder statischer Webserver erforderlich.
 
-Für Kommentare eignen sich die Kennungen im Text, zum Beispiel R5 für die Bedeutung von Eindeutigkeit oder S05 für das Verhalten am Portal.
+## Spielen
+
+1. Wähle eine Nummer und drücke **Losspielen**. Die Vorschau zeigt Karte und Kristallzahl.
+2. Ziehe eine Befehlskachel von oben auf einen Platz. Alternativ tippe erst den Befehl, dann den Platz an. Mit Pfeiltasten und Eingabe geht das auch. Im ersten Level reichen drei Kacheln **Vor**.
+3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
+4. Überquere das Portal bei Bedarf mehrmals. Sobald du mit allen Kristallen auf dem Portal landest, hast du gewonnen. Übrige Befehle werden übersprungen.
+5. Über den Levelnamen oder Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her.
+
+<details>
+<summary>Treppenlicht mit einer Funktion lösen</summary>
+
+Lege in Funktion {1} die vier Befehle Links, Sprung, Rechts und Vor ab. Ziehe die gemeinsame Kachel {} dreimal ins Hauptprogramm und wähle jeweils {1}. Der Roboter führt zwölf Grundbefehle aus und sammelt zwei Kristalle. Du kannst den Weg auch in Einzelschritten verfolgen.
+
+</details>
+
+## Speichern und Prüfen
+
+Einstellungen, letzte Auswahl, Programme und gelöste Level liegen lokal in IndexedDB. Verwende denselben Browser und dieselbe Adresse einschließlich Port, damit der Spielstand wieder verfügbar ist. Nach dem Neuladen öffnet **Weiterspielen** das Programm mit dem Roboter am Start. Bei einem Speicherfehler steht ein Sicherungsdownload zur Verfügung. Ein Import dieser Sicherung ist noch offen.
+
+Der einfache Prüfer läuft in einem Web Worker. Er prüft die Erreichbarkeit, sucht innerhalb einer festen Grenze nach einem Programm und spielt die gefundene Lösung mit dem Regelkern nach. **Eine Lösung zeigen** lässt deinen Entwurf unverändert. Ein offenes Ergebnis bedeutet, dass die Suche keine abschließende Aussage erlaubt. Optimalität und Eindeutigkeit bleiben offen.
+
+## Entwicklung und Tests
+
+Die Oberfläche nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Eine Softwaredarstellung steht für Browser ohne WebGL 2 bereit. Regelkern, Pult, Welt, Menüs und Prüfer liegen unter [src](src). Die Spieldaten stehen in [levels.ts](src/menus/levels.ts), das JSON-Beispiel unter [Treppenlicht](public/levels/treppenlicht.json).
+
+| Befehl | Wirkung |
+| --- | --- |
+| `npm run typecheck` | Strikte TypeScript-Prüfung |
+| `npm test` | Vitest-Tests |
+| `npm run test:e2e` | Playwright-Tests in Chromium mit eigenem Vite-Server |
+| `npm run build` | Typprüfung und Produktionsbuild in `dist/` |
+| `npm run preview` | Lokale Vorschau des Produktionsbuilds |
+| `npm run check` | Build, Vitest und Playwright nacheinander |
+
+Für die Browser-Tests einmalig `npx playwright install chromium` ausführen, sofern Chromium nicht bereits unter `/usr/bin/chromium` installiert ist. Ein anderer Browserpfad lässt sich über `CHROMIUM_PATH` auswählen. Der Testserver verwendet standardmäßig Port 4173. Bei Bedarf lässt sich `PLAYWRIGHT_PORT` setzen.
+
+## Stand der Umsetzung
+
+Die [Spielspezifikation 0.12](doc/spielspec.md) und der [Implementierungsplan](doc/implementierungsplan.md) beschreiben den spielbaren Stand M1 bis M4 und den Ausblick. Die [Stilreferenz](doc/stil.md) enthält Entwürfe der Spielansicht und der Menüs. Die Kampagne nutzt einen Modus mit den pro Level verfügbaren Registern. Werkstatt, Generator, zusätzlicher Knobelmodus, formale Nachweise und Offlinebetrieb per Service Worker sind für spätere Etappen vorgesehen. Die Lizenzwahl steht noch aus.
+
+Die [Recherche](doc/recherche.md) und das [Quellenprotokoll](doc/quellen.md) dokumentieren die Vorarbeiten.
