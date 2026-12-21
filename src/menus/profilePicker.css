@@ -1,0 +1,46 @@
+.m-profile:has([aria-expanded=true]) { z-index: 1 }
+.m-profile-picker { position: relative; min-width: 0 }
+.m-profile-picker :is(button, [role=option]) {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  width: 100%;
+  min-height: max(48px, 64 * var(--u));
+  padding: .25em .6em .32em;
+  text-align: left;
+  cursor: pointer;
+}
+.m-profile-picker .m-face { flex: none; width: clamp(28px, 40 * var(--u), 44px) }
+.m-profile-picker span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.m-profile-picker button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.m-profile-picker button[role=combobox] {
+  --surface: url('/menus/purple.png');
+  color: #302843;
+  border-image: var(--surface) 17 fill / clamp(12px, 17 * var(--u), 18px) / 0 0 4px;
+}
+.m-profile-picker button[aria-expanded=true] { --surface: url('/menus/cream.png') }
+.m-profile-picker .m-chevron { width: .82em; flex: none }
+.m-profile-picker [aria-expanded=true] .m-chevron { transform: rotate(180deg) }
+.m-profile-picker [role=listbox] {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 100%;
+  width: min(94cqw - 32px, 12em);
+  max-height: min(44dvh, 12em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: clamp(14px, 20 * var(--u), 22px) solid transparent;
+  border-image: url('/menus/group.png') 23 fill;
+  filter: drop-shadow(0 6px 0 #100f27aa);
+}
+.m-profile-picker [data-highlight=true] {
+  color: #302843;
+  border-image: url('/menus/purple.png') 17 fill / clamp(12px, 17 * var(--u), 18px);
+}
+.m-profile-picker .m-badge { flex: none; width: 1em }
