@@ -428,10 +428,10 @@ export class Stage {
       const v = point.clone().project(this.camera)
       return new Vector2(((1 + v.x) * this.width) / 2, ((1 - v.y) * this.height) / 2)
     }
-    const size = clamp(this.scale * 0.21, 11, 21)
+    const size = clamp(this.scale * 0.32, 17, 32)
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.font = 'bold ' + size + 'px sans-serif'
+    ctx.font = size + 'px ' + getComputedStyle(this.overlay).fontFamily
     ctx.lineJoin = 'round'
     ctx.strokeStyle = '#27233f'
     ctx.fillStyle = '#ffedcb'

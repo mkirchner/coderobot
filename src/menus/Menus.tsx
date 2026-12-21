@@ -68,8 +68,8 @@ export function Home({ levels, selected, prefs, onSelect, onPlay, onSettings, on
     <div className="m-stage">
       <header className="m-title">
         <h1><img src={artwork('logo')} alt="Roboter auf Kurs" draggable={false} /></h1>
-        <button className="m-plate m-options" onClick={onSettings}><Icon name="gear" />Einstellungen</button>
         <Help onHelp={onHelp} />
+        <button className="m-plate m-options" aria-label="Einstellungen" onClick={onSettings}><Icon name="gear" /></button>
       </header>
       <div className="m-home">
         <section className="m-levels" aria-labelledby="m-heading">

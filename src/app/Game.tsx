@@ -77,10 +77,11 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
         collision={player.collision} hint={hint} duration={player.duration}
         onRotate={() => { player.pause(); if (firstView) onViewed() }} />
       <header className="game-head">
-        <button className="game-plate game-title" title="Levelauswahl und Einstellungen"
-          aria-label={'Level ' + label} aria-description="Levelauswahl und Einstellungen" onClick={() => open('menu')}>
+        <button className="game-plate game-title"
+          aria-label={'Level ' + label} aria-describedby="menu-tip" onClick={() => open('menu')}>
           <LevelGrid />{label}
         </button>
+        <span id="menu-tip" role="tooltip">Levelauswahl und Einstellungen</span>
         <div className="game-plate game-gems" role="status" aria-label={player.count + ' von ' + total + (total === 1 ? ' Kristall' : ' Kristallen')}>
           <Diamond />
           {player.count} / {total}

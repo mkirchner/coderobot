@@ -15,11 +15,11 @@ npm run dev
 
 ## Spielen
 
-1. Wähle eine Nummer und drücke **Losspielen**. Die Vorschau zeigt Karte und Kristallzahl.
+1. Wähle eine Nummer und drücke **Losspielen**. Die Vorschau zeigt Karte und Kristallzahl. Das Zahnrad oben rechts öffnet die Einstellungen.
 2. Tippe oben auf die Befehlskacheln. Jeder Tipp schreibt einen Befehl in das goldumrandete Register. Der Cursor rückt von selbst weiter. Für Level 01 genügt es, dreimal auf **Vor** zu tippen.
 3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
 4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zeigt neben dem Diamanten die gesammelten Kristalle und neben den Fußspuren die ausgeführten Schritte. Übrige Befehle werden übersprungen.
-5. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 16 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
+5. Auf der Erfolgstafel ist keine Aktion vorausgewählt. Mit Tab erreichst du die Symboltasten. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 16 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
 6. Über die Levelnummer oder mit Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Mit dem Mausrad, zwei Fingern oder + und − zoomst du. Beim Drehen bleibt der Zoom gleich, auch wenn der Kompass die Welt wieder wie am Start ausrichtet.
 
 **Korrigieren.** Tippe auf ein belegtes Register und dann oben auf den neuen Befehl. **Kachel löschen** entfernt den markierten Befehl. Nach dem letzten Platz leuchtet der Zähler gold. Tippe dann auf den Platz, den du ändern möchtest.
@@ -56,6 +56,8 @@ Für die Browser-Tests einmalig `npx playwright install chromium` ausführen, so
 
 ## Stand der Umsetzung
 
-Die [Spielspezifikation 0.12](doc/spielspec.md) und der [Implementierungsplan](doc/implementierungsplan.md) beschreiben den spielbaren Stand M1 bis M4 und den Ausblick. Die [Stilreferenz](doc/stil.md) enthält Entwürfe der Spielansicht und der Menüs. Die Kampagne nutzt einen Modus mit den pro Level verfügbaren Registern. Werkstatt, Generator, zusätzlicher Knobelmodus, formale Nachweise und Offlinebetrieb per Service Worker sind für spätere Etappen vorgesehen. Die Lizenzwahl steht noch aus.
+Die [Spielspezifikation 0.12](doc/spielspec.md) und der [Implementierungsplan](doc/implementierungsplan.md) beschreiben den spielbaren Stand M1 bis M4 und den Ausblick. Die [Stilreferenz](doc/stil.md) enthält Entwürfe der Spielansicht und der Menüs. Die Kampagne nutzt einen Modus mit den pro Level verfügbaren Registern. Werkstatt, Generator, zusätzlicher Knobelmodus, formale Nachweise und Offlinebetrieb per Service Worker sind für spätere Etappen vorgesehen. Die Lizenzwahl für das Spiel steht noch aus.
+
+Die Pixelschrift [Jersey 10](https://github.com/scfried/soft-type-jersey) stammt von The Soft Type Project Authors (© 2023). Die unveränderte WOFF2-Datei (Latin, Regular) aus [@fontsource/jersey-10 5.3.1](https://www.npmjs.com/package/@fontsource/jersey-10/v/5.3.1) und die [SIL Open Font License 1.1](public/fonts/jersey-10-OFL.txt) liegen in `public/fonts/`. Der Browser lädt die Schrift direkt vom Spielserver.
 
 Die [Recherche](doc/recherche.md) und das [Quellenprotokoll](doc/quellen.md) dokumentieren die Vorarbeiten.

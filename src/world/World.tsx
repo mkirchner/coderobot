@@ -37,7 +37,6 @@ export default function World(props: WorldProps) {
         <button
           type="button"
           className="island-compass"
-          title="Kompass – Startansicht"
           aria-label="Kompass – Startansicht"
           onClick={() => stage.current?.reset()}
         >

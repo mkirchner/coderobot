@@ -31,7 +31,7 @@ export default function Check({ level, onClose }: { level: Level; onClose: () =>
           <section key={i}>
             <h3>{i === 0 ? 'Hauptprogramm' : 'Funktion ' + i}</h3>
             <div className="game-solution">{row.map((code, index) =>
-              <span role="img" aria-label={names[code]} title={names[code]} key={index}><Glyph code={code} scale={2}/></span>)}
+              <span role="img" aria-label={names[code]} key={index}><Glyph code={code} scale={2}/></span>)}
             </div>
           </section>))}
     <p><button className="game-action green" onClick={onClose}>{working ? 'Abbrechen' : 'Zurück zum Spiel'}</button></p>

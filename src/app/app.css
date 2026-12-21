@@ -1,8 +1,15 @@
+@font-face {
+  font-family: "Jersey 10";
+  src: url("/fonts/jersey-10-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
 * { box-sizing: border-box }
 body, #root { height: 100dvh; overflow: hidden }
 body, dialog {
   color: #fff4d8;
-  font: bold 18px/1.35 "DejaVu Sans", sans-serif;
+  font: 1.75rem/1.12 "Jersey 10", sans-serif;
+  font-synthesis: none;
   overscroll-behavior: none;
 }
 #root, .game-full { isolation: isolate }
@@ -35,30 +42,30 @@ button:disabled { cursor: default }
 .game-plate {
   --bevel: polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px));
   pointer-events: auto;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
   gap: clamp(4px, 1.5cqw, 14px);
   min-height: clamp(44px, 7.6cqw, 69px); padding: 5px 10px 12px;
   clip-path: var(--bevel); border: 0;
   background: #43375f; box-shadow: inset 0 0 0 4px #302843, inset 0 -10px #302843, inset 0 7px #746695;
-  font-size: clamp(14px, 2.45cqw, 22px);
+  font-size: clamp(21px, 3.8cqw, 34px);
 }
 button.game-plate:hover { background-color: #564976 }
 button.game-plate:focus-visible { box-shadow: inset 0 0 0 4px #ffd45a }
 button.game-plate:active { transform: translateY(3px) }
 .game-title {
   color: #ffd45a;
-  font-size: clamp(18px, 3cqw, 27px);
+  font-size: clamp(27px, 4.65cqw, 42px);
   padding-inline: clamp(10px, 3cqw, 28px);
   margin-right: auto;
 }
-.game-title svg { width: .85em; color: #fff4d8 }
+.game-title svg { width: .56em; color: #fff4d8 }
 .game-gems { min-width: min(17cqw, 150px); white-space: nowrap }
 .game-gems svg { width: clamp(18px, 3.6cqw, 33px); height: auto }
-.game-help { min-width: clamp(44px, 8.3cqw, 76px); font-size: clamp(20px, 3.4cqw, 31px) }
+.game-help { min-width: clamp(44px, 8.3cqw, 76px); font-size: clamp(30px, 5cqw, 46px) }
 .game-message {
   position: absolute; bottom: max(10px, 3%); left: 3%;
-  max-width: min(490px, 73%); padding: .65em .9em;
-  font-size: clamp(13px, 2.2cqw, 18px); line-height: 1.3;
+  max-width: min(490px, 73%); padding: .45em .6em;
+  font-size: clamp(20px, 3.4cqw, 28px);
   background: #1a1b37ee; border: 2px solid #827bb2; box-shadow: 0 4px #100f27;
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   pointer-events: none;
@@ -69,14 +76,15 @@ button.game-plate:active { transform: translateY(3px) }
   width: 100%; height: 100dvh; max-width: none; max-height: none;
 }
 .game-dialog {
-  width: min(480px, 94vw); max-width: none; max-height: 90dvh; padding: clamp(16px, 4vw, 28px);
+  width: min(520px, 94vw); max-width: none; max-height: 90dvh; padding: clamp(16px, 4vw, 28px);
   background: #252441; border: 3px solid #b699fb;
   box-shadow: 0 0 0 5px #100f27, 0 6px 0 5px #100f27;
   overflow-wrap: anywhere;
 }
 .game-dialog::backdrop { background: #080721aa }
 .game-dialog header { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 20px }
-.game-dialog h2 { margin: 0; font-size: 1.4em }
+.game-dialog h2 { margin: 0; font-size: 1.4em; line-height: 1 }
+.game-dialog p { margin-block: .75em }
 .game-options { display: grid; gap: 12px }
 .game-action {
   min-height: 46px; min-width: 46px; padding: 8px 14px 11px;
@@ -97,13 +105,55 @@ button.game-plate:active { transform: translateY(3px) }
   .game-head { top: max(env(safe-area-inset-top), 4px); right: 2% }
   .game-message { max-width: 77%; padding: 5px 8px; gap: 3px; bottom: 4px }
 }
+@media (max-width: 540px), (max-height: 480px) {
+  .game-dialog { font-size: 1.5rem; padding: 16px }
+}
 @container (max-width: 490px) {
   .game-title { gap: 6px }
   .game-plate { padding: 4px 10px 8px }
 }
 .game-solution { display: grid; grid-template-columns: repeat(4, minmax(44px, 62px)); gap: 6px }
-.game-solution span { display: grid; place-items: center; height: 48px; color: #2f254d; background: #bda9ef }
+.game-solution span { position: relative; display: grid; place-items: center; height: 48px; color: #2f254d; background: #bda9ef }
 @container (max-width: 490px) {
-  .game-message[role="alert"] { flex-wrap: nowrap; gap: 6px }
-  .game-message button { flex: 0 0 95px; padding: 3px 6px 6px }
+  .game-message[role="alert"] { gap: 6px }
+  .game-message button { padding: 3px 6px 6px }
+}
+
+@container (min-width: 316px) and (max-width: 490px) {
+  .game-message[role="alert"] { flex-wrap: nowrap }
+  .game-message button { flex: 0 0 95px }
+}
+@container (max-width: 315px) {
+  .game-message { max-width: calc(97% - 60px); padding: 5px 8px; bottom: 4px }
+}
+
+.p-notice, [role="tooltip"], .game-solution span::after, .island-compass::after {
+  z-index: 10;
+  pointer-events: none;
+  color: #fff4d8;
+  text-align: center;
+  background: #302843;
+  font-size: 24px;
+  line-height: 1;
+  border: 2px solid #e4b07e;
+  padding: 7px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 0 #100e28;
+}
+#menu-tip, .game-solution span::after, .island-compass::after {
+  position: absolute;
+  display: none;
+  width: max-content;
+  max-width: 196px;
+}
+#menu-tip { top: calc(100% + 6px); left: 0 }
+.game-solution span::after, .island-compass::after {
+  content: attr(aria-label);
+  bottom: calc(100% + 6px);
+  right: 0;
+}
+.game-solution span:nth-child(4n+1)::after, .game-solution span:nth-child(4n+2)::after { left: 0; right: auto }
+.game-title:focus-visible + #menu-tip, .island-compass:focus-visible::after { display: block }
+@media (hover: hover) {
+  .game-title:hover + #menu-tip, .island-compass:hover::after, .game-solution span:hover::after { display: block }
 }

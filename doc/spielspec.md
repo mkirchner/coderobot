@@ -122,7 +122,7 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ## 04 · Was die Spielenden sehen
 
-**U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Oben rechts öffnen Zahnrad und „Einstellungen“ die persönlichen Optionen. Das Fragezeichen daneben erklärt die aktuelle Ansicht.
+**U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Ganz oben rechts öffnet das Zahnrad die persönlichen Optionen. Der Name „Einstellungen“ ist für Screenreader verfügbar. Das Fragezeichen links daneben erklärt die aktuelle Ansicht. Auch auf dem Telefon bleiben beide Symbole in einer Zeile mit dem Logo.
 
 ![Früherer Entwurf mit 16 frei wählbaren Leveln, einer Vorschau von Level 16 und dem Zugang zu den Einstellungen.](bilder/start.png)
 
@@ -182,7 +182,7 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 **Erfolgsbildschirm.** Nach der Landung auf dem aktiven Portal öffnet sich die Tafel „Geschafft!“ im Pixelstil. Eine Reihe zeigt die Zahl der gesammelten Kristalle mit einem Diamanten dahinter und die Zahl der ausgeführten Grundbefehle mit Fußspuren dahinter. Auch null Kristalle erhalten eine Pixelziffer.
 
-Darunter stehen von links nach rechts drei Symboltasten. Das Raster öffnet die „Levelauswahl“. Der Kreispfeil „Noch einmal“ bringt den Roboter mit demselben Programm an den Ausgangspunkt zurück. Der Rechtspfeil „Weiter“ öffnet das nächste Level. Im letzten Level bleibt „Weiter“ sichtbar und inaktiv. Der Fokus liegt dann auf „Levelauswahl“, sonst auf „Weiter“. Die Namen der Tasten sind als Tooltip und für Screenreader verfügbar. Escape oder ein Tipp neben die Tafel schließt sie ohne weitere Aktion. Der Roboter bleibt am Ziel.
+Darunter stehen von links nach rechts drei Symboltasten. Das Raster öffnet die „Levelauswahl“. Der Kreispfeil „Noch einmal“ bringt den Roboter mit demselben Programm an den Ausgangspunkt zurück. Der Rechtspfeil „Weiter“ öffnet das nächste Level. Im letzten Level bleibt der Rechtspfeil sichtbar und inaktiv. Beim Öffnen liegt der Fokus auf der Überschrift. Erst Tab wählt die erste Taste an. Die Namen der Tasten sind für Screenreader verfügbar. Auch bei Fokus und unter dem Mauszeiger bleiben die Tasten reine Symbole. Escape oder ein Tipp neben die Tafel schließt sie ohne weitere Aktion. Der Roboter bleibt am Ziel.
 
 ![Erfolgstafel mit Roboterkopf, Schriftzug „Geschafft!“, einem Kristall und vier Schritten.](bilder/erfolg.png)
 
@@ -526,7 +526,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Es gibt genau vier Gruppen. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
 | A60 | Leeres Hauptprogramm öffnen, dreimal „Vor“ und dann Hauptregister 09 antippen | Goldener Rand zuerst auf 01, nach jedem Tipp ein Feld weiter bis 04. Auch nach Wahl von 09 bleibt er auf 04. Das Programm lautet `FFF`. |
 | A61 | Level 16 und Level 08 in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Level 16 quer zum Weg von Osten, in Level 08 quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
-| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe. „Weiter“ ist im letzten Level deaktiviert. „Noch einmal“ erhält das Programm. |
+| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe, ohne Vorauswahl oder eingeblendete Beschriftung. „Weiter“ ist im letzten Level deaktiviert. „Noch einmal“ erhält das Programm. |
 
 **Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 

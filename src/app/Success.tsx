@@ -1,4 +1,3 @@
-import { useLayoutEffect, useRef } from 'react'
 import { Diamond, Footprints, LevelGrid, NextArrow } from './Icons'
 import PixelNumber from './PixelNumber'
 import { Glyph } from '../pult/Glyph'
@@ -42,16 +41,10 @@ function Celebration() {
 }
 
 export default function Success({ crystals, steps, onNext, onReplay, onHome, onClose }: SuccessProps) {
-  const next = useRef<HTMLButtonElement>(null)
-  useLayoutEffect(() => {
-    // Ohne Folgelevel bleibt der Fokus auf der ersten Taste (Levelauswahl).
-    next.current?.focus()
-  }, [])
-
   return <Modal title="Geschafft!" className="victory" closeOnBackdrop onClose={onClose}>
     <div className="victory-content">
       <Celebration />
-      <h2><img src={heading} alt="Geschafft!" /></h2>
+      <h2 tabIndex={-1}><img src={heading} alt="Geschafft!" /></h2>
       <div className="victory-stats">
         <div role="img" aria-label={crystals + (crystals === 1 ? ' Kristall' : ' Kristalle')}>
           <PixelNumber value={crystals} /><Diamond />
@@ -63,7 +56,7 @@ export default function Success({ crystals, steps, onNext, onReplay, onHome, onC
       <div className="victory-actions">
         <button aria-label="Levelauswahl" onClick={onHome}><LevelGrid /></button>
         <button aria-label="Noch einmal" onClick={onReplay}><Glyph code="reset" /></button>
-        <button aria-label="Weiter" ref={next} disabled={!onNext} onClick={onNext}><NextArrow /></button>
+        <button aria-label="Weiter" disabled={!onNext} onClick={onNext}><NextArrow /></button>
       </div>
     </div>
   </Modal>
