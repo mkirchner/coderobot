@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import { crystalCount, initialState, type Level } from '../core'
 import { Gift, itemLabel } from '../app/Icons'
 import type { WorldProps } from '../world/stage'
@@ -41,12 +41,33 @@ function Icon({ name }: { name: string }) {
 }
 
 export function Home({ profile, levels, selected, prefs, onSelect, onPlay, onSettings, onHelp, solved, hasDraft }: HomeProps) {
+  const list = useRef<HTMLDivElement>(null)
   const tiles = useRef<(HTMLButtonElement | null)[]>([])
   const active = levels.findIndex(level => level.id === selected.id)
   const state = useMemo(() => initialState(selected), [selected])
   const crystals = crystalCount(selected)
   const completed = levels.map(solved)
-  const solvedCount = completed.filter(Boolean).length
+
+  useLayoutEffect(() => {
+    const container = list.current
+    const chapter = tiles.current[active]?.closest('section')
+    if (!chapter || !container) return
+    const showOverflow = () => {
+      const { scrollHeight, clientHeight, scrollTop } = container
+      container.toggleAttribute('data-more', scrollHeight - clientHeight > scrollTop + 1)
+    }
+    // Beim Zurückkehren und beim Drehen des Geräts auch die Kapitelüberschrift zeigen.
+    const observer = new ResizeObserver(() => {
+      chapter.scrollIntoView({ block: 'nearest' })
+      showOverflow()
+    })
+    observer.observe(container)
+    container.addEventListener('scroll', showOverflow)
+    return () => {
+      observer.disconnect()
+      container.removeEventListener('scroll', showOverflow)
+    }
+  }, [active])
 
   function navigate(event: KeyboardEvent, from: number) {
     const moves: Record<string, number> = {
@@ -59,27 +80,21 @@ export function Home({ profile, levels, selected, prefs, onSelect, onPlay, onSet
     const level = levels[to]
     if (level) {
       onSelect(level)
-      tiles.current[to]?.focus()
+      tiles.current[to]?.focus({ preventScroll: true })
     }
   }
 
   return <main className="m-screen">
-    <div className="m-stage">
+    <div className="m-stage m-landing">
       <header className="m-title">
         <h1><img src={artwork('logo')} alt="Roboter auf Kurs" draggable={false} /></h1>
         <HeaderActions profile={profile} onHelp={onHelp} onSettings={onSettings} />
       </header>
       <div className="m-home">
-        <section className="m-levels" aria-labelledby="m-heading">
-          <div className="m-progress">
-            <h2 id="m-heading">Levelauswahl</h2>
-            <span aria-label={`${solvedCount} von ${levels.length} gelöst`} role="img">
-              <Icon name="badge" />{solvedCount} / {levels.length}
-            </span>
-          </div>
-          <div className="m-panel m-chapters">
+        <section className="m-panel m-levels" aria-label="Levelauswahl">
+          <div className="m-chapters" ref={list}>
             {chapters.map((title, row) => <section key={title}>
-              <h3>{title}</h3>
+              <h2>{title}</h2>
               <div className="m-row">
                 {levels.slice(row * 4, row * 4 + 4).map((level, column) => {
                   const index = row * 4 + column
@@ -95,6 +110,9 @@ export function Home({ profile, levels, selected, prefs, onSelect, onPlay, onSet
               </div>
             </section>)}
           </div>
+          <svg className="m-more" viewBox="0 0 9 5" shapeRendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" d="M0 0h3v1h1v1h1V1h1V0h3v1H8v1H7v1H6v1H5v1H4V4H3V3H2V2H1V1H0Z" />
+          </svg>
         </section>
         <section className="m-preview" aria-label="Levelvorschau">
           <h2 className="m-plate m-summary" aria-live="polite" aria-atomic="true">
@@ -138,7 +156,7 @@ function Gallery<T extends string>({ title, choices, current, onChoose }: {
 const speeds = [[1, 'Langsam'], [2, 'Mittel'], [4, 'Schnell']] as const
 
 export function Settings({ prefs, onChange, onBack, onHelp, focusProfiles, ...profiles }: SettingsProps) {
-  const selector = useRef<HTMLSelectElement>(null)
+  const selector = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (focusProfiles) selector.current?.focus()
   }, [focusProfiles])

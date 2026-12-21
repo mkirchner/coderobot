@@ -9,7 +9,7 @@
 }
 
 .m-screen *, .m-screen *::before, .m-screen *::after { box-sizing: border-box }
-.m-screen :is(h1,h2,h3,button) { margin: 0; font: inherit; color: inherit }
+.m-screen :is(h1,h2,button) { margin: 0; font: inherit; color: inherit }
 .m-screen button {
   appearance: none;
   cursor: pointer;
@@ -21,7 +21,7 @@
   min-width: 44px;
 }
 .m-screen img { display: block; user-select: none }
-.m-screen img, .m-plate, .m-progress, .m-panel { image-rendering: pixelated }
+.m-screen img, .m-plate, .m-panel { image-rendering: pixelated }
 .m-screen button:focus-visible { outline: 3px solid #fff4d8; outline-offset: 4px }
 .m-screen button:active { transform: translateY(3px) }
 @media (hover: hover) {
@@ -43,14 +43,14 @@
   margin-inline: calc(48 * var(--u));
 }
 .m-stage h2 { font-size: max(1.75rem, 42 * var(--u)) }
-.m-title, .m-progress, .m-progress span, .m-summary span, .m-settings h2, .m-settings-title h1 {
+.m-title, .m-summary span, .m-settings h2, .m-settings-title h1 {
   display: flex;
   align-items: center;
   gap: calc(18 * var(--u));
 }
 .m-title { margin-block: calc(24 * var(--u)) calc(34 * var(--u)); min-height: calc(90 * var(--u)) }
 .m-title h1 { margin-right: auto }
-.m-title h1 > img:only-child:not(.m-icon) { width: calc(856 * var(--u)) }
+.m-title h1 > img:only-child:not(.m-icon) { width: calc(856 * var(--u)); aspect-ratio: 856 / 90 }
 .m-screen .m-plate {
   --plate: url('/menus/plum.png');
   display: flex;
@@ -66,12 +66,17 @@
 .m-icon { width: .83em; flex: none }
 .m-gear { width: clamp(22px, 30 * var(--u), 38px) }
 .m-home, .m-settings { display: grid; margin-bottom: calc(48 * var(--u)) }
+.m-landing {
+  height: 100%;
+  min-height: 300px;
+  grid-template-rows: auto minmax(0, 1fr);
+}
 .m-home { grid-template-columns: 546fr 753fr; gap: calc(45 * var(--u)) }
-.m-panel, .m-progress {
+.m-panel {
   position: relative;
   isolation: isolate;
 }
-.m-panel::before, .m-progress::before, .m-level[aria-pressed=true]::before {
+.m-panel::before, .m-level[aria-pressed=true]::before {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -82,24 +87,41 @@
   z-index: -3;
   border-image: url('/menus/group.png') 23 fill / clamp(17px, 23 * var(--u), 23px);
 }
-.m-progress {
-  height: max(58px, 102 * var(--u));
-  justify-content: space-between;
-  padding-inline: calc(32 * var(--u));
-}
-.m-progress::before {
-  inset: -3px -3px -5px;
-  border-image: url('/menus/rail.png') 28 fill / clamp(19px, 28 * var(--u), 28px);
-}
-.m-progress span { font-size: max(1.5rem, 36 * var(--u)) }
 .m-badge { width: calc(32 * var(--u)) }
+.m-levels { min-height: 0; min-width: 0 }
 .m-chapters {
-  margin-top: max(16px, 20 * var(--u));
+  position: absolute;
+  inset: max(12px, 15 * var(--u));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
-  gap: max(16px, 30 * var(--u));
-  padding: calc(26 * var(--u)) calc(31 * var(--u)) calc(24 * var(--u));
+  align-content: start;
+  gap: max(16px, 22 * var(--u));
+  padding: max(6px, 10 * var(--u)) max(8px, 16 * var(--u)) max(12px, 14 * var(--u));
+  scroll-padding-block: 6px max(12px, 14 * var(--u));
+  scrollbar-color: #bca3ee #16132a;
 }
-.m-chapters h3 { margin-bottom: max(6px, 6 * var(--u)) }
+@supports selector(::-webkit-scrollbar) {
+  .m-chapters { scrollbar-color: auto }
+  .m-chapters::-webkit-scrollbar { width: clamp(10px, 16 * var(--u), 18px); background: #16132a }
+  .m-chapters::-webkit-scrollbar-thumb {
+    background: #bca3ee;
+    box-shadow: inset 0 4px #dfceff, inset 0 -4px #716293;
+  }
+  .m-chapters::-webkit-scrollbar-thumb:hover { background: #dfceff }
+}
+.m-chapters h2 { font-size: inherit; margin-bottom: max(6px, 6 * var(--u)) }
+.m-more {
+  position: absolute;
+  pointer-events: none;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(24px, 36 * var(--u), 36px);
+  color: #ffd45a;
+  filter: drop-shadow(0 3px #302843);
+}
+.m-chapters:not([data-more]) + .m-more { display: none }
 .m-row { display: flex; gap: max(10px, 16 * var(--u)) }
 .m-row > * { flex: 1 }
 .m-row .m-level {
@@ -142,6 +164,7 @@
   color: #302843;
   font-size: max(1.75rem, 42 * var(--u));
   width: max(14rem, 360 * var(--u));
+  max-width: 100%;
   height: max(52px, 78 * var(--u));
 }
 .m-play { width: .67em }
@@ -252,7 +275,7 @@
 .m-profile .m-plate:first-child { --plate: url('/menus/green.png'); color: #302843; flex: .8 }
 .m-profile .m-plate:last-child { flex: 1.4 }
 .m-profile .m-plate:disabled { filter: grayscale(1); opacity: .6; cursor: default }
-.m-profile select, .profile-form input {
+.profile-form input {
   font: inherit;
   color: #fff4d8;
   background: #191832;
@@ -297,13 +320,12 @@
   .m-title h1 > img:only-child:not(.m-icon) { width: 100% }
   .m-title .header-action button { width: clamp(44px, 9cqw, 52px) }
   .m-home, .m-settings { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 24px }
+  .m-home { grid-template-rows: auto minmax(130px, 1fr) }
   .m-preview { grid-row: 1 }
   .m-preview .m-summary { font-size: 1.75rem }
   .m-preview .m-go { height: 48px; font-size: 1.75rem }
-  .m-map { height: clamp(165px, 28svh, 308px); margin-block: 6px }
-  .m-progress { padding-inline: 22px }
+  .m-map { height: clamp(100px, 28dvh, 308px); margin-block: 6px }
   .m-badge { width: 22px }
-  .m-chapters { padding: 18px 20px 24px; gap: 16px }
   .m-row .m-level { height: max(45px, 8cqw); font-size: 1.75rem }
   .m-level .m-badge { top: -5px; right: -3px }
   .m-settings-title { flex-wrap: wrap; margin-top: 16px; gap: 12px }
@@ -321,4 +343,15 @@
   .m-gallery:has(.m-card:nth-child(3)) .m-card span { font-size: clamp(16px, 4.9cqw, 26px) }
   .m-speed .m-plate { font-size: clamp(1.125rem, 5.25cqw, 1.75rem); gap: .15em }
   .m-audio span { font-size: 1.375rem }
+}
+@media (orientation: landscape) {
+  @container (min-width: 540px) and (max-width: 860px) {
+    .m-landing > * { width: 94cqw }
+    .m-landing .m-title { min-height: 44px }
+    .m-landing .m-title h1 { max-width: 60% }
+    .m-home { grid-template-columns: minmax(270px, 46fr) 54fr; grid-template-rows: 1fr }
+    .m-preview { grid-row: auto }
+    .m-map { height: auto }
+    .m-row .m-level { height: clamp(44px, 11dvh, 56px) }
+  }
 }

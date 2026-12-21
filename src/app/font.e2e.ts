@@ -32,7 +32,7 @@ test('Lokale Pixelschrift und lesbare Beschriftungen auf schmalen Bildschirmen',
   const file = await font
   expect(file.ok()).toBe(true)
   expect(new URL(file.url()).origin).toBe(new URL(page.url()).origin)
-  await expect(page.getByText('Levelauswahl')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Erste Schritte' })).toBeVisible()
   expect(await page.evaluate(async () => {
     await document.fonts.ready
     return Array.from(document.fonts).some(face => face.family.includes('Jersey 10') && face.status === 'loaded')
