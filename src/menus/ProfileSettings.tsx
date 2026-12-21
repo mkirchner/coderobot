@@ -56,6 +56,10 @@ function ProfilePicker({ profile, profiles, onSelect, selector }: Pick<ProfilePr
   }, [open])
 
   useLayoutEffect(() => {
+    if (open) list.current?.scrollIntoView({ block: 'nearest' })
+  }, [open])
+
+  useLayoutEffect(() => {
     if (highlight !== null) list.current?.children[highlight]?.scrollIntoView({ block: 'nearest' })
   }, [highlight])
 

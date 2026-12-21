@@ -35,6 +35,7 @@
   max-height: min(44dvh, 12em);
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-margin-bottom: calc(12px + env(safe-area-inset-bottom));
   border: clamp(14px, 20 * var(--u), 22px) solid transparent;
   border-image: url('/menus/group.png') 23 fill;
   filter: drop-shadow(0 6px 0 #100f27aa);
