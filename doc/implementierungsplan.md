@@ -47,7 +47,7 @@ Im [Spiel](../src/app/Game.tsx) lassen sich Befehle setzen, ändern und als Funk
 
 ## M3 · Bedienung, Menüs und Spielstände
 
-Die [Levelauswahl](../src/menus/Menus.tsx) zeigt Vorschau und Fortschritt. Einstellungen für Welt, Roboter, Tempo und Ton, die letzte Auswahl, Programme und Lösungsstatus liegen in [IndexedDB](../src/app/storage.ts). Bei Speicherfehlern bietet die App einen Sicherungsdownload an. Der Import dieser Sicherung fehlt.
+Die [Levelauswahl](../src/menus/Menus.tsx) zeigt Vorschau und Fortschritt. Die [Profilverwaltung](../src/menus/ProfileSettings.tsx) erlaubt den Wechsel zwischen lokalen Profilen und die Wahl aus acht Avataren. Die [IndexedDB](../src/app/storage.ts) speichert Welt, Roboter, Tempo, Ton, letzte Levelauswahl, Programme und Lösungsstatus je Profil. Robo übernimmt bisherige Daten. Löschen und Zurücksetzen erfordern eine Bestätigung. Bei Speicherfehlern bietet die App einen Sicherungsdownload an. Der Import dieser Sicherung fehlt.
 
 **Belegt** · Die [Pulttests im Browser](../src/pult/pult.e2e.ts) umfassen Tastatur, Touch, Funktionswahl, Rückgängig und Wiederholen. Die [Spieltests](../src/app/play.e2e.ts) prüfen unter anderem Entwurf, Fortschritt, Tempo und Ton nach dem Neuladen.
 

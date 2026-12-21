@@ -2,35 +2,28 @@ import { controlKey } from '../pult/Artwork'
 import Check from './Check'
 import { Diamond, LevelCheck, LevelGrid } from './Icons'
 import Success from './Success'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { crystalCount, type Level, type Program } from '../core'
 import { levels, type Preferences } from '../menus'
+import { HeaderAction, HeaderActions, type HeaderProps } from '../menus/HeaderActions'
 import Pult from '../pult/Pult'
 import World from '../world/World'
 import { Help } from './Dialog'
 import { usePlayer } from './usePlayer'
 
-interface Props {
+interface Props extends Omit<HeaderProps, 'onHelp'> {
   level: Level
   prefs: Preferences
   draft?: Program
   onChange: (program: Program) => void
   onWin: () => void
-  onSettings: () => void
   onNext: (level: Level) => void
   onHome: () => void
   firstView: boolean
   onViewed: () => void
 }
 
-function HeaderAction({ name, onClick, children }: { name: string; onClick: () => void; children: ReactNode }) {
-  return <div className="game-action">
-    <button className="game-plate" aria-label={name} onClick={onClick}>{children}</button>
-    <span role="tooltip">{name}</span>
-  </div>
-}
-
-export default function Game({ level, prefs, draft, onChange, onSettings, onNext, onHome, onWin, firstView, onViewed }: Props) {
+export default function Game({ profile, level, prefs, draft, onChange, onSettings, onNext, onHome, onWin, firstView, onViewed }: Props) {
   const empty = useMemo<Program>(() => ({ main: [], functions: level.functionSlots.map(() => []) }), [level])
   const program = draft ?? empty
   const player = usePlayer(level, program, prefs)
@@ -41,9 +34,9 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
   const total = crystalCount(level)
   const close = () => setPanel(null)
 
-  function open(panel: 'help' | 'check' | 'settings') {
+  function open(panel: 'help' | 'check' | 'prefs' | 'profiles') {
     player.pause()
-    if (panel === 'settings') onSettings()
+    if (panel === 'prefs' || panel === 'profiles') onSettings(panel)
     else setPanel(panel)
   }
 
@@ -95,11 +88,8 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
           <Diamond />
           {player.count} / {total}
         </div>
-        <HeaderAction name="Level prüfen" onClick={() => open('check')}><LevelCheck /></HeaderAction>
-        <HeaderAction name="Einstellungen" onClick={() => open('settings')}>
-          <img alt="" src={import.meta.env.BASE_URL + 'menus/gear.png'} draggable={false} />
-        </HeaderAction>
-        <HeaderAction name="Hilfe" onClick={() => open('help')}>?</HeaderAction>
+        <HeaderAction game name="Level prüfen" onClick={() => open('check')}><LevelCheck /></HeaderAction>
+        <HeaderActions game profile={profile} onHelp={() => open('help')} onSettings={open} />
       </header>
       {player.error ?
         <div className="game-message p-frame" role="alert">

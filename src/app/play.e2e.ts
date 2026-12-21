@@ -175,13 +175,15 @@ test('Die Kopfleiste öffnet jede Aktion direkt und Escape schließt nur den akt
   await expect(header.getByRole('tooltip')).toHaveText('Levelauswahl')
   await page.mouse.move(0, 0)
   await button(page, 'Level 02').focus()
-  for (const name of ['Level prüfen', 'Einstellungen', 'Hilfe']) {
+  for (const name of ['Level prüfen', 'Hilfe', 'Einstellungen', 'Profil von Robo']) {
     await page.keyboard.press('Tab')
     const action = header.getByRole('button', { name })
     await expect(action).toBeFocused()
     await expect(header.getByRole('tooltip')).toHaveText(name)
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('dialog', { name })).toBeVisible()
+    const dialog = name === 'Profil von Robo' ? 'Einstellungen' : name
+    await expect(page.getByRole('dialog', { name: dialog })).toBeVisible()
+    if (name === 'Profil von Robo') await expect(page.getByRole('combobox', { name: 'Profil' })).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(action).toBeFocused()
   }

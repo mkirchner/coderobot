@@ -1,6 +1,8 @@
-import { useMemo, useRef, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import { crystalCount, initialState, type Level } from '../core'
 import World from '../world/World'
+import { HeaderActions, type HeaderProps } from './HeaderActions'
+import { ProfileSettings, type ProfileProps } from './ProfileSettings'
 import { chapters } from './levels'
 import './menus.css'
 
@@ -11,19 +13,18 @@ export type Preferences = {
   sound: boolean
 }
 
-type HomeProps = {
+type HomeProps = HeaderProps & {
   levels: Level[]
   selected: Level
   prefs: Preferences
   onSelect: (level: Level) => void
   onPlay: () => void
-  onSettings: () => void
-  onHelp: () => void
   solved: (level: Level) => boolean
   hasDraft: boolean
 }
 
-type SettingsProps = {
+type SettingsProps = ProfileProps & {
+  focusProfiles: boolean
   prefs: Preferences
   onChange: (p: Preferences) => void
   onBack: () => void
@@ -37,11 +38,7 @@ function Icon({ name }: { name: string }) {
   return <img alt="" className={`m-icon m-${name}`} src={artwork(name)} draggable={false} />
 }
 
-function Help({ onHelp }: Pick<HomeProps, 'onHelp'>) {
-  return <button className="m-plate m-help" aria-label="Hilfe" onClick={onHelp}>?</button>
-}
-
-export function Home({ levels, selected, prefs, onSelect, onPlay, onSettings, onHelp, solved, hasDraft }: HomeProps) {
+export function Home({ profile, levels, selected, prefs, onSelect, onPlay, onSettings, onHelp, solved, hasDraft }: HomeProps) {
   const tiles = useRef<(HTMLButtonElement | null)[]>([])
   const active = levels.findIndex(level => level.id === selected.id)
   const state = useMemo(() => initialState(selected), [selected])
@@ -68,8 +65,7 @@ export function Home({ levels, selected, prefs, onSelect, onPlay, onSettings, on
     <div className="m-stage">
       <header className="m-title">
         <h1><img src={artwork('logo')} alt="Roboter auf Kurs" draggable={false} /></h1>
-        <Help onHelp={onHelp} />
-        <button className="m-plate m-options" aria-label="Einstellungen" onClick={onSettings}><Icon name="gear" /></button>
+        <HeaderActions profile={profile} onHelp={onHelp} onSettings={onSettings} />
       </header>
       <div className="m-home">
         <section className="m-levels" aria-labelledby="m-heading">
@@ -139,15 +135,20 @@ function Gallery<T extends string>({ title, choices, current, onChoose }: {
 
 const speeds = [[1, 'Langsam'], [2, 'Mittel'], [4, 'Schnell']] as const
 
-export function Settings({ prefs, onChange, onBack, onHelp }: SettingsProps) {
+export function Settings({ prefs, onChange, onBack, onHelp, focusProfiles, ...profiles }: SettingsProps) {
+  const selector = useRef<HTMLSelectElement>(null)
+  useEffect(() => {
+    if (focusProfiles) selector.current?.focus()
+  }, [focusProfiles])
   return <div className="m-screen">
-    <div className="m-stage">
+    <div className="m-stage m-preferences">
       <header className="m-title m-settings-title">
         <button className="m-plate m-return" onClick={onBack}><Icon name="back" />Zurück</button>
         <h1><Icon name="settings-gear" />Einstellungen</h1>
-        <Help onHelp={onHelp} />
+        <HeaderActions settings profile={profiles.profile} onHelp={onHelp} onSettings={() => selector.current?.focus()} />
       </header>
       <div className="m-settings">
+        <ProfileSettings {...profiles} selector={selector} />
         <Gallery title="Spielwelt" current={prefs.world}
           choices={[['forest', 'Zauberwald'], ['space', 'Raumstation']]}
           onChoose={world => onChange({ ...prefs, world })} />

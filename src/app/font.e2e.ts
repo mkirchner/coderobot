@@ -40,14 +40,16 @@ test('Lokale Pixelschrift und lesbare Beschriftungen auf schmalen Bildschirmen',
   await checkText(page)
 
   const button = (name: string) => page.getByRole('button', { name, exact: true })
-  for (const viewport of [{ width: 360, height: 740 }, { width: 568, height: 320 }]) {
+  for (const viewport of [{ width: 320, height: 640 }, { width: 360, height: 740 }, { width: 568, height: 320 }]) {
     await page.setViewportSize(viewport)
     await checkText(page)
     const gear = button('Einstellungen')
-    await expect(gear).toHaveText('')
-    const box = (await gear.boundingBox())!
-    expect(box.width).toBeGreaterThanOrEqual(44)
-    expect(box.height).toBeGreaterThanOrEqual(44)
+    const actions = page.locator('.m-title button')
+    await expect(actions).toHaveText(['?', '', ''])
+    const boxes = await actions.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()))
+    expect(boxes.every((box, i) => box.y === boxes[0].y && box.width >= 44 && box.height >= 44 &&
+      (!i || box.x >= boxes[i - 1].right))).toBe(true)
+    const box = boxes[2]
     expect(viewport.width - box.x - box.width).toBeLessThan(20)
     const logo = (await page.getByRole('heading', { name: 'Roboter auf Kurs' }).boundingBox())!
     expect(logo.y + logo.height / 2).toBeCloseTo(box.y + box.height / 2, 0)
@@ -61,12 +63,12 @@ test('Lokale Pixelschrift und lesbare Beschriftungen auf schmalen Bildschirmen',
   }
   await button('Losspielen').click()
   const header = page.locator('.game-head')
-  await expect(header.getByRole('button')).toHaveText(['01', '', '', '?'])
+  await expect(header.getByRole('button')).toHaveText(['01', '', '?', '', ''])
   for (const [width, height] of [[320, 640], [360, 740], [667, 375], [568, 320]]) {
     await page.setViewportSize({ width, height })
     const plates = await header.locator('button, [role=status]').evaluateAll(nodes =>
       nodes.map(node => node.getBoundingClientRect()))
-    expect(plates).toHaveLength(5)
+    expect(plates).toHaveLength(6)
     expect(plates.every((box, i) => box.y === plates[0].y && box.height >= 44 &&
       (i === 1 || box.width >= 44) && box.right <= width && (!i || box.x >= plates[i - 1].right))).toBe(true)
     await checkText(page)

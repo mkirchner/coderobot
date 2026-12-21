@@ -1,0 +1,152 @@
+const palette: Record<string, string> = {
+  '#': '#15132e', s: '#575a90', b: '#87bcf7', w: '#fff8dc', a: '#40f7f1',
+  y: '#ffda53', o: '#ff893d', r: '#c44656', p: '#ff89af', g: '#73e681',
+  d: '#25937b', v: '#bb8dff', u: '#7852bf', c: '#b46542',
+}
+
+const faces = {
+  Roboter: [
+    '......##......',
+    '.....#yy#.....',
+    '......##......',
+    '..##########..',
+    '.#wwwwwwwwwb#.',
+    '.#wbbbbbbbbs#.',
+    '##b########b##',
+    '#y#s######s#y#',
+    '#o##aa##aa##o#',
+    '#o##aa##aa##o#',
+    '##b########b##',
+    '.#wbbbbbbbbs#.',
+    '..#ss####ss#..',
+    '...########...',
+  ],
+  Fuchs: [
+    '.##........##.',
+    '.#o#......#o#.',
+    '.#yo######oy#.',
+    '.#yrooyyoory#.',
+    '.#oooooyoooo#.',
+    '.#oooyyyoooo#.',
+    '#oooooooooooo#',
+    '#oo##oooo##oo#',
+    '#ww##owwo##ww#',
+    '.#wwwwwwwwww#.',
+    '..#www##www#..',
+    '...#ww##ww#...',
+    '....#wwww#....',
+    '.....####.....',
+  ],
+  Frosch: [
+    '..###....###..',
+    '.#ggg#..#ggg#.',
+    '#gwwwg##gwwwg#',
+    '#gw##gggg##wg#',
+    '#gw##gggg##wg#',
+    '#gggggggggggg#',
+    '#ggggdggdgggg#',
+    '#gppggggggppg#',
+    '#gg#gggggg#gg#',
+    '#dgg######ggd#',
+    '.#dggwwwwggd#.',
+    '..#wwwwwwww#..',
+    '...#dddddd#...',
+    '....######....',
+  ],
+  Panda: [
+    '..##......##..',
+    '.#ss#....#ss#.',
+    '######ww######',
+    '###wwwwwwww###',
+    '.#wwwwwwwwww#.',
+    '.#ww##ww##ww#.',
+    '#ww###ww###ww#',
+    '#w##w#ww#w##w#',
+    '#w###wwww###w#',
+    '#wppww##wwppw#',
+    '.#wwwwwwwwww#.',
+    '..#wwwwwwww#..',
+    '...#bbbbbb#...',
+    '....######....',
+  ],
+  Eule: [
+    '.#..........#.',
+    '.##..####..##.',
+    '.#c##oooo##c#.',
+    '.#cccccccccc#.',
+    '.#cyyyccyyyc#.',
+    '#cywwwyywwwyc#',
+    '#cyw##yy##wyc#',
+    '#cyw##yy##wyc#',
+    '#ccyyywwyyycc#',
+    '.#cccooooccc#.',
+    '.#wwwwoowwww#.',
+    '..#wwwwwwww#..',
+    '...#cccccc#...',
+    '....######....',
+  ],
+  Alien: [
+    '.##........##.',
+    '.#a#......#a#.',
+    '..#v#....#v#..',
+    '...########...',
+    '..#vvvvvvvv#..',
+    '.#vvwwvvvvvv#.',
+    '#vv##vvvv##vv#',
+    '#v#w##vv##w#v#',
+    '#v####vv####v#',
+    '#uv##vvvv##vu#',
+    '.#uvvvvvvvvu#.',
+    '..#uv####vu#..',
+    '...#uuuuuu#...',
+    '....######....',
+  ],
+  Katze: [
+    '..#........#..',
+    '.#p#......#p#.',
+    '.#wp#....#pw#.',
+    '.#wpp####ppw#.',
+    '.#wppppppppp#.',
+    '.#pppppppppp#.',
+    '#pp##pppp##pp#',
+    '#pp##pppp##pp#',
+    '#pppppwwppppp#',
+    '##ppwwrrwwpp##',
+    '#ppww#ww#wwpp#',
+    '.##wwwwwwww##.',
+    '...#rrrrrr#...',
+    '....######....',
+  ],
+  Küken: [
+    '.....##.......',
+    '....#yy###....',
+    '....#oyyy#....',
+    '...########...',
+    '..#ywwyyyyy#..',
+    '.#ywyyyyyyyy#.',
+    '.#yyyyyyyyyy#.',
+    '#yy##yyyy##yy#',
+    '#yy##yyyy##yy#',
+    '#yppyyooyyppy#',
+    '.#yyyooooyyy#.',
+    '.#oyyyrryyyo#.',
+    '..#oooooooo#..',
+    '...########...',
+  ],
+}
+
+export type AvatarName = keyof typeof faces
+export const avatars = Object.keys(faces) as AvatarName[]
+
+export function Avatar({ name }: { name: AvatarName }) {
+  const paths: Record<string, string> = {}
+  faces[name].forEach((row, y) => {
+    for (const run of row.matchAll(/([^.])\1*/g)) {
+      const color = run[1]
+      paths[color] = (paths[color] ?? '') + `M${run.index} ${y}h${run[0].length}v1H${run.index}Z`
+    }
+  })
+  return <svg className="m-face" viewBox="0 0 14 14" shapeRendering="crispEdges" aria-hidden="true">
+    {Object.entries(paths).map(([color, d]) => <path key={color} fill={palette[color]} d={d} />)}
+  </svg>
+}

@@ -122,26 +122,28 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ## 04 · Was die Spielenden sehen
 
-**U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Ganz oben rechts öffnet das Zahnrad die persönlichen Optionen. Der Name „Einstellungen“ ist für Screenreader verfügbar. Das Fragezeichen links daneben erklärt die aktuelle Ansicht. Auch auf dem Telefon bleiben beide Symbole in einer Zeile mit dem Logo.
+**U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Oben rechts stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Sie öffnen die Hilfe, die Einstellungen und die Profilauswahl. Auch auf dem Telefon bleiben alle drei Symbole in einer Zeile mit dem Logo.
 
-![Früherer Entwurf mit 16 frei wählbaren Leveln, einer Vorschau von Level 16 und dem Zugang zu den Einstellungen.](bilder/start.png)
-
-*Die Abbildung zeigt eine frühere Planung. Anstelle der Modustasten steht der Fortschritt. Die Level tragen nur Nummern. Die zusätzlichen Wege zu Sammlung, Generator und Werkstatt entfallen.*
+![Startbildschirm mit Levelauswahl, Vorschau und Avatar.](bilder/start.png)
 
 - **Erster Besuch.** Level 01 ist ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
 - **Rückkehr.** Die letzte Levelauswahl bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
 - **Navigation.** Ein Tipp auf das Raster mit der Levelnummer führt direkt zur Levelauswahl. Escape hat dieselbe Wirkung. Ist ein Dialog oder die Funktionswahl offen, schließt Escape nur das oberste Fenster.
 
-**U07 · Fortschritt in der Levelauswahl.** Ein gemeinsamer Zähler zeigt die Anzahl gelöster Level von insgesamt 16. Ein grünes Häkchen an einer Nummer bedeutet „gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
+**U07 · Fortschritt in der Levelauswahl.** Ein Zähler zeigt, wie viele der 16 Level das aktive Profil gelöst hat. Ein grünes Häkchen an einer Nummer bedeutet „gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
 
 Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Auswahl und Lösungsstatus.
 
-**U08 · Persönliche Einstellungen.** Oben stehen zwei unabhängige Auswahlen für die Spielwelt und den Roboter-Skin. Darunter liegen Spieltempo und Ton. Die Abbildung zeigt den ersten Besuch.
+**U08 · Persönliche Einstellungen.** Die Liste „Profil“ wechselt zum gewählten Spielstand. „+ Neu“ legt unter einem freien Namen ein Profil mit den Vorgaben an und wählt es aus. Ein Profilwechsel öffnet im Spiel das zuletzt gewählte Level dieses Profils mit dem Roboter am Start. Die Bearbeitungshistorie beginnt neu.
 
-![Zauberwald und Raumstation, derselbe Roboter in Silber und Regenbogen, Spieltempo Mittel und Ton an.](bilder/einstellungen.png)
+„Zurücksetzen“ verwirft nach Bestätigung Programme, Erfolge, Levelauswahl und Einstellungen des aktiven Profils. Name und Avatar bleiben erhalten. Das Spiel beginnt wieder mit Level 01 und dem ersten Hinweis. „Löschen“ entfernt nach Bestätigung das aktive Profil mitsamt allen Daten und wählt das erste verbleibende Profil aus. Das letzte Profil lässt sich nur zurücksetzen.
+
+![Profil Robo, acht Avatare, Zauberwald und Raumstation, derselbe Roboter in Silber und Regenbogen, Spieltempo Mittel und Ton an.](bilder/einstellungen.png)
 
 | Auswahl | Vorgabe | Verhalten |
 |---|---|---|
+| Profil | Robo | Alle Profile sind auf diesem Gerät im selben Browser auswählbar. |
+| Avatar | Roboter | Acht Bilder stehen zur Wahl. Das gewählte Bild erscheint ganz rechts oben. |
 | Spielwelt | Zauberwald | Eine Karte pro mitgelieferter Welt. Der ganze Bildbereich samt Name ist auswählbar. Weitere Welten ergänzen die Liste nach W03. |
 | Roboter-Skin | Silber | Silber oder Regenbogen. Die Vorschau zeigt denselben Roboter mit anderer Lackierung. Jeder Skin ist mit jeder Welt kombinierbar. |
 | Spieltempo | Mittel | Langsam, Mittel oder Schnell. Das Tempo steuert die Befehlsausführung und die dazugehörige Bewegung nach P04. |
@@ -155,7 +157,7 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 2. **In der Mitte** teilen sich Hauptregister und sämtliche Funktionskästen einen vertikalen Scrollbereich. Die Reihenfolge ist Hauptprogramm, `{1}`, `{2}`, `{3}`, soweit eingerichtet. Sobald der Inhalt die verfügbare Höhe übersteigt, lässt er sich per Mausrad, Wischen oder Tastatur durchlaufen. Die anderen Bereiche und die Spielwelt bleiben an ihrem Platz.
 3. **Unten am Bildschirmrand** bleibt die Leiste aus P04 stehen. Auf Geräten mit Systemgesten liegen alle vier Tasten im sicheren Bildschirmbereich. Der Bereich für die Systemgesten bleibt transparent.
 
-**Kopfleiste über der Welt.** Links steht die Levelnummer mit Raster. Rechts folgen in derselben Zeile der Kristallzähler und drei Symboltasten. Die Lupe mit Haken startet „Level prüfen“, das Zahnrad öffnet die Einstellungen und das Fragezeichen die Hilfe. Alle drei Aktionen pausieren einen laufenden Versuch nach dem aktuellen Befehl. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name der jeweiligen Taste als Tooltip. Beim Raster lautet er „Levelauswahl“.
+**Kopfleiste über der Welt.** Links steht die Levelnummer mit Raster. Rechts folgen in derselben Zeile der Kristallzähler und vier Symboltasten. Auf die Lupe mit Haken für „Level prüfen“ folgen Hilfe, Einstellungen und der Avatar für die Profilauswahl. Die Tab-Reihenfolge entspricht der Anzeige. Alle vier Aktionen pausieren einen laufenden Versuch nach dem aktuellen Befehl. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name der jeweiligen Taste als Tooltip. Beim Raster lautet er „Levelauswahl“.
 
 ![Spielansicht mit dem goldenen Cursor am aktuellen Register.](bilder/spiel-cursor.png)
 
@@ -451,7 +453,7 @@ Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des 
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
-**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält Entwürfe, Einstellungen und Fortschritt. Eigene Karten kommen mit der Werkstatt hinzu. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung und spielrelevanten Karteninhalt. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
+**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) speichert das zuletzt gewählte Profil und hält pro Profil Avatar, letzte Levelauswahl, Drehhinweis, Entwürfe, Einstellungen und Fortschritt fest. Beim ersten Start nach dem Wechsel auf Datenbankversion 2 übernimmt Robo alle bisherigen Daten in einer Transaktion. Eigene Karten kommen mit der Werkstatt hinzu. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung und spielrelevanten Karteninhalt. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
@@ -527,11 +529,13 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
 | A57 | Startbildschirm, Einstellungen und Spiel bei 360 CSS-Pixel Breite bedienen | Keine horizontale Seitennavigation nötig. Alle Ziele sind mindestens 44 × 44 CSS-Pixel groß. Die Levelauswahl und die Einstellungsgruppen sind vollständig erreichbar. |
 | A58 | Level 16 mit `AAA` und `A = LSRF` in allen drei Tempostufen ausführen | Ausgehend von den Zeitwerten aus P04 dauern die zwölf Grundbefehle ohne Verzögerungen 12, 6 und 3 Sekunden. Registerfolge, Sammelstand und Ziel sind gleich. |
-| A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Es gibt genau vier Gruppen. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
+| A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Die sechs Gruppen umfassen Profil, Avatar, Spielwelt, Roboter-Skin, Spieltempo und Ton. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
 | A60 | Leeres Hauptprogramm öffnen, dreimal „Vor“ und dann Hauptregister 09 antippen | Goldener Rand zuerst auf 01, nach jedem Tipp ein Feld weiter bis 04. Auch nach Wahl von 09 bleibt er auf 04. Das Programm lautet `FFF`. |
 | A61 | Level 16 und Level 08 in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Level 16 quer zum Weg von Osten, in Level 08 quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
 | A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe, ohne Vorauswahl oder eingeblendete Beschriftung. „Weiter“ ist im letzten Level deaktiviert. „Noch einmal“ erhält das Programm. |
-| A63 | In Level 02 „Vor“ eingeben. Prüfung, Einstellungen und Hilfe jeweils direkt öffnen und mit Escape schließen. Über die Levelnummer zurückkehren, weiterspielen und Escape drücken. | Nach jedem Dialog bleibt das Spiel offen. Levelnummer und Escape im Spiel führen direkt zur Auswahl mit markierter 02. „Weiterspielen“ erhält den Befehl. |
+| A63 | In Level 02 „Vor“ eingeben. Prüfung, Hilfe, Einstellungen und Profilauswahl jeweils direkt öffnen und mit Escape schließen. Über die Levelnummer zurückkehren, weiterspielen und Escape drücken. | Nach jedem Dialog bleibt das Spiel offen. Levelnummer und Escape im Spiel führen direkt zur Auswahl mit markierter 02. „Weiterspielen“ erhält den Befehl. |
+| A64 | Mit einem alten Spielstand starten, ein zweites Profil anlegen, einen Avatar wählen und neu laden. | Robo behält alle früheren Daten. Das neue Profil bleibt ausgewählt und hat eigene Programme, Erfolge und Einstellungen. |
+| A65 | Ein Profil zurücksetzen und anschließend löschen. Beide Vorgänge zuerst abbrechen. | Abbrechen erhält alle Daten. Nach dem Zurücksetzen bleiben Name und Avatar. Nach dem Löschen ist das Profil entfernt. Andere Profile bleiben unverändert. |
 
 **Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 

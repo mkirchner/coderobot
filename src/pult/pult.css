@@ -243,6 +243,9 @@ dialog.p-picker {
 }
 dialog.p-picker[open] { display: flex; justify-content: center; align-items: center; }
 dialog.p-picker::backdrop { background: transparent; }
+@container (width < 355px) {
+  .p-sources:has(button:nth-child(6):last-child) { padding-inline: 5px; gap: 1px }
+}
 @container (height < 500px) {
   .p-sources { margin-top: calc(-20 * var(--pu)); margin-bottom: calc(20 * var(--pu)); }
   .p-list { margin-top: 0 !important; }

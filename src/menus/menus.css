@@ -62,10 +62,9 @@
   padding-bottom: 3px;
   border-image: var(--plate) 17 fill / clamp(12px, 17 * var(--u), 18px) / 0 0 4px;
 }
-.m-options, .m-help { width: calc(76 * var(--u)); flex: none }
+.m-title .header-action button { width: calc(76 * var(--u)); font-size: max(2rem, 46 * var(--u)) }
 .m-icon { width: .83em; flex: none }
 .m-gear { width: clamp(22px, 30 * var(--u), 38px) }
-.m-title .m-help { font-size: max(2rem, 46 * var(--u)) }
 .m-home, .m-settings { display: grid; margin-bottom: calc(48 * var(--u)) }
 .m-home { grid-template-columns: 546fr 753fr; gap: calc(45 * var(--u)) }
 .m-panel, .m-progress {
@@ -149,8 +148,10 @@
 
 /* Einstellungen */
 .m-title .m-return { width: calc(192 * var(--u)) }
+.m-title .header-action .m-face { width: clamp(28px, 44 * var(--u), 52px) }
+.m-preferences { width: min(100%, clamp(900px, 125dvh, 1600px)) }
 .m-title.m-settings-title { justify-content: space-between }
-.m-title.m-settings-title h1 { font-size: max(2.25rem, 56 * var(--u)); margin: 0 }
+.m-title.m-settings-title h1 { font-size: max(2.25rem, 56 * var(--u)); margin: 0 auto }
 .m-title .m-settings-gear { width: .8em }
 .m-settings {
   grid-template-columns: 650fr 654fr;
@@ -230,6 +231,52 @@
   pointer-events: none;
   background: repeating-linear-gradient(#19152c64 0 1px, transparent 1px 4px);
 }
+/* Profil und Avatar */
+.m-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: max(10px, 16 * var(--u));
+}
+.m-settings .m-profile h2 { margin: 0 }
+.m-profile .m-row { grid-column: 1 / -1; gap: max(5px, 10 * var(--u)) }
+.m-profile .m-plate { height: max(44px, 58 * var(--u)); font-size: .94em }
+.m-profile .m-plate:first-child { --plate: url('/menus/green.png'); color: #302843; flex: .8 }
+.m-profile .m-plate:last-child { flex: 1.4 }
+.m-profile .m-plate:disabled { filter: grayscale(1); opacity: .6; cursor: default }
+.m-profile select, .profile-form input {
+  font: inherit;
+  color: #fff4d8;
+  background: #191832;
+  padding-inline: .35em;
+  min-height: 44px;
+  min-width: 0;
+  border: 3px solid #827bb2;
+  border-radius: 5px;
+}
+.m-avatars { display: grid; align-content: space-between }
+.m-avatar-grid { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: max(4px, 8 * var(--u)) }
+.m-avatar-grid .m-plate { height: max(48px, 76 * var(--u)) }
+.m-avatar-grid .m-face { width: 76% }
+.m-avatar-grid .m-plate[aria-pressed=true]::before {
+  content: '';
+  position: absolute;
+  inset: -4px -4px -8px;
+  border-image: url('/menus/selection.png') 16 / 13px;
+}
+.profile-form input { display: block; width: 100%; margin-top: 6px }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px }
+.profile-actions button { flex: 1 1 auto; white-space: nowrap }
+@media (max-width: 355px) {
+  .profile-actions { flex-direction: column }
+}
+@media (max-width: 410px) {
+  .profile-actions .p-control { padding-inline: 12px }
+}
+@container (max-width: 1010px) {
+  .m-avatar-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px }
+  .m-avatar-grid .m-face { width: 36px }
+}
 @container (max-width: 860px) {
   .m-stage > * {
     --u: min(.7px, 0.1cqw);
@@ -240,7 +287,7 @@
   .m-title { margin-block: 8px 16px; gap: 8px }
   .m-title h1 { min-width: 0 }
   .m-title h1 > img:only-child:not(.m-icon) { width: 100% }
-  .m-options, .m-help { width: clamp(44px, 9cqw, 52px) }
+  .m-title .header-action button { width: clamp(44px, 9cqw, 52px) }
   .m-home, .m-settings { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 24px }
   .m-preview { grid-row: 1 }
   .m-preview .m-summary { font-size: 1.75rem }
@@ -253,7 +300,10 @@
   .m-level .m-badge { top: -5px; right: -3px }
   .m-settings-title { flex-wrap: wrap; margin-top: 16px; gap: 12px }
   .m-title.m-settings-title h1 { order: -1; width: 100%; justify-content: center }
-  .m-title .m-return { width: 125px }
+  .m-title .m-return { width: 125px; margin-right: auto }
+  .m-profile .m-plate { font-size: clamp(1.125rem, 5.7cqw, 1.5rem) }
+  .m-avatar-grid .m-plate { height: 54px }
+  .m-avatar-grid { gap: 12px }
   .m-settings .m-panel { padding: 16px 16px 20px }
   .m-settings h2 { margin-bottom: 12px }
   .m-settings .m-gallery { padding-bottom: 16px }
