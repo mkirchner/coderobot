@@ -29,7 +29,7 @@ Im einzigen Spielmodus begrenzen die verfügbaren Register die Programme. Das Pu
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
-**Projekt.** Die [Stilreferenz](stil.md) beschreibt die Gestaltung und unterscheidet Browseraufnahmen von früheren Entwürfen. Die [Recherche zum WDR-Spiel](recherche.md) dokumentiert die Vorarbeiten. „Roboter auf Kurs“ hat einen eigenen Roboter, eigene Grafiken, Aufgaben und Regeln. Die Lizenzwahl ist offen (T09).
+**Projekt.** Die [Stilreferenz](stil.md) beschreibt die Gestaltung und unterscheidet Browseraufnahmen von früheren Entwürfen. Die Lizenzwahl für das Spiel ist offen (T09).
 
 ## 02 · Spielfeld und Regeln
 
@@ -494,11 +494,11 @@ Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des 
 | Prüfer | Gültigkeit, Erreichbarkeit und ein nachgespieltes Programm. Eindeutigkeit folgt später. | Auswahl des Motivs |
 | Generator (geplant) | Vorschläge erstellen, Prüfer aufrufen, Kandidaten auswählen | Eigene Freigabe ohne Prüfung |
 
-**T02 · Datenfluss.** Beim Start eines neuen Versuchs prüft der [Spieler](../src/app/usePlayer.ts) das Programm mit dem [Regelkern](../src/core/program.ts). Dieser löst Funktionsaufrufe zu Grundbefehlen mit den zugehörigen Registerpositionen auf. Pro Schritt liefert er den Folgezustand und Ereignisse wie „Kristall eingesammelt“. Die Darstellung animiert den Übergang zwischen den Zuständen. Spieler und Prüfer verwenden dieselben Bewegungs- und Erfolgsregeln.
+**T02 · Datenfluss.** Beim Start eines neuen Versuchs prüft der [Spieler](../src/app/usePlayer.ts) das Programm mit dem [Regelkern](../src/core/program.ts). Dieser löst Funktionsaufrufe zu Grundbefehlen mit den zugehörigen Registerpositionen auf. Pro Schritt liefert er den Folgezustand und Ereignisse wie „Kristall eingesammelt“. Die Darstellung animiert den Übergang zwischen den Zuständen. Spieler und Prüfer verwenden dieselben [Bewegungs- und Erfolgsregeln](../src/core/robot.ts).
 
 **T03 · Hintergrundarbeit.** Die [asynchrone Prüfung](../src/solver/index.ts) startet je Auftrag einen eigenen [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API). Dieser meldet alle 4.096 Suchknoten seinen Fortschritt. Der [Dialog](../src/app/Check.tsx) zeigt währenddessen eine Suchmeldung und eine Abbruchtaste. Beim Schließen beendet er den Worker und verwirft dessen Ergebnis. Für die spätere Werkstatt sollen Auftragskennung und Fingerabdruck zusätzlich verhindern, dass alte Ergebnisse eine geänderte Karte freigeben (A11). Auch die formale Prüfung und der Generator sollen im Hintergrund laufen.
 
-**T04 · Qualitätssicherung.** Ajv prüft das [JSON Schema 2020-12](../src/core/level.schema.json). Der Regelkern ergänzt die fachlichen Prüfungen nach D05. Vitest prüft unter anderem Regeln, Kampagne und Suche. Playwright testet Browserabläufe in Chromium. [Befehle und Voraussetzungen](../README.md) stehen in der Projektanleitung. Für die spätere formale Prüfung ist ein Vergleich kleiner Suchräume mit einer unabhängig formulierten vollständigen Aufzählung vorgesehen.
+**T04 · Qualitätssicherung.** Ajv prüft Leveldateien anhand des [Levelschemas](../src/core/level.schema.json) nach [JSON Schema 2020-12](https://json-schema.org/draft/2020-12). Der Regelkern ergänzt die fachlichen Prüfungen nach D05. Vitest prüft unter anderem Regeln, Kampagne und Suche. Playwright testet Browserabläufe in Chromium. [Befehle und Voraussetzungen](../README.md) stehen in der Projektanleitung. Für die spätere formale Prüfung ist ein Vergleich kleiner Suchräume mit einer unabhängig formulierten vollständigen Aufzählung vorgesehen.
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
@@ -518,7 +518,7 @@ Nach dem Neuladen erscheint die Levelauswahl. „Weiterspielen“ öffnet den ge
 
 **T08 · Zielgeräte und offene Abnahme.** Ziel sind die aktuelle und die vorige Hauptversion von Chrome, Edge, Firefox und Safari einschließlich Safari auf iPadOS und Chrome auf Android. Vorgesehen sind Smartphone im Hochformat ab 360 CSS-Pixel Breite, Tablet und Desktop. Bei großen Karten soll in der Werkstatt nur das Raster horizontal scrollen. Das Ziel für den Abbruch einer Prüfung liegt bei einer Sekunde. Die [Chromium-Tests](../playwright.config.ts) mit verschiedenen Fenstergrößen und simulierten Touch-Eingaben decken nur einen Teil der Geräteabnahme ab.
 
-**T09 · Lizenzwahl offen.** Zur Diskussion stehen MIT für eigenen Code und CC BY 4.0 für selbst erstellte Welten, Dokumentation und Levelsets. Für die mitgelieferte Schrift Jersey 10 gilt die [SIL Open Font License 1.1](../public/fonts/jersey-10-OFL.txt). Weitere Belege stehen im [Quellenprotokoll](quellen.md#roboter-auf-kurs). Die Lizenz und Herkunft jeder Fremdkomponente sollen vor der Freigabe dokumentiert sein. Der Vorschlag erteilt noch keine Lizenz für das Spiel. Eigene Exporte der Spielenden erhalten keine automatische Veröffentlichung oder Lizenzzuweisung.
+**T09 · Lizenzwahl offen.** Zur Diskussion stehen MIT für eigenen Code und CC BY 4.0 für selbst erstellte Welten, Dokumentation und Levelsets. Der Vorschlag erteilt noch keine Lizenz für das Spiel. Für die mitgelieferte [Schrift Jersey 10](../README.md#lizenzen) gilt die [SIL Open Font License 1.1](../public/fonts/jersey-10-OFL.txt). Die Lizenz und Herkunft jeder Fremdkomponente sollen vor der Freigabe dokumentiert sein. Eigene Exporte der Spielenden erhalten keine automatische Veröffentlichung oder Lizenzzuweisung.
 
 **Weitere Ideen.** Schleifen, Bedingungen, mehrere Roboter, weitere bewegliche Hindernisse, öffentliche Levelgalerie, Cloud-Synchronisierung und importierbare Grafikpakete bleiben offen. Eine Irisluke ist nur eine Gestaltungsidee. Das Ziel der Raumstation ist in v0 ein Torbogen.
 

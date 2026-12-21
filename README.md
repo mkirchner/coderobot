@@ -61,9 +61,11 @@ npm run dev
 
 ## Entwicklung und Tests
 
-Die Browser-App nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Ohne WebGL 2 übernimmt ein [Softwarerenderer](src/world/renderer.ts).
+Die [Browser-App](src/main.tsx) nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Ohne WebGL 2 übernimmt ein [Softwarerenderer](src/world/renderer.ts). Das [Tonmodul](src/app/audio.ts) erzeugt die Klänge mit der Web Audio API.
 
 Die [Kampagne](src/menus/levels.ts) legt Karten und Programmplätze fest. Das [JSON-Beispiel für Level 16](public/levels/treppenlicht.json) verwendet dieselbe Karte mit zusätzlichen Knobelvorgaben. In der Kampagne gelten `challengeBudget: null`, `uniqueness: "none"` und `requireFunction: false`. Die [Leveltests](src/menus/levels.test.ts) vergleichen beide Fassungen und spielen für jedes Level eine Lösung durch.
+
+Die [package.json](package.json) enthält die Befehle und Abhängigkeiten. Die genauen Paketversionen stehen in [package-lock.json](package-lock.json).
 
 | Befehl | Wirkung |
 | --- | --- |
@@ -87,10 +89,9 @@ Nach einem erfolgreichen Lauf auf `main` veröffentlicht GitHub Pages den Inhalt
 - Die [Spielspezifikation](doc/spielspec.md) beschreibt Regeln, Bedienung und das [Austauschformat für Level](doc/spielspec.md#08--austauschformat-für-level). Dazu gehört das [JSON-Schema](src/core/level.schema.json).
 - Der [Implementierungsplan](doc/implementierungsplan.md) zeigt den Stand der Umsetzung und die nächsten Etappen. Werkstatt, Generator, Knobelmodus, formale Lösungsnachweise und Offlinebetrieb per Service Worker sind noch offen.
 - Die [Stilreferenz](doc/stil.md) erläutert Spielansicht und Menüs.
-- [Recherche](doc/recherche.md) und [Quellenprotokoll](doc/quellen.md) dokumentieren die Vorarbeiten.
 
 ## Lizenzen
 
 Für das Spiel steht die Lizenzwahl noch aus.
 
-Die lokal eingebundene Pixelschrift [Jersey 10](https://github.com/scfried/soft-type-jersey) stammt von The Soft Type Project Authors (© 2023). Die unveränderte WOFF2-Datei (Latin, Regular) aus [@fontsource/jersey-10 5.3.1](https://www.npmjs.com/package/@fontsource/jersey-10/v/5.3.1) und die [SIL Open Font License 1.1](public/fonts/jersey-10-OFL.txt) liegen in `public/fonts/`.
+Die Pixelschrift [Jersey 10](https://github.com/scfried/soft-type-jersey) von The Soft Type Project Authors (© 2023) ist [lokal eingebunden](src/app/app.css). Die [WOFF2-Datei](public/fonts/jersey-10-latin-400-normal.woff2) (Latin, Regular) und der Lizenztext der [SIL Open Font License 1.1](public/fonts/jersey-10-OFL.txt) stammen unverändert aus [@fontsource/jersey-10 5.3.1](https://registry.npmjs.org/@fontsource/jersey-10/5.3.1).
