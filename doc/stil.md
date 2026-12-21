@@ -36,10 +36,10 @@ Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern un
 
 | Verwendung | Grundfarbe | Zeichen oder Kante |
 |---|---|---|
-| Feste Leisten | Braun `#5F4756` | Gold `#DFA96E`, Licht `#FFE6AD`, vier Eckstifte |
+| Feste Leisten, Dialoge und Hinweise im Spielfeld | Braun `#5F4756` | Gold `#DFA96E`, Licht `#FFE6AD`, vier Nieten |
 | Registerkasten | Nachtviolett `#252441` | Rahmen `#827BB2`, bei Funktionen `#B699FB` |
 | Freier Platz | `#1A1B37` | Nummer `#9C9AC4` |
-| Quelle und Reset | Creme `#FFEDCB` | Symbol `#302843`, Schatten `#C59268`, Licht `#FFFBE1` |
+| Quelle, Reset und Funktionswahl | Creme `#FFEDCB` | Symbol `#302843`, Schatten `#C59268`, Licht `#FFFBE1` |
 | Eingelegte Kachel | Lavendel `#BDA9EF` | Symbol `#2F254D`, Licht `#DCD0FF` |
 | Start, Schritt, Stop | Grün `#6FE2A1`, Blau `#8DD0FC`, Rot `#FF817F` | Dunkelviolett `#302843` |
 | Menütaste und Tafel | Pflaume `#43375F` | Haupttext `#FFF4D8`, Lichtkante `#746695` |
@@ -54,7 +54,7 @@ Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern un
 |---|---|
 | Befehlstasten | Drei dunkle Punkte am unteren Rand der cremefarbenen Tasten. Die Symbole bleiben beim Antippen an ihrem Platz. |
 | Cursor | Ein goldener Rand umfasst das Register für die nächste Eingabe. Nummer oder bestehender Befehl bleiben lesbar. Nach dem letzten Platz im Kasten trägt der Zähler die goldene Markierung. |
-| Funktionswahl | Dunkelviolettes Popup mit goldener Kontur und kleiner Spitze zum Ziel. Ein bis drei nummerierte Optionen, jeweils 98 × 80 in der Referenz. Breite an Anzahl und Bildschirm anpassen. Nur die Optionen sind sichtbar. Ein Tipp außerhalb oder Escape bricht ab. |
+| Funktionswahl | Brauner Kasten mit gestuftem Goldrand und vier Nieten wie an der Steuerleiste. Eine kleine Spitze zeigt auf das Ziel. Der Kasten zeigt nur die ein bis drei nummerierten, cremefarbenen Tasten. Jede misst in der Referenz 107 × 76 Pixel. Die Breite des Kastens passt sich der Anzahl der Tasten und dem Bildschirm an. Ein Tipp außerhalb oder Escape bricht ab. |
 | Bestätigt | Lavendelfarbene Kachel mit festem Symbol oder zugewiesener Nummer. Der Cursor rückt weiter. Beim Ersetzen bleibt der Zähler gleich. |
 | Tastaturfokus | Der Fokus bleibt unabhängig vom Cursor sichtbar. Pfeiltasten bewegen nur den Fokus. Eingabe oder Leertaste bestätigt die Wahl. |
 | Lauf | Ein mintgrüner Pfeil kennzeichnet den aktiven Befehl. In einer Funktion bleibt auch die Aufrufstelle markiert. Schritt und Stop lassen die Markierung stehen. |
@@ -73,7 +73,7 @@ Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern un
 
 **Roboter-Skins.** Silber verwendet helles Blaugrau `#E9EDFF` mit kühlen Schatten. Regenbogen trägt auf Helm und Rumpf sechs Farbstreifen in `#FF657E`, `#FF974F`, `#FFDD5B`, `#69E4A0`, `#59BBFF` und `#AB8BFF`. Visier, leuchtende Augen, korallroter Schal und Antennenspitze bleiben frei. Die Lackierung gilt für Levelvorschau, Spiel und Werkstatt. Die feste Bildmarke im Logo bleibt gleich.
 
-**Schmale Bildschirme ab 360 CSS-Pixeln.** Die Startseite setzt die verkleinerte Vorschau mit Spieltaste über die Kapitel. Logo, Fragezeichen und Zahnrad bilden auch im Hochformat eine gemeinsame Zeile innerhalb des sicheren Bildschirmbereichs. Vier Nummern pro Zeile bleiben möglich. In den Einstellungen folgen aufeinander Spielwelt, Roboter-Skin, Spieltempo und Ton. Die Karten dürfen untereinander stehen. Zurück und Hilfe bleiben erreichbar. Im Spiel steht die Welt über dem Pult. Nur die Registerliste scrollt innerhalb des Pults. Quellen dürfen auf zwei Reihen umbrechen. Jedes Ziel bleibt mindestens 44 × 44 CSS-Pixel groß. Bei Platzmangel rückt die Funktionswahl über das Ziel oder daneben.
+**Schmale Bildschirme ab 360 CSS-Pixeln.** Die Startseite setzt die verkleinerte Vorschau mit Spieltaste über die Kapitel. Logo, Fragezeichen und Zahnrad bilden auch im Hochformat eine gemeinsame Zeile innerhalb des sicheren Bildschirmbereichs. Vier Nummern pro Zeile bleiben möglich. In den Einstellungen folgen aufeinander Spielwelt, Roboter-Skin, Spieltempo und Ton. Die Karten dürfen untereinander stehen. Zurück und Hilfe bleiben erreichbar. Im Spiel steht die Welt über dem Pult. Nur die Registerliste scrollt innerhalb des Pults. Quellen dürfen auf zwei Reihen umbrechen. Jedes Ziel bleibt mindestens 44 × 44 CSS-Pixel groß. Bei Platzmangel unter dem Ziel öffnet sich die Funktionswahl darüber.
 
 ## 6 · Sichtprüfung vor der Freigabe
 
