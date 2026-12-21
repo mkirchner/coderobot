@@ -1,15 +1,16 @@
 # Roboter auf Kurs
 
-Ein geplantes Browser-Rätselspiel mit programmierbarem Roboter in einer drehbaren 3D-Blockwelt, wechselbaren Pixelwelten und einer Werkstatt für eigene und automatisch erzeugte Aufgaben.
+Ein geplantes Browser-Rätselspiel mit programmierbarem Roboter in einer isometrischen, drehbaren 3D-Blockwelt, wechselbaren Pixelwelten und einer Werkstatt für eigene und automatisch erzeugte Aufgaben.
 
-**[Spielspezifikation 0.2 zum gemeinsamen Review](doc/spielspec.md)**
+**[Spielspezifikation 0.3 zum gemeinsamen Review](doc/spielspec.md)**
 
-Der Entwurf beginnt mit acht Entscheidungen und endet mit konkreten Abnahmebeispielen. Die Detailregeln und Technikvorschläge sind noch nicht freigegeben. Dieses Repository enthält derzeit nur Dokumentation.
+Der Entwurf beginnt mit neun Entscheidungen und endet mit konkreten Abnahmebeispielen. R7 bis R9 sind entschieden. Das Pult links hat zwölf Hauptregister und vier Register für Funktion A. Der Roboter springt mit einem eigenen Befehl eine Stufe hinauf und kann ohne Schaden fallen. Dieses Repository enthält derzeit nur Dokumentation.
 
 | Dokument | Inhalt |
 |---|---|
 | [Spiel-Spec](doc/spielspec.md) | Spielablauf, Bedienung, Level, Skins, Editor, Generator, formale Prüfung, Architektur und Abnahme |
-| [Kameravergleich](doc/bilder/blockwelt.png) | Dieselbe 3D-Blockwelt isometrisch und perspektivisch gerendert |
+| [Spielansicht](doc/bilder/programm.png) | Eine Aufrufkachel wird auf das dritte Register gezogen |
+| [Kameravergleich](doc/bilder/blockwelt.png) | Die linke, isometrische Ansicht ist ausgewählt |
 | [Recherche zum Maus-Roboter-Spiel](doc/recherche.md) | Gesicherte Informationen, Erfahrungen aus Rezensionen und offene Fragen |
 | [Quellenprotokoll](doc/quellen.md) | WDR, App-Stores, Fundstellen, Versionen und Grenzen der Recherche |
 
