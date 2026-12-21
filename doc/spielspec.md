@@ -258,7 +258,7 @@ Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestel
 
 Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 Feldbreiten dick. Die schlankere Basis ist rein dekorativ. Abstände zwischen begehbaren Höhenstufen, Sprungregeln und Kollisionsgrenzen bleiben unverändert.
 
-**W07 · Isometrische Kamera.** Spieler und Werkstatt verwenden eine orthografische Kamera. Sie blickt diagonal auf das Raster, im Grundriss um 45° versetzt und um rund 35,264° zur Horizontalen geneigt. Die Parallelprojektion erhält die Größe gleicher Felder in der Ferne. Während der horizontalen Drehung bleibt die Projektion parallel. An den vier Rastpositionen ist sie exakt isometrisch. Die Bedienung beschreibt U06.
+**W07 · Isometrische Kamera.** Spieler und Werkstatt verwenden eine orthografische Kamera. Sie blickt diagonal auf das Raster, im Grundriss um 45° versetzt und um rund 35,264° zur Horizontalen geneigt. Die Parallelprojektion erhält die Größe gleicher Felder in der Ferne. Während der horizontalen Drehung bleibt die Projektion parallel. Auch zwischen den Rastpositionen und beim Ausrichten per Kompass bleibt der gewählte Zoom gleich. An den vier Rastpositionen ist sie exakt isometrisch. Die Bedienung beschreibt U06.
 
 Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausgewählt. Die rechte Ansicht bleibt als Entwurfsalternative dokumentiert. Im Spiel gibt es keinen Perspektivwechsel.
 

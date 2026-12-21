@@ -34,6 +34,7 @@ export type WorldProps = {
 type Part = Mesh<BufferGeometry, MeshBasicMaterial>
 type Cell = { body: Part; bounds: Box3; x: number; y: number; index: number }
 const quarter = Math.PI / 2
+const jumpLift = 0.49, walkLift = 0.061
 const sinPitch = 1 / Math.sqrt(3),
   cosPitch = Math.sqrt(2 / 3)
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
@@ -47,6 +48,21 @@ const cardinals = [
   [0, 1],
   [-1, 0],
 ]
+
+// A vertex at distance r from the rotation axis sweeps from -r to r
+// horizontally. At fixed pitch its vertical excursion is ±r sin(pitch).
+function orbit({ geometry, position }: Part) {
+  let low = Infinity, high = -Infinity, radius = 0
+  const points = geometry.getAttribute('position')
+  for (let i = 0; i < points.count; i++) {
+    const r = Math.hypot(position.x + points.getX(i), position.z + points.getZ(i))
+    const v = -(position.y + points.getY(i)) * cosPitch
+    radius = Math.max(radius, r)
+    low = Math.min(low, v - r * sinPitch)
+    high = Math.max(high, v + r * sinPitch)
+  }
+  return { low, high, radius }
+}
 
 function drawCompass(canvas: HTMLCanvasElement, yaw: number) {
   const ctx = canvas.getContext('2d')!
@@ -97,6 +113,7 @@ export class Stage {
   private duration = 0
   private width = 1
   private height = 1
+  private framing!: { low: number; high: number; spanX: number }
   private scale = 1
   private zoom = 1
   private pan = new Vector2()
@@ -212,10 +229,56 @@ export class Stage {
       }),
     )
     this.actor = this.part(robot(skin === 'rainbow'))
+    this.framing = this.props.preview ? this.previewFrame() : this.rotationFrame()
     this.footprint = this.part(shadow(space))
     this.hilite = this.part(marker('54f0e2'))
     this.fault = this.part(marker('ff5353'))
     this.rim = this.part(marker('ff5353', true))
+  }
+
+  // The menu always shows the starting diagonal and keeps its closer crop.
+  private previewFrame() {
+    const { level } = this.props
+    const diagonal = Math.SQRT1_2
+    let low = Infinity,
+      high = -Infinity
+    for (const { body, bounds, x, y } of this.cells) {
+      const v = (body.position.x + body.position.z) * diagonal * sinPitch
+      const symbol = level.grid[y][x]
+      const extra = symbol === 'G' ? 1.43 : /[<>^v]/.test(symbol) ? 1.33 : symbol === '*' ? 0.81 : 0
+      low = Math.min(
+        low,
+        v - diagonal * sinPitch - bounds.max.y * cosPitch,
+        v - (body.position.y + extra) * cosPitch - 0.1,
+      )
+      high = Math.max(high, v + diagonal * sinPitch - bounds.min.y * cosPitch)
+    }
+    return { low, high, spanX: diagonal * (level.grid[0].length + level.grid.length) }
+  }
+
+  private rotationFrame() {
+    const { grid, heights } = this.props.level
+    const robot = orbit(this.actor)
+    let low = Infinity, high = -Infinity, radius = 0
+    // Include both gates and all gems before animation or collection.
+    for (const part of [...this.gates, ...this.gems.values(), ...this.cells.map(cell => cell.body)]) {
+      const bounds = orbit(part)
+      radius = Math.max(radius, bounds.radius)
+      low = Math.min(low, bounds.low)
+      high = Math.max(high, bounds.high)
+    }
+    for (const { body, x, y } of this.cells) {
+      if (grid[y][x] === '#') continue
+      // Allow for the robot facing any direction on every walkable tile.
+      const jump = cardinals.some(([dx, dy]) =>
+        grid[y + dy]?.[x + dx] !== '#' && Math.abs(heights[y + dy]?.[x + dx] - heights[y][x]) === 1,
+      )
+      const center = Math.hypot(body.position.x, body.position.z)
+      const peak = body.position.y + (jump ? jumpLift : walkLift)
+      radius = Math.max(radius, center + robot.radius)
+      low = Math.min(low, robot.low - center * sinPitch - peak * cosPitch)
+    }
+    return { low, high, spanX: 2 * radius }
   }
 
   update(props: WorldProps) {
@@ -267,7 +330,7 @@ export class Stage {
       const diff = state.z - from.z
       const move = diff < 0 ? ease(Math.min(1, t * 1.6)) : progress
       const time = diff < 0 ? Math.max(0, (t - 0.48) / 0.52) ** 2 : progress
-      const lift = diff > 0 ? 0.49 : diff < 0 ? 0.035 : src !== dst ? 0.061 : 0
+      const lift = diff > 0 ? jumpLift : diff < 0 ? 0.035 : src !== dst ? walkLift : 0
       actor.position.lerpVectors(src.body.position, dst.body.position, move)
       actor.position.y = STEP * mix(from.z, state.z, time) + Math.sin(Math.PI * t) * lift
       actor.rotation.y = quarter * (heading(from.dir) + progress * delta(heading(state.dir) - heading(from.dir)))
@@ -314,40 +377,21 @@ export class Stage {
       c = Math.cos(yaw)
     this.viewVector.set(cosPitch * s, sinPitch, cosPitch * c)
     if (this.compass) drawCompass(this.compass, yaw)
-    const { level, preview, cursor } = this.props
+    const { preview, cursor } = this.props
     const { width: w, height: h, camera } = this
-    // Fit the tilted island between the HUD and the bottom edge. Use level
-    // data, never the moving robot's bounds, to avoid zooming with each step.
-    let low = Infinity,
-      high = -Infinity
-    const diagonal = (Math.abs(s) + Math.abs(c)) * 0.5
-    for (const { body, bounds, x, y } of this.cells) {
-      const v = (body.position.x * s + body.position.z * c) * sinPitch
-      const symbol = level.grid[y][x]
-      const extra = symbol === 'G' ? 1.43 : /[<>^v]/.test(symbol) ? 1.33 : symbol === '*' ? 0.81 : 0
-      low = Math.min(
-        low,
-        v - diagonal * sinPitch - bounds.max.y * cosPitch,
-        v - (body.position.y + extra) * cosPitch - 0.1,
-      )
-      high = Math.max(high, v + diagonal * sinPitch - bounds.min.y * cosPitch)
-    }
+    const { low, high, spanX } = this.framing
     const compact = h < 475
     const top = preview || cursor ? h * 0.028 : compact ? Math.min(h * 0.29, 60) : Math.min(h * 0.2, 135)
     const bottom = preview || cursor ? h * 0.028 : compact ? h * 0.055 : Math.min(h * 0.12, 96)
-    const spanX = Math.abs(c) * level.grid[0].length + Math.abs(s) * level.grid.length
     const maxScale = preview ? Infinity : Math.max(120, w * 0.19)
     this.scale =
       this.zoom *
       Math.min(maxScale, (w * (preview ? 0.96 : 0.92)) / (spanX + 0.055), (h - top - bottom) / (high - low))
     const focus = this.actor.visible ? this.actor.position : this.cells[0].body.position
     const track = this.zoom > 1 && !cursor ? 1 - 1 / this.zoom : 0
-    // Only track the robot at normal zoom if its antenna would enter the HUD.
-    const tip = (focus.x * s + focus.z * c) * sinPitch - (focus.y + 1.33) * cosPitch
-    const lift = this.actor.visible && !cursor && !preview ? Math.min(0, tip - low + (compact ? 0 : 0.18)) : 0
     const cx = (focus.x * c - focus.z * s) * track - this.pan.x / this.scale
     const cy =
-      mix((low + high) * 0.5 + lift, (focus.x * s + focus.z * c) * sinPitch - (focus.y + 0.45) * cosPitch, track) -
+      mix((low + high) * 0.5, (focus.x * s + focus.z * c) * sinPitch - (focus.y + 0.45) * cosPitch, track) -
       ((top - bottom) / 2 + this.pan.y) / this.scale
     camera.position.copy(this.viewVector).multiplyScalar(44)
     camera.lookAt(0, 0, 0)
@@ -428,7 +472,6 @@ export class Stage {
   }
 
   reset = () => {
-    this.zoom = 1
     this.pan.set(0, 0)
     this.rotate(Math.round(this.turn / 4) * 4)
   }

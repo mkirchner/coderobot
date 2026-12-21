@@ -19,7 +19,7 @@ npm run dev
 2. Tippe oben auf die Befehlskacheln. Jeder Tipp schreibt einen Befehl in das goldumrandete Register. Der Cursor rückt von selbst weiter. Für Level 01 genügt es, dreimal auf **Vor** zu tippen.
 3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
 4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zählt nur die ausgeführten Schritte. Übrige Befehle werden übersprungen.
-5. Über den Levelnamen oder Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her.
+5. Über den Levelnamen oder Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Mit dem Mausrad, zwei Fingern oder + und − zoomst du. Beim Drehen bleibt der Zoom gleich, auch wenn der Kompass die Welt wieder wie am Start ausrichtet.
 
 **Korrigieren.** Tippe auf ein belegtes Register und dann oben auf den neuen Befehl. **Kachel löschen** entfernt den markierten Befehl. Nach dem letzten Platz leuchtet der Zähler gold. Tippe dann auf den Platz, den du ändern möchtest.
 
