@@ -1,16 +1,16 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.10 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.11 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
 Ein Kind zieht Befehlskacheln in die Register seines Programms, startet seinen Roboter und sieht, wie er das Programm Feld für Feld über die Stufen einer dreidimensionalen Blockwelt ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
 
-Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhorn im Zauberwald spielen. Wer neue Rätsel möchte, kann selbst eine Karte malen oder sich eine erzeugen lassen. Der Editor prüft vor der Freigabe, ob die Aufgabe unter den vorgegebenen Regeln lösbar ist.
+Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein Gehäuse lässt sich unabhängig von der Welt gestalten. Wer neue Rätsel möchte, kann selbst eine Karte malen oder sich eine erzeugen lassen. Der Editor prüft vor der Freigabe, ob die Aufgabe unter den vorgegebenen Regeln lösbar ist.
 
-**Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält eigene Figuren, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
+**Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält einen eigenen Roboter, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
-**Stand des Reviews.** R7 bis R9 und die [Standard-Spieloberfläche](stil.md) sind festgelegt. Startbildschirm und Einstellungen in U01, U07 und U08 sind Vorschläge für das nächste Review. Die übrigen Detailregeln sind Entwürfe. Die Kennungen helfen uns, einzelne Entscheidungen zu ändern, bevor wir mit der Umsetzung beginnen.
+**Stand des Reviews.** R7 bis R9 und die [Standard-Spieloberfläche](stil.md) sind festgelegt. Die Levelauswahl ist der Startbildschirm. Die Einstellungen umfassen Spielwelt, Roboter-Skin, Spieltempo und Ton. Silber als Standard und die Zeitwerte der Tempostufen sind Vorschläge. Die übrigen Detailregeln sind Entwürfe. Die Kennungen helfen uns, einzelne Entscheidungen zu ändern, bevor wir mit der Umsetzung beginnen.
 
 | ID | Regel | Begründung |
 |---|---|---|
@@ -111,7 +111,9 @@ Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt g
 
 Während der automatischen Ausführung sind „Start“ und „Schritt“ inaktiv. Während der Roboter steht, ist „Stop“ inaktiv. Alle vier Tasten behalten auch in inaktivem Zustand ihre Position und Größe. Nach Erfolg oder Fehler beginnt „Start“ einen neuen Versuch. Nach „Stop“ oder „Schritt“ setzt „Start“ den aktuellen Versuch fort. Eine eigene Taste für „Weiter“ entfällt.
 
-In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Das Tempo lässt sich in den Einstellungen auf 1, 2 oder 4 Schritte pro Sekunde setzen. Standard ist 2.
+In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Für den automatischen Lauf stehen „Langsam“, „Mittel“ und „Schnell“ zur Wahl. Standard ist „Mittel“.
+
+**Zeit je Grundbefehl.** Als erste Abstimmung sind 1.000 ms für „Langsam“, 500 ms für „Mittel“ und 250 ms für „Schnell“ vorgesehen. Diese Werte dienen der Umsetzung. Im Menü stehen nur die Namen. Interpreter, Bewegung und Registermarkierung folgen demselben Takt. Ein Funktionsaufruf hat keine eigene Wartezeit. Der Renderer zeichnet unabhängig davon mit der verfügbaren Bildrate. Bei einem langsamen Gerät darf die Darstellung länger dauern. Kein Befehl wird übersprungen. Ein Wechsel wirkt ab dem nächsten Grundbefehl. „Schritt“ führt genau einen Grundbefehl im gewählten Tempo aus und wartet dann wieder.
 
 **P05 · Korrigieren.** Bearbeiten während der Ausführung ist gesperrt. Die erste Änderung nach einem Halt, Fehler oder Erfolg stellt die Ausgangslage wieder her. Ein leerer Entwurf darf gespeichert werden. „Start“ und „Schritt“ sind erst mit gültigem Programm möglich. Die Oberfläche erklärt jeweils, was fehlt. Zum Entfernen der Kacheln dient die separate, rückgängig zu machende Aktion „Alles löschen“.
 
@@ -129,18 +131,16 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 „Knobeln“ behält die Nummern und Kapitelplätze aus L01. Wo keine Variante existiert, steht ein Strich anstelle der Taste. Die Hilfe erklärt „Für dieses Level gibt es keine Knobelaufgabe.“ Der Wechsel behält das Level bei, wenn es im Zielmodus verfügbar ist. Sonst wählt das Spiel die letzte gültige Nummer dieses Modus oder die erste verfügbare. Beim Knobeln nennt die Vorschau zusätzlich das Platzbudget. Pfeiltasten wechseln zwischen verfügbaren Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Titel, Modus, Auswahl und Lösungsstatus.
 
-**U08 · Persönliche Einstellungen.** Die linke Seite zeigt die Welt und die Spielfigur, die rechte Seite Tempo, Ton und Anzeige. Das Bild zeigt den vorgeschlagenen Ausgangszustand auf einem Gerät ohne Vorgabe für reduzierte Bewegung.
+**U08 · Persönliche Einstellungen.** Oben stehen zwei unabhängige Auswahlen für die Spielwelt und den Roboter-Skin. Darunter liegen Spieltempo und Ton. Die Abbildung zeigt den ersten Besuch.
 
-![Einstellungen mit den Welten Zauberwald und Raumstation, zwei Figuren, Schritttempo und drei Schaltern.](bilder/einstellungen.png)
+![Zauberwald und Raumstation, derselbe Roboter in Silber und Regenbogen, Spieltempo Mittel und Ton an.](bilder/einstellungen.png)
 
 | Auswahl | Vorgabe | Verhalten |
 |---|---|---|
 | Spielwelt | Zauberwald | Eine Karte pro mitgelieferter Welt. Der ganze Bildbereich samt Name ist auswählbar. Weitere Welten ergänzen die Liste nach W03. |
-| Figur | Roboter | Roboter oder mechanisches Einhorn. Unabhängig von der Welt wählbar. Alle Blickrichtungen und Aktionen bleiben gleich gut erkennbar. |
-| Schritte pro Sekunde | 2 | Genau eine Wahl aus 1, 2 und 4. Gilt für den automatischen Lauf. „Schritt“ führt immer einen einzelnen Grundbefehl aus. |
+| Roboter-Skin | Silber | Silber oder Regenbogen. Die Vorschau zeigt denselben Roboter mit anderer Lackierung. Jeder Skin ist mit jeder Welt kombinierbar. |
+| Spieltempo | Mittel | Langsam, Mittel oder Schnell. Das Tempo steuert die Befehlsausführung und die dazugehörige Bewegung nach P04. |
 | Ton | An | Schaltet sämtliche Spielgeräusche um. Ausschalten beendet laufende Klänge sofort. |
-| Bewegung reduzieren | Systemvorgabe beim ersten Öffnen | An überspringt Kamerafahrten, Übergänge und Partikeleffekte. Die Figur wechselt pro Befehl direkt in die Endlage. Das eingestellte Tempo bleibt erhalten. |
-| Textansicht | Aus | An ergänzt das Spielfeld um die laufend aktualisierte Beschreibung aus U05. Sie bleibt auch bei stummem Ton nutzbar. |
 
 Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und Escape führen zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Die Einstellungen verändern weder Levelgrenzen noch Prüfberichte. Programmlänge, Funktionen und Budgets gehören in die Werkstatt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
 
@@ -179,7 +179,7 @@ Das Fragezeichen oben rechts öffnet eine Legende mit Symbol, Name und Wirkung a
 
 Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter Tipp demonstriert den nächsten Grundbefehl einer geprüften Lösung ab Start in einer getrennten Vorschau. Die Vorschau überschreibt keinen Entwurf. Keine automatische Musterlösung nach einem Fehlversuch.
 
-**U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar. Eine Textansicht beschreibt Position, Höhe, Richtung, Nachbarfelder und Sammelstand. Für das Feld voraus nennt sie beispielsweise „eine Stufe hoch, springe“ oder „zwei Stufen tief, du landest sicher“. Reduzierte Bewegung deaktiviert Übergänge und Partikeleffekte.
+**U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar.
 
 **U06 · Welt drehen.** In der Spielansicht dreht horizontales Ziehen mit Maus oder Finger direkt auf der Grafik die Welt um die senkrechte Achse. Sie folgt der horizontalen Bewegung in beide Richtungen über volle 360°. Beim Loslassen rastet die Ansicht in der nächsten der vier Eckansichten ein. Vertikales Ziehen verändert die Neigung nie. Zoomen verändert den Bildausschnitt bei gleicher Neigung. In der Werkstatt gilt die Geste im Kameramodus aus E02.
 
@@ -187,7 +187,7 @@ Ein kleiner Kompass unten rechts im Spielfeld zeigt Norden an. Antippen oder Ank
 
 Der Ort, an dem die Geste beginnt, bestimmt ihre Wirkung. Wer eine Kachel über das Spielfeld zieht, dreht die Welt nicht. Wer auf der Welt zu ziehen beginnt, verschiebt keine Kacheln. Ein kurzer Hinweis bei der ersten Nutzung erklärt „Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.“
 
-Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Start“ sie dort fort. Bei reduzierter Bewegung erfolgt der Ansichtswechsel ohne Kamerafahrt. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
+Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Start“ sie dort fort. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
 
 ## 05 · Level und Lernkurve
 
@@ -224,18 +224,18 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 ## 07 · Pixelwelten und Darstellung
 
-**W01 · Eine Bildsprache für viele Welten.** Zauberwald und Raumstation sind die ersten beiden Beispiele. Jede weitere Welt besetzt dieselben Rollen und lässt sich mit allen Leveln kombinieren. Die gleiche Spielposition muss in jeder Welt sofort lesbar sein. Als Standard dient der Roboter im Zauberwald aus U02. Das Einhorn ist eine eigene Roboterfigur mit mechanischen Gelenken. Für U08 schlagen wir vor, beide Figuren in jeder Welt anzubieten. Das sichtbare Motiv kann sich ändern, die Bedeutung eines Feldes bleibt erhalten.
+**W01 · Eine Bildsprache für viele Welten.** Zauberwald und Raumstation sind die ersten beiden Beispiele. Jede weitere Welt besetzt dieselben Rollen und lässt sich mit allen Leveln kombinieren. Der Roboter ist die einzige Spielfigur. Seine Silhouette, sein Visier, die Antenne, der Schal und die Bewegungsabläufe bleiben in allen Skins gleich. Nur die Lackierung wechselt. Die Standardansicht zeigt Silber im Zauberwald.
 
 | Rolle | Raumstation | Zauberwald |
 |---|---|---|
-| Figur nach U08 | Roboter mit Visier oder mechanisches Einhorn | Roboter mit Visier oder mechanisches Einhorn |
+| Roboter | Gewählter Skin | Derselbe Skin |
 | Boden | Stahlplatten mit Fugen | Gepflasterter Waldweg |
 | Hindernis | Geschlossene Frachtkiste | Dichte Dornenhecke |
 | Kristall | Leuchtender Energiekristall | Funkelnder Mondstein |
 | Inaktives Portal | Offener Ring mit dunklem Kern | Steinbogen mit leerer Fassung |
 | Aktives Portal | Geschlossener Ring mit Pfeil | Leuchtender Bogen mit Pfeil |
 
-**W02 · Grafische Regeln.** Vorbild ist die verspielte Pixelkunst koreanischer 2D-Online-Rollenspiele der frühen 2000er. Kleine Figuren mit großen Köpfen und erkennbarer Blickrichtung, abgerundete Formen, farbige Konturen und warmes Licht von links oben prägen alle Welten. Details wie Pilze, Blüten, Kabel und Antennen sitzen vor allem am Bildrand. Die Lauffläche bleibt ruhig.
+**W02 · Grafische Regeln.** Vorbild ist die verspielte Pixelkunst koreanischer 2D-Online-Rollenspiele der frühen 2000er. Der kleine Roboter mit großem Kopf und klarer Blickrichtung, abgerundete Formen, farbige Konturen und warmes Licht von links oben prägen alle Welten. Details wie Pilze, Blüten, Kabel und Antennen sitzen vor allem am Bildrand. Die Lauffläche bleibt ruhig.
 
 Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestellt. Quadratische Oberseiten verwenden 32 × 32 Bildpunkte als Grundmaß für Pixeltexturen. Jede Höhenstufe ist im Modell etwa eine halbe Feldbreite hoch. Unterschiedlich helle Seitenflächen und klare Kanten machen Höhenwechsel erkennbar. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
 
@@ -247,9 +247,9 @@ Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 F
 
 Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausgewählt. Die rechte Ansicht bleibt als Entwurfsalternative dokumentiert. Im Spiel gibt es keinen Perspektivwechsel.
 
-**W03 · Schnittstelle.** Die Auswahl liest alle mitgelieferten Welten aus einem gemeinsamen Verzeichnis. Ein Skin liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte und gemeinsame Standpunkte für beide Figuren sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
+**W03 · Schnittstelle.** Die Auswahl führt getrennte Listen für Welten und Roboter-Skins. Eine Welt liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Ein Roboter-Skin liefert eine stabile Kennung, einen Anzeigenamen und die Farben oder Texturen für das gemeinsame Modell. Jeder neue Skin steht automatisch in allen Welten bereit. Bei fehlender Lackierung greift das Spiel auf Silber zurück. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
 
-**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Die zuletzt verwendete Welt und Figur werden getrennt lokal gespeichert. Beim Wechsel der Welt bleibt die Figur erhalten und umgekehrt.
+**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Welt und Roboter-Skin werden getrennt lokal gespeichert. Beim Weltwechsel bleibt der Skin erhalten und umgekehrt.
 
 **W05 · Ton.** Ton ist abschaltbar. Alle nötigen Informationen stehen auch visuell und als Text zur Verfügung. Beim Wechsel in einen anderen Browser-Tab pausieren Ausführung und Ton. Die Rückkehr erfordert ein bewusstes Fortsetzen.
 
@@ -259,7 +259,7 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 |---|---|---|
 | Konturen und tiefste Schatten | Indigo `#27233F` | Einheitliche Umrisse |
 | Spitzlichter | Elfenbein `#FFF2CF` | Lichtkante oben links |
-| Spielfigur | Koralle `#F57779` | Mähne, Schal oder anderes sichtbares Detail |
+| Spielfigur | Koralle `#F57779` | Schal und Antennenspitze |
 | Sammelobjekt | Gold `#FFD45A` | Funkelnde Raute |
 | Aktives Portal | Türkis `#54E3D0` | Leuchtende Öffnung mit Pfeil |
 
@@ -337,7 +337,7 @@ Im Übungsmodus passt die ausgeschriebene Folge `LSRF LSRF LSRF` genau in die zw
 
 **D04 · Prüfauftrag.** `uniqueness` ist `none`, `optimal` oder `budget`. Die Vorgabe gilt für den Knobelmodus. Ohne diesen sind nur `none` und `requireFunction: false` zulässig. `requireFunction: true` setzt mindestens eine verfügbare Funktion voraus und verlangt eine Aufgabe, die im Knobelmodus ohne Funktionsaufruf unmöglich ist. Die Verwendung aller verfügbaren Funktionen ist freiwillig. Der Aufruf wird nicht künstlich erzwungen.
 
-**D05 · Import.** Unbekannte Versionen, doppelte Schlüssel, fehlende oder zusätzliche Felder und Grenzverletzungen führen zu verständlichen Fehlermeldungen. Bei gleicher ID und anderem Inhalt wird eine Kopie mit neuer ID angeboten. Datei und Fortschritt werden nie still überschrieben. Lösungen, Prüfnachweise, Skin und Spielstand gehören nicht in die Leveldatei.
+**D05 · Import.** Unbekannte Versionen, doppelte Schlüssel, fehlende oder zusätzliche Felder und Grenzverletzungen führen zu verständlichen Fehlermeldungen. Bei gleicher ID und anderem Inhalt wird eine Kopie mit neuer ID angeboten. Datei und Fortschritt werden nie still überschrieben. Lösungen, Prüfnachweise, persönliche Einstellungen und Spielstand gehören nicht in die Leveldatei.
 
 ## 09 · Was der Prüfer nachweisen muss
 
@@ -413,19 +413,19 @@ Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen
 | Regelkern | Level lesen, Programme prüfen, einen Befehl ausführen, Zustände und Ereignisse liefern | Animation, Ton und Dateizugriff |
 | Spieler | Eingabe, Start, Pause, Tempo, Hilfen und Fortschritt | Eigene Varianten der Spielregeln |
 | Werkstatt | Entwürfe, Werkzeuge, Änderungshistorie, Aufruf des Spielers und Prüfers | Abweichende Regeln beim Testen |
-| Darstellung | Zustände in Kacheln, Figur, Ton und Textansicht übersetzen | Kollisionen und Gewinn |
+| Darstellung | Zustände als Kacheln, Roboterbewegungen, Hinweise und Töne darstellen | Kollisionen und Gewinn |
 | Prüfer | Gültigkeit, Suchraum, Lösungszeugen und Eindeutigkeit | Auswahl des Motivs |
 | Generator | Vorschläge erstellen, Prüfer aufrufen, Kandidaten auswählen | Eigene Freigabe ohne Prüfung |
 
 **T02 · Datenfluss.** Beim Start erhält der Regelkern eine unveränderliche Kopie der Karte und des Programms. Er liefert pro Einzelbefehl den Folgezustand und Ereignisse wie „Kristall eingesammelt“. Animationen folgen diesen Ereignissen. Spieler und Werkstatt verwenden dieselbe Darstellung. Der Prüfer nutzt denselben Regelkern unabhängig von der Bildrate.
 
-**T03 · Hintergrundarbeit.** Suche und Generator laufen in einem [Web Worker](https://developer.mozilla.org/de/docs/Web/API/Web_Workers_API). Jeder Auftrag trägt eine Kennung und die Fassung der Eingabe. Fortschritt und Abbruch bleiben vom Hauptfenster aus zugänglich. Ein Wechsel des Skins löst keine neue Suche aus.
+**T03 · Hintergrundarbeit.** Suche und Generator laufen in einem [Web Worker](https://developer.mozilla.org/de/docs/Web/API/Web_Workers_API). Jeder Auftrag trägt eine Kennung und die Fassung der Eingabe. Fortschritt und Abbruch bleiben vom Hauptfenster aus zugänglich. Eine Änderung der persönlichen Einstellungen löst keine neue Suche aus.
 
 **T04 · Qualitätssicherung.** Vorgesehen sind [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) für den Dateiaufbau mit ergänzender semantischer Prüfung, Vitest für Regelkern und Suche sowie Playwright für Browserabläufe. Kleine Suchräume werden zusätzlich mit einer unabhängig formulierten vollständigen Aufzählung verglichen.
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
-**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen oder Skinwechsel lässt ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
+**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
@@ -454,7 +454,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A09 | Treppenlicht aus Abschnitt 08 | AAA mit A = LSRF sammelt beide Kristalle. Zwölf Einzelbefehle kosten sieben Plätze. |
 | A10 | Prüfung vor dem ersten Nachweis abbrechen | Ergebnis ungeklärt, kein Export als geprüftes Level. |
 | A11 | Während der Prüfung Wand setzen, rückgängig machen, erneut prüfen | Nur das Ergebnis der zuletzt angeforderten Fassung zählt. |
-| A12 | Treppenlicht nach Schritt fünf auf Einhorn umstellen | Position, Richtung, Aufrufstelle und Sammelstand bleiben bestehen. Weiter führt zum identischen Ziel. |
+| A12 | In Treppenlicht nach Schritt fünf von Silber zu Regenbogen wechseln | Nur die Lackierung ändert sich. Position, Richtung, Aufrufstelle und Sammelstand bleiben bestehen. Die weitere Ausführung führt zum selben Ziel. |
 | A13 | Exportieren, neu importieren, erneut prüfen | Gleiche Karte und Regeln, gleiche Lösungsmengen. |
 | A14 | Offline neu laden und ein Rätsel erzeugen | Spielen, Prüfen, Speichern und Wiederöffnen ohne Netzwerk möglich. |
 | A15 | `>.*G`, Höhen 0, 1, 2, 1 | SSF sammelt oben den Kristall und landet im Portal. |
@@ -496,11 +496,13 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
 | A52 | Erster Besuch, dann Level 16 antippen | Zunächst sind Üben und 01 gewählt. Die Vorschau wechselt auf Treppenlicht mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
 | A53 | Gelöstes Level wählen, auf Knobeln und wieder zurück wechseln | Nummern bleiben an ihrem Platz. Beide Zähler, Markierungen und Entwürfe bleiben getrennt. Bei fehlender Variante greift U07. |
-| A54 | Aus einem laufenden Versuch über die Leveltafel zu den Einstellungen, Welt und Figur ändern und zurückkehren | Welt und Figur ändern sich unabhängig. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
-| A55 | Tempo 4, Ton aus, reduzierte Bewegung und Textansicht an wählen, dann neu laden | Alle Werte bleiben lokal erhalten. „Schritt“ bewegt genau einen Befehl weiter, ohne Ton oder Kamerafahrt. Die Beschreibung aktualisiert sich. |
+| A54 | Aus einem laufenden Versuch über die Leveltafel zu den Einstellungen gehen. Mit Regenbogen zur Raumstation wechseln, dort Silber wählen und zurückkehren. | Beim Weltwechsel bleibt Regenbogen aktiv. Beim Skinwechsel bleibt die Raumstation sichtbar. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
+| A55 | „Schnell“ und Ton aus wählen, dann neu laden und „Schritt“ betätigen | Beide Einstellungen bleiben erhalten. Genau ein Grundbefehl läuft ohne Ton. |
 | A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
 | A57 | Startbildschirm, Einstellungen und Spiel bei 360 CSS-Pixel Breite bedienen | Keine horizontale Seitennavigation nötig. Alle Ziele sind mindestens 44 × 44 CSS-Pixel groß. Die Levelauswahl und die Einstellungsgruppen sind vollständig erreichbar. |
+| A58 | Treppenlicht mit `AAA` und `A = LSRF` in allen drei Tempostufen ausführen | Ausgehend von den Zeitwerten aus P04 dauern die zwölf Grundbefehle ohne Verzögerungen 12, 6 und 3 Sekunden. Registerfolge, Sammelstand und Ziel sind gleich. |
+| A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Es gibt genau vier Gruppen. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A57 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A59 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
 
 **Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.

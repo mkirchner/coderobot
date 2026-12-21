@@ -1,6 +1,6 @@
 # Roboter auf Kurs · Stilreferenz
 
-**Die Standard-Spieloberfläche ist festgelegt.** Maßgeblich sind die drei Abbildungen zu [Spielansicht, Scrollen und Funktionswahl](spielspec.md#04--was-die-spielenden-sehen). Startbildschirm und Einstellungen übertragen diese Gestaltung auf zwei neue Ansichten. Beide stehen zum Review. Alle Bilder sind statische Entwürfe.
+**Die Standard-Spieloberfläche ist festgelegt.** Maßgeblich sind die drei Abbildungen zu [Spielansicht, Scrollen und Funktionswahl](spielspec.md#04--was-die-spielenden-sehen). Startbildschirm und Einstellungen übertragen diese Gestaltung auf zwei neue Ansichten. Die Einstellungen zeigen die vier vereinbarten Gruppen. Alle Bilder sind statische Entwürfe.
 
 ![Standard-Spieloberfläche mit dem Roboter im Zauberwald und der Aufrufkachel auf dem Weg zum dritten Register.](bilder/programm.png)
 
@@ -64,9 +64,11 @@ Im Pult übernehmen Rahmen die Gruppierung. Die einzigen dauerhaften Texte darin
 
 **[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Links bündelt die braune Leiste die beiden Modi. Darunter liegen vier Kapitelzeilen mit je vier Nummern. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Der grüne Hauptknopf liegt unter der Vorschau. Die drei kleineren Wege zur Sammlung, zum Generator und zur Werkstatt bleiben optisch nachgeordnet.
 
-**[Einstellungen](bilder/einstellungen.png).** Zwei große Bildkarten zeigen die Welten anhand einer kleinen Insel mit Kristall. Eine weitere Welt ergänzt die Galerie. Bei Überlauf wird die Galerie vertikal scrollbar. Die Figurenleiste bleibt erreichbar. Rechts gruppieren zwei Kästen Spieltempo und Ton sowie die Anzeigeoptionen. In Menüs dürfen kurze Titel und Erläuterungen die Auswahl erleichtern.
+**[Einstellungen](bilder/einstellungen.png).** Links oben zeigt jede Welt eine kleine Insel mit Kristall. Rechts oben stehen die Roboter-Skins auf identischen Sockeln. Gleicher Kamerawinkel, gleiche Größe und gleiche Pose machen die Lackierungen vergleichbar. Die ausgewählte Karte jeder Gruppe trägt einen goldenen Rahmen, einen Haken und ein cremefarbenes Namensfeld. Neue Welten und Skins ergänzen ihre jeweilige Galerie. Bei Überlauf scrollt jede Galerie für sich. Darunter liegen die drei Tasten „Langsam“, „Mittel“ und „Schnell“ sowie der Tonschalter. Die gewählte Tempostufe ist cremefarben und mit einem Haken markiert.
 
-**Schmale Bildschirme ab 360 CSS-Pixeln.** Die Startseite setzt die verkleinerte Vorschau mit Spieltaste über die Kapitel. Das Logo darf in eine eigene Zeile wechseln. Vier Nummern pro Zeile bleiben möglich. In den Einstellungen folgen aufeinander Spielwelt, Figur, Spielen und Anzeige. Die Karten dürfen untereinander stehen. Zurück und Hilfe bleiben erreichbar. Im Spiel steht die Welt über dem Pult. Nur die Registerliste scrollt innerhalb des Pults. Quellen dürfen auf zwei Reihen umbrechen. Jedes Ziel bleibt mindestens 44 × 44 CSS-Pixel groß. Bei Platzmangel rückt die Funktionswahl über das Ziel oder daneben.
+**Roboter-Skins.** Silber verwendet helles Blaugrau `#E9EDFF` mit kühlen Schatten. Regenbogen trägt auf Helm und Rumpf sechs Farbstreifen in `#FF657E`, `#FF974F`, `#FFDD5B`, `#69E4A0`, `#59BBFF` und `#AB8BFF`. Visier, leuchtende Augen, korallroter Schal und Antennenspitze bleiben frei. Die Lackierung gilt für Levelvorschau, Spiel und Werkstatt. Die feste Bildmarke im Logo bleibt gleich.
+
+**Schmale Bildschirme ab 360 CSS-Pixeln.** Die Startseite setzt die verkleinerte Vorschau mit Spieltaste über die Kapitel. Das Logo darf in eine eigene Zeile wechseln. Vier Nummern pro Zeile bleiben möglich. In den Einstellungen folgen aufeinander Spielwelt, Roboter-Skin, Spieltempo und Ton. Die Karten dürfen untereinander stehen. Zurück und Hilfe bleiben erreichbar. Im Spiel steht die Welt über dem Pult. Nur die Registerliste scrollt innerhalb des Pults. Quellen dürfen auf zwei Reihen umbrechen. Jedes Ziel bleibt mindestens 44 × 44 CSS-Pixel groß. Bei Platzmangel rückt die Funktionswahl über das Ziel oder daneben.
 
 ## 6 · Sichtprüfung vor der Freigabe
 
@@ -74,4 +76,4 @@ Im Pult übernehmen Rahmen die Gruppierung. Die einzigen dauerhaften Texte darin
 2. Dieselbe Karte in jeder Welt und allen vier Kamerarichtungen ansehen. Start, Blickrichtung, Höhenkante, Kristall und Portal müssen erkennbar bleiben.
 3. Per Tastatur und Touch jeweils eine Funktion wählen und einmal außerhalb abbrechen. Die Auswahl darf kein Register verdecken, auf das ihre Spitze zeigt.
 4. Mit 360 CSS-Pixeln Breite und vergrößertem Text alle Hauptwege erreichen. Prüfen, dass weder Titel noch Schalter überlappen und kein horizontales Seitenscrollen nötig ist.
-5. Lesbarkeit ohne Farbe, Ton und Bewegung prüfen. Die Haken, Nummern, Schalterpositionen und die Textansicht müssen den jeweiligen Zustand vermitteln.
+5. Lesbarkeit ohne Farbe und Ton prüfen. Die Haken, Nummern, Skin-Namen und die Position des Tonschalters müssen den jeweiligen Zustand vermitteln.
