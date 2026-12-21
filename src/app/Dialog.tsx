@@ -19,7 +19,12 @@ export function Modal({ title, className, children, onClose, closeOnBackdrop }: 
     onClick={event => {
       if (closeOnBackdrop && event.target === event.currentTarget) onClose()
     }}
-    onCancel={event => { event.preventDefault(); onClose() }}>
+    onCancel={event => {
+      event.preventDefault()
+      // React also forwards events from portalled dialogs to their parent.
+      event.stopPropagation()
+      onClose()
+    }}>
     {children}
   </dialog>
 }
