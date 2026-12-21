@@ -2,6 +2,14 @@ import { useLayoutEffect, useRef } from 'react'
 import { Stage, type WorldProps } from './stage'
 import './world.css'
 
+// Describe features in board order. The order of the links is puzzle information.
+function mechanisms({ level, state }: WorldProps) {
+  return (level.bridges ?? []).flatMap(({ deck, lever, raised }, i) => [
+    { at: deck, text: ` Brücke auf (${deck.join(', ')}) ${(state.raised?.[i] ?? raised) ? 'oben' : 'unten'}.` },
+    { at: lever, text: ` Hebel auf (${lever.join(', ')}).` },
+  ]).sort((a, b) => a.at[1] - b.at[1] || a.at[0] - b.at[0]).map(item => item.text).join('')
+}
+
 export default function World(props: WorldProps) {
   const view = useRef<HTMLCanvasElement>(null)
   const guides = useRef<HTMLCanvasElement>(null)
@@ -30,7 +38,7 @@ export default function World(props: WorldProps) {
         ref={view}
         role="img"
         style={{ cursor: props.preview ? 'default' : props.onCell ? 'crosshair' : 'grab' }}
-        aria-label={`Spielfeld. ${props.world === 'santa' ? 'Robo-Santa' : 'Roboter'} auf (${x}, ${y}), Höhe ${z}. Blick nach ${heading}.`}
+        aria-label={`Spielfeld. ${props.world === 'santa' ? 'Robo-Santa' : 'Roboter'} auf (${x}, ${y}), Höhe ${z}. Blick nach ${heading}.${mechanisms(props)}`}
       />
       <canvas className="island-guides" ref={guides} aria-hidden="true" />
       {!props.preview && (

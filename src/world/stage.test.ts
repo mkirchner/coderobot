@@ -1,4 +1,4 @@
-import { Mesh, type OrthographicCamera, type Scene, Vector3 } from 'three'
+import { Mesh, Raycaster, type OrthographicCamera, type Scene, Vector3 } from 'three'
 import { afterEach, expect, test, vi } from 'vitest'
 import { initialState, step } from '../core'
 import { levels } from '../menus/levels'
@@ -142,4 +142,69 @@ test('Mausrad, Tasten und zwei Finger lassen die Kamera unverändert', () => {
   expect(canvas.dataset.turn).toBe('0')
   stage.dispose()
   expect(wheel(true)).toBe(true)
+})
+
+test.each(['forest', 'space', 'santa'] as const)('Zugbrücken und Hebel folgen dem Spielzustand in %s', world => {
+  const grid = ['>....', '####.', '####.', '####G']
+  const level: WorldProps['level'] = {
+    ...levels[0], grid, heights: grid.map(line => Array(line.length).fill(0)),
+    bridges: [
+      { deck: [2, 0], lever: [1, 0], raised: true },
+      { deck: [4, 2], lever: [3, 0], raised: false },
+    ],
+  }
+  const { stage, props, measure, draw } = setup(level, 720, 540, { world })
+  const [scene] = render.mock.calls[0]
+  const [first, second] = scene.children.filter(obj => obj.name === 'drawbridge')
+  const [left, right] = scene.children.filter(obj => obj.name === 'lever')
+  const start = measure()
+  const raised = first.rotation.x
+  const rest = left.rotation.z
+  expect(raised).toBeLessThan(-1.4)
+  expect(second.rotation.x).toBeCloseTo(0)
+  expect(first.rotation.y - second.rotation.y).toBeCloseTo(Math.PI / 2)
+  expect(right.rotation.z).toBe(rest)
+  // Look straight down through the middle of the gap, clear of the hinges.
+  const ray = new Raycaster(new Vector3(0, 2, 1.5), new Vector3(0, -1, 0))
+  function surface() {
+    scene.updateMatrixWorld()
+    return ray.intersectObjects(scene.children.filter(obj => obj.visible))[0]?.object
+  }
+  expect(surface()).toBeUndefined()
+  let state = step(level, props.state, 'F').state
+  stage.update({ ...props, state, duration: 10000 })
+  draw(6000)
+  expect(first.rotation.x).toBeGreaterThan(raised)
+  expect(first.rotation.x).toBeLessThan(0)
+  expect(Math.abs(left.rotation.z)).toBeLessThan(Math.abs(rest))
+  draw(10000)
+  expect(first.rotation.x).toBeCloseTo(0)
+  expect(surface()).toBe(first)
+  expect(left.rotation.z).toBeCloseTo(-rest)
+  expect(right.rotation.z).toBe(rest)
+  expect(measure()).toEqual(start)
+
+  // Walk over the lowered span and throw the other lever.
+  state = step(level, state, 'F').state
+  state = step(level, state, 'F').state
+  stage.update({ ...props, state })
+  draw()
+  expect(first.rotation.x).toBeCloseTo(0)
+  expect(second.rotation.x).toBeCloseTo(raised)
+  expect(right.rotation.z).toBeCloseTo(-rest)
+  expect(measure()).toEqual(start)
+  stage.update(props)
+  draw()
+  expect(first.rotation.x).toBeCloseTo(raised)
+  expect(second.rotation.x).toBeCloseTo(0)
+  expect(left.rotation.z).toBe(rest)
+  expect(right.rotation.z).toBe(rest)
+
+  const plain = { ...level, bridges: undefined }
+  stage.update({ ...props, level: plain, state: initialState(plain) })
+  draw()
+  expect(scene.getObjectByName('lever')).toBeUndefined()
+  expect(scene.getObjectByName('drawbridge')).toBeUndefined()
+  expect(surface()).toBeDefined()
+  stage.dispose()
 })

@@ -10,7 +10,8 @@ import {
   Vector2,
   Vector3,
 } from 'three'
-import type { Level, RobotState } from '../core'
+import { bridgeAxis, type Level, type RobotState } from '../core'
+import { axle, bridgeSupports, drawbridge, fulcrum, leverArm, leverBase } from './bridges'
 import { crystal, marker, portal, portalPath, robot, shadow, STEP, terrain } from './models'
 import { frontDoor, present, santaCostume, snow } from './winter'
 import { renderer } from './renderer'
@@ -104,6 +105,7 @@ export class Stage {
   private cells: Cell[] = []
   private gems = new Map<number, Part>()
   private gates: Part[] = []
+  private bridges: { deck: Part; handle: Part; initial: boolean }[] = []
   private actor!: Part
   private footprint!: Part
   private hilite!: Part
@@ -174,6 +176,7 @@ export class Stage {
     this.cells = []
     this.gems.clear()
     this.gates = []
+    this.bridges = []
   }
 
   dispose() {
@@ -218,11 +221,18 @@ export class Stage {
     const santa = world === 'santa'
     const rows = level.grid.length,
       cols = level.grid[0].length
+    const axes = new Map<number, number>()
+    for (const { deck } of level.bridges ?? []) {
+      axes.set(deck[1] * cols + deck[0], bridgeAxis(level.grid, deck) === 'x' ? quarter : 0)
+    }
     level.grid.forEach((line, y) =>
       [...line].forEach((symbol, x) => {
         const index = y * cols + x
         const position = new Vector3((cols - 1) / 2 - x, level.heights[y][x] * STEP, (rows - 1) / 2 - y)
-        const geometry = santa ? snow(x, y, level) : terrain(x, y, level, space)
+        const axis = axes.get(index)
+        const geometry = axis !== undefined
+          ? bridgeSupports(level.heights, x, y, axis === quarter).rotateY(axis)
+          : santa ? snow(x, y, level) : terrain(x, y, level, space)
         const body = this.part(geometry, position)
         const bounds = new Box3().setFromObject(body)
         this.cells.push({ index, x, y, body, bounds })
@@ -236,8 +246,32 @@ export class Stage {
         }
       }),
     )
+    for (const { deck: [x, y], lever: [lx, ly], raised } of level.bridges ?? []) {
+      const index = y * cols + x
+      const deck = this.part(drawbridge(), this.cells[index].body.position)
+      deck.name = 'drawbridge'
+      deck.rotation.set(0, axes.get(index)!, 0, 'YXZ')
+      deck.position.add(axle.clone().applyEuler(deck.rotation))
+
+      const position = this.cells[ly * cols + lx].body.position
+      this.part(leverBase(), position)
+      const handle = this.part(leverArm(), position)
+      handle.name = 'lever'
+      handle.position.add(fulcrum)
+      this.bridges.push({ deck, handle, initial: raised })
+    }
     this.actor = this.part(robot(skin === 'rainbow', santa ? santaCostume : undefined))
     this.framing = this.props.preview ? this.previewFrame() : this.rotationFrame()
+    // The moving parts stay inside their tiles. Reserve space above each pivot
+    // for the full swing, so throwing a lever never changes the zoom.
+    for (const { deck, handle } of this.bridges) {
+      for (const part of [deck, handle]) {
+        const { x, y, z } = part.position
+        const v = this.props.preview ? (x + z) * Math.SQRT1_2 : -Math.hypot(x, z)
+        const radius = part === deck ? 1 : .65
+        this.framing.low = Math.min(this.framing.low, v * sinPitch - y * cosPitch - radius)
+      }
+    }
     this.footprint = this.part(shadow(santa ? '8297ca' : space ? '7973a7' : 'ab876b'))
     this.hilite = this.part(marker('54f0e2'))
     this.fault = this.part(marker('ff5353'))
@@ -295,7 +329,7 @@ export class Stage {
     const last = this.props
     this.props = props
     const { state, level, world, skin } = props
-    const mapKey = JSON.stringify([level.grid, level.heights, world, skin])
+    const mapKey = JSON.stringify([level.grid, level.heights, level.bridges, world, skin])
     if (mapKey !== this.mapKey) {
       this.mapKey = mapKey
       this.build()
@@ -347,6 +381,16 @@ export class Stage {
       this.footprint.position.y = STEP * (move < 0.5 ? from.z : state.z)
       this.footprint.scale.setScalar(1 - lift * Math.sin(Math.PI * t))
     }
+    this.bridges.forEach(({ deck, handle, initial }, i) => {
+      const up = from.raised?.[i] ?? initial
+      const next = state.raised?.[i] ?? initial
+      // The robot arrives at the switch first, then the bridge follows.
+      const tilt = mix(Number(up), Number(next), ease(clamp((t - .45) / .55, 0, 1)))
+      deck.rotation.x = -tilt * quarter * .94
+      // Every lever starts on the same side, regardless of the initial span.
+      const angle = (raised: boolean) => raised === initial ? .63 : -.63
+      handle.rotation.z = mix(angle(up), angle(next), ease(clamp((t - .34) / .46, 0, 1)))
+    })
     let remaining = 0
     this.gems.forEach((gem, index) => {
       const collected = state.collected.includes(index)
@@ -409,16 +453,17 @@ export class Stage {
   private reveal() {
     const sight = new Ray(new Vector3(), this.viewVector)
     const hit = new Vector3()
-    const targets = [this.actor, ...this.gems.values(), ...this.gates].filter((obj) => obj.visible)
-    for (const { body, bounds } of this.cells) {
-      const blocked = targets.some((obj) => {
-        sight.origin.copy(obj.position)
-        sight.origin.y += obj === this.actor ? 0.075 : 0.16
-        if (bounds.containsPoint(sight.origin)) return false
-        return !!sight.intersectBox(bounds, hit)
-      })
-      body.material = blocked ? this.faded : this.solid
-    }
+    const targets = [this.actor, ...this.gems.values(), ...this.gates]
+      .filter(obj => obj.visible)
+      .map(obj => obj.position.clone().setY(obj.position.y + (obj === this.actor ? .075 : .16)))
+    const material = (bounds: Box3) => targets.some(point => {
+      sight.origin.copy(point)
+      return !bounds.containsPoint(point) && !!sight.intersectBox(bounds, hit)
+    }) ? this.faded : this.solid
+    for (const { handle } of this.bridges) targets.push(handle.localToWorld(new Vector3(0, .5, 0)))
+    for (const { deck } of this.bridges) deck.material = material(new Box3().setFromObject(deck))
+    for (const { deck } of this.bridges) targets.push(deck.localToWorld(new Vector3(0, .05, .46)))
+    for (const { body, bounds } of this.cells) body.material = material(bounds)
   }
 
   private guides() {

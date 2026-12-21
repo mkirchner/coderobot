@@ -11,6 +11,7 @@ const pi = Math.PI
 // Batch all the faces of a voxel model into one geometry. The lighting on the
 // individual faces is intentionally painted, like on the reference miniatures.
 export class Model {
+  constructor(private closed = false) {}
   positions: number[] = []
   colors: number[] = []
   color = new Color()
@@ -44,7 +45,8 @@ export class Model {
     this.quad(A, B, F, E, paint, 0.69)
     this.quad(B, C, G, F, paint, 0.7)
     this.quad(A, E, J, D, paint, 0.9)
-    // The camera is always above the horizon, so undersides never face it.
+    // Only rotating parts can expose their undersides to the camera.
+    if (this.closed) this.quad(E, F, G, J, paint, 0.79)
   }
   finish() {
     const geometry = new BufferGeometry()
