@@ -10,7 +10,7 @@ const pi = Math.PI
 
 // Batch all the faces of a voxel model into one geometry. The lighting on the
 // individual faces is intentionally painted, like on the reference miniatures.
-class Model {
+export class Model {
   positions: number[] = []
   colors: number[] = []
   color = new Color()
@@ -69,9 +69,9 @@ export function marker(paint: string, edge = false) {
   return model.finish()
 }
 
-export function shadow(space: boolean) {
+export function shadow(paint: string) {
   const model = new Model()
-  model.box(0, 0.01, 0, 0.65, 0.012, 0.6, space ? '7973a7' : 'ab876b')
+  model.box(0, 0.01, 0, 0.65, 0.012, 0.6, paint)
   return model.finish()
 }
 
@@ -100,7 +100,7 @@ export function crystal(space: boolean) {
   return model.finish()
 }
 
-type PathAxis = 'east-west' | 'north-south'
+export type PathAxis = 'east-west' | 'north-south'
 
 export function portalPath({ grid, heights }: Pick<Level, 'grid' | 'heights'>, x: number, y: number): PathAxis {
   const height = heights[y][x]
@@ -173,7 +173,7 @@ export function portal(space: boolean, active: boolean, path: PathAxis) {
   return gate
 }
 
-export function robot(rainbow: boolean) {
+export function robot(rainbow: boolean, costume?: (model: Model) => void) {
   const model = new Model()
   const p = model.box
   const ink = '292948',
@@ -190,9 +190,11 @@ export function robot(rainbow: boolean) {
   p(0.23, 0.31, 0, 0.035, 0.092, 0.13, '4dccc8')
   p(-0.215, 0.26, 0, 0.128, 0.26, 0.33, '5f5782')
   p(0, 0.47, 0, 0.467, 0.116, 0.52, 'ff6565')
-  p(-0.31, 0.45, 0.058, 0.29, 0.103, 0.188, 'ec425a')
-  p(-0.5, 0.51, 0.061, 0.17, 0.115, 0.18, 'ff7674')
-  p(-0.36, 0.349, 0.112, 0.23, 0.09, 0.135, 'c5365c')
+  if (!costume) {
+    p(-0.31, 0.45, 0.058, 0.29, 0.103, 0.188, 'ec425a')
+    p(-0.5, 0.51, 0.061, 0.17, 0.115, 0.18, 'ff7674')
+    p(-0.36, 0.349, 0.112, 0.23, 0.09, 0.135, 'c5365c')
+  }
   p(0, 0.593, 0, 0.49, 0.5, 0.645, iv)
   p(0, 0.644, 0, 0.583, 0.365, 0.69, iv)
   if (rainbow) {
@@ -213,6 +215,10 @@ export function robot(rainbow: boolean) {
     p(0.339, 0.734, 0.126 * s, 0.026, 0.13, 0.061, '69fff0')
     p(-0.046, 0.699, 0.347 * s, 0.238, 0.221, 0.073, '625d89')
     p(-0.04, 0.733, 0.388 * s, 0.15, 0.15, 0.037, rainbow ? 'ffe858' : 'bdc8ee')
+  }
+  if (costume) {
+    costume(model)
+    return model.finish()
   }
   p(-0.1, 1.078, 0, 0.044, 0.171, 0.045, ink)
   p(-0.1, 1.218, 0, 0.12, 0.105, 0.119, 'ff7065')

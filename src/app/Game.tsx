@@ -1,9 +1,9 @@
 import { controlKey } from '../pult/Artwork'
 import Check from './Check'
-import { Diamond, LevelCheck, LevelGrid } from './Icons'
+import { Diamond, Gift, itemLabel, LevelCheck, LevelGrid } from './Icons'
 import Success from './Success'
 import { useEffect, useMemo, useState } from 'react'
-import { crystalCount, type Level, type Program } from '../core'
+import { crystalCount, MISSING_CRYSTALS, type Level, type Program } from '../core'
 import { levels, type Preferences } from '../menus'
 import { HeaderAction, HeaderActions, type HeaderProps } from '../menus/HeaderActions'
 import Pult from '../pult/Pult'
@@ -32,6 +32,7 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
   const number = levels.indexOf(level) + 1
   const label = String(number).padStart(2, '0')
   const total = crystalCount(level)
+  const santa = prefs.world === 'santa'
   const close = () => setPanel(null)
 
   function open(panel: 'help' | 'check' | 'prefs' | 'profiles') {
@@ -84,8 +85,8 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
           <LevelGrid />{label}
         </button>
         <span id="level-tip" role="tooltip">Levelauswahl</span>
-        <div className="game-plate game-gems" role="status" aria-label={player.count + ' von ' + total + (total === 1 ? ' Kristall' : ' Kristallen')}>
-          <Diamond />
+        <div className="game-plate game-gems" role="status" aria-label={itemLabel(prefs.world, total, player.count)}>
+          {santa ? <Gift /> : <Diamond />}
           {player.count} / {total}
         </div>
         <HeaderAction game name="Level prüfen" onClick={() => open('check')}><LevelCheck /></HeaderAction>
@@ -93,7 +94,7 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
       </header>
       {player.error ?
         <div className="game-message p-frame" role="alert">
-          {player.error}
+          {santa && player.error === MISSING_CRYSTALS ? 'Sammle erst alle Geschenke.' : player.error}
           {player.collision && <button {...controlKey()} onClick={() => {
             const active = player.active
             const target = ((active.functionIndex ?? -1) + 1) + ':' + (active.slotIndex ?? active.mainIndex)
@@ -105,9 +106,9 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
         : firstView && <div className="game-message p-frame" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
     </div>
     {panel === 'check' && <Check level={level} onClose={close} />}
-    {panel === 'help' && <Help section="game" hasFunctions={level.functionSlots.length > 0}
+    {panel === 'help' && <Help section="game" world={prefs.world} total={total} hasFunctions={level.functionSlots.length > 0}
       onClose={close} onHint={() => { setHint(true); close() }} />}
-    {panel === 'success' && <Success crystals={player.count} steps={player.index + 1}
+    {panel === 'success' && <Success world={prefs.world} crystals={player.count} steps={player.index + 1}
       onNext={levels[number] ? () => onNext(levels[number]) : undefined}
       onReplay={() => { player.reset(); close() }} onHome={onHome} onClose={close} />}
   </main>

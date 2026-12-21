@@ -12,13 +12,14 @@ import {
 } from 'three'
 import type { Level, RobotState } from '../core'
 import { crystal, marker, portal, portalPath, robot, shadow, STEP, terrain } from './models'
+import { frontDoor, present, santaCostume, snow } from './winter'
 import { renderer } from './renderer'
 
 export type WorldProps = {
   level: Level
   state: RobotState
   previous?: RobotState
-  world: 'forest' | 'space'
+  world: 'forest' | 'space' | 'santa'
   skin: 'silver' | 'rainbow'
   duration: number
   onRotate?: () => void
@@ -51,12 +52,12 @@ const cardinals = [
 
 // A vertex at distance r from the rotation axis sweeps from -r to r
 // horizontally. At fixed pitch its vertical excursion is ±r sin(pitch).
-function orbit({ geometry, position }: Part) {
+function orbit({ geometry, position }: Part, center = position) {
   let low = Infinity, high = -Infinity, radius = 0
   const points = geometry.getAttribute('position')
   for (let i = 0; i < points.count; i++) {
-    const r = Math.hypot(position.x + points.getX(i), position.z + points.getZ(i))
-    const v = -(position.y + points.getY(i)) * cosPitch
+    const r = Math.hypot(center.x + points.getX(i), center.z + points.getZ(i))
+    const v = -(center.y + points.getY(i)) * cosPitch
     radius = Math.max(radius, r)
     low = Math.min(low, v - r * sinPitch)
     high = Math.max(high, v + r * sinPitch)
@@ -214,26 +215,30 @@ export class Stage {
     this.clear()
     const { level, skin, world } = this.props
     const space = world === 'space'
+    const santa = world === 'santa'
     const rows = level.grid.length,
       cols = level.grid[0].length
     level.grid.forEach((line, y) =>
       [...line].forEach((symbol, x) => {
         const index = y * cols + x
         const position = new Vector3((cols - 1) / 2 - x, level.heights[y][x] * STEP, (rows - 1) / 2 - y)
-        const geometry = terrain(x, y, level, space)
+        const geometry = santa ? snow(x, y, level) : terrain(x, y, level, space)
         const body = this.part(geometry, position)
         const bounds = new Box3().setFromObject(body)
         this.cells.push({ index, x, y, body, bounds })
-        if (symbol === '*') this.gems.set(index, this.part(crystal(space), position))
+        if (symbol === '*') this.gems.set(index, this.part(santa ? present() : crystal(space), position))
         if (symbol === 'G') {
           const path = portalPath(level, x, y)
-          for (const active of [false, true]) this.gates.push(this.part(portal(space, active, path), position))
+          for (const active of [false, true]) {
+            const goal = santa ? frontDoor(active, path) : portal(space, active, path)
+            this.gates.push(this.part(goal, position))
+          }
         }
       }),
     )
-    this.actor = this.part(robot(skin === 'rainbow'))
+    this.actor = this.part(robot(skin === 'rainbow', santa ? santaCostume : undefined))
     this.framing = this.props.preview ? this.previewFrame() : this.rotationFrame()
-    this.footprint = this.part(shadow(space))
+    this.footprint = this.part(shadow(santa ? '8297ca' : space ? '7973a7' : 'ab876b'))
     this.hilite = this.part(marker('54f0e2'))
     this.fault = this.part(marker('ff5353'))
     this.rim = this.part(marker('ff5353', true))
@@ -243,16 +248,18 @@ export class Stage {
   private previewFrame() {
     const { level } = this.props
     const diagonal = Math.SQRT1_2
+    const origin = new Vector3()
     let low = Infinity,
       high = -Infinity
-    for (const { body, bounds, x, y } of this.cells) {
+    for (const { body, bounds, x, y, index } of this.cells) {
       const v = (body.position.x + body.position.z) * diagonal * sinPitch
       const symbol = level.grid[y][x]
-      const extra = symbol === 'G' ? 1.43 : /[<>^v]/.test(symbol) ? 1.33 : symbol === '*' ? 0.81 : 0
+      const extra = symbol === 'G' ? this.gates[0] : /[<>^v]/.test(symbol) ? this.actor : this.gems.get(index)
+      const offset = extra ? orbit(extra, origin).low : 0
       low = Math.min(
         low,
         v - diagonal * sinPitch - bounds.max.y * cosPitch,
-        v - (body.position.y + extra) * cosPitch - 0.1,
+        v - body.position.y * cosPitch + offset,
       )
       high = Math.max(high, v + diagonal * sinPitch - bounds.min.y * cosPitch)
     }

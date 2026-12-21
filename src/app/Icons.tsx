@@ -1,3 +1,22 @@
+import type { WorldProps } from '../world/stage'
+
+export function itemLabel(world: WorldProps['world'], total: number, collected?: number) {
+  const count = collected === undefined ? String(total) : `${collected} von ${total}`
+  const plural = collected === undefined ? 'e' : 'en'
+  return count + (world === 'santa' ? ' Geschenk' : ' Kristall') + (total === 1 ? '' : plural)
+}
+
+export function Gift() {
+  return <svg viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
+    <path fill="#302843" d="M2 0h5v2h2V0h5v5h2v5h-1v6H1v-6H0V5h2Z"/>
+    <path fill="#f43154" d="M2 9h12v6H2Z"/>
+    <path fill="#ab254e" d="M2 9h12v1H2ZM2 14h12v1H2Z"/>
+    <path fill="#ff7060" d="M1 6h14v3H1Z"/>
+    <path fill="#ffda38" d="M3 1h3v1h1v1H5V2H4v2h3v1H4V4H3ZM10 1h3v3h-1v1H9V4h3V2h-1v1H9V2h1ZM7 3h2v12H7Z"/>
+    <path fill="#ffffae" d="M7 6h2v3H7ZM3 1h3v1H3ZM10 1h3v1h-3Z"/>
+  </svg>
+}
+
 export function LevelGrid() {
   return <svg viewBox="0 0 11 11" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
     <path d="M0 0h5v5H0zM6 0h5v5H6zM0 6h5v5H0zM6 6h5v5H6z"/>

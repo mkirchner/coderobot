@@ -36,6 +36,12 @@ Tippe auf Platz 01 der Funktion `{1}` und dann oben auf **Links**, **Sprung**, *
 
 </details>
 
+## Robo-Santa
+
+Wähle unter **Einstellungen → Spielwelt** die Weihnachtswelt **[Robo-Santa](doc/bilder/robo-santa.png)**. Mit roter Mütze und Sack sammelst du Geschenke ein und bringst sie zur Haustür mit dem Mistelzweig. Sind alle Päckchen im Sack, leuchtet das Fenster und auf der Tür erscheint ein Pfeil. In Level 01 ist der Sack schon gepackt.
+
+Dein Profil merkt sich die Welt und die Lackierung getrennt. Alle 16 Level, deine Programme und deine Erfolge bleiben beim Wechsel erhalten.
+
 ## Profile und Spielstand
 
 Beim ersten Start bekommst du das Profil **Robo**. Wenn du schon gespielt hast, übernimmt Robo deinen bisherigen Spielstand und deine Einstellungen.

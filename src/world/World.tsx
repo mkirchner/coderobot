@@ -30,7 +30,7 @@ export default function World(props: WorldProps) {
         ref={view}
         role="img"
         style={{ cursor: props.preview ? 'default' : props.onCell ? 'crosshair' : 'grab' }}
-        aria-label={`Spielfeld. Roboter auf (${x}, ${y}), Höhe ${z}. Blick nach ${heading}.`}
+        aria-label={`Spielfeld. ${props.world === 'santa' ? 'Robo-Santa' : 'Roboter'} auf (${x}, ${y}), Höhe ${z}. Blick nach ${heading}.`}
       />
       <canvas className="island-guides" ref={guides} aria-hidden="true" />
       {!props.preview && (

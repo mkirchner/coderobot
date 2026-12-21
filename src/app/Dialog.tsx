@@ -1,3 +1,4 @@
+import type { WorldProps } from '../world/stage'
 import { controlKey } from '../pult/Artwork'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Glyph, names, type GlyphCode } from '../pult/Glyph'
@@ -50,16 +51,21 @@ const legend: [GlyphCode, string][] = [
 ]
 
 interface HelpProps {
+  world: WorldProps['world']
+  total?: number
   section: 'game' | 'home' | 'prefs'
   onClose: () => void
   hasFunctions?: boolean
   onHint?: () => void
 }
 
-export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
+export function Help({ section, world, total, onClose, hasFunctions, onHint }: HelpProps) {
   return <Dialog title="Hilfe" onClose={onClose}>
     {section === 'game' ? <>
-      <p>Sammle alle Kristalle und erreiche das Portal. Sobald du dort bist, ist das Level geschafft.</p>
+      {world === 'santa' ? <p>{total
+        ? 'Sammle mit Robo-Santa alle Geschenke ein und bring sie zur Haustür mit dem Mistelzweig. Das Fenster leuchtet, sobald du alle Geschenke hast.'
+        : 'Robo-Santas Sack ist schon gepackt. Bring ihn zur leuchtenden Haustür mit dem Mistelzweig.'}</p>
+        : <p>Sammle alle Kristalle und erreiche das Portal. Sobald du dort bist, ist das Level geschafft.</p>}
       <p>Tippe oben auf einen Befehl. Er kommt auf den Platz mit dem goldenen Rahmen. Der Rahmen springt von selbst weiter.</p>
       <p>Zum Ersetzen tippe auf eine Kachel im Programm und dann oben auf den neuen Befehl.</p>
       {hasFunctions && <p>Tippe auf einen Platz in der Funktion und gib ihre Befehle ein. Tippe dann auf einen Platz im Hauptprogramm, auf <b>{'{}'}</b> und auf die Nummer der Funktion. Escape bricht die Auswahl ab.</p>}
@@ -75,12 +81,13 @@ export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
       <p>Die Lupe mit Haken sucht nach einer Lösung für das Level. Deine Kacheln bleiben liegen. Das Zahnrad öffnet die Einstellungen. Mit dem Avatar ganz rechts wechselst du dein Profil.</p>
     </> : section === 'home' ? <>
       <p>Wähle eine Nummer und sieh dir die Aufgabe an. Mit „Losspielen“ öffnest du das Level.</p>
+      {world === 'santa' && <p>Hilf Robo-Santa, die Geschenke zur Haustür mit dem Mistelzweig zu bringen. Das Päckchen bei der Levelnummer zeigt, wie viele du unterwegs einsammelst.</p>}
       <p>Die Pfeiltasten wechseln zwischen den Nummern. Ein Haken zeigt, welche Aufgaben du schon gelöst hast.</p>
       <p>Tippe oben rechts auf deinen Avatar, um dein Profil zu wählen. Deine Kacheln bleiben auf diesem Gerät gespeichert. Mit „Weiterspielen“ kannst du deine Idee wieder ausprobieren.</p>
     </> : <>
       <p>Wähle dein Profil oder lege mit „+ Neu“ eines an. Tippe auf eines der acht Bilder für deinen Avatar. Jedes Profil hat eigene Programme, Erfolge und Einstellungen.</p>
       <p>„Zurücksetzen“ löscht deine Programme und Erfolge. Du startest mit den ursprünglichen Einstellungen bei Level 01. Name und Avatar bleiben erhalten. „Löschen“ entfernt das ganze Profil. Beides musst du vorher bestätigen.</p>
-      <p>Wähle deine Spielwelt und den Anstrich deines Roboters. Du kannst beide frei kombinieren.</p>
+      <p>Wähle deine Spielwelt und den Anstrich deines Roboters. Du kannst beide frei kombinieren. In der Welt „Robo-Santa“ trägt dein Roboter eine rote Mütze und bringt Geschenke zur Haustür.</p>
       <p>Das Spieltempo bestimmt, wie schnell der Roboter deine Befehle ausführt. Mit Ton kannst du Bewegungen und Erfolge hören.</p>
       <p>Die Änderungen gelten sofort. Mit „Zurück“ oder Escape kommst du wieder zur letzten Ansicht.</p>
     </>}

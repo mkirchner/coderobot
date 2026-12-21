@@ -1,18 +1,18 @@
-import { type OrthographicCamera, Vector3 } from 'three'
+import { Mesh, type OrthographicCamera, type Scene, Vector3 } from 'three'
 import { afterEach, expect, test, vi } from 'vitest'
 import { initialState, step } from '../core'
 import { levels } from '../menus/levels'
 import { Stage, type WorldProps } from './stage'
 
 // Keep the actual camera, geometry and input handlers. Only replace the display.
-const render = vi.fn<(_scene: unknown, camera: OrthographicCamera) => void>()
+const render = vi.fn<(scene: Scene, camera: OrthographicCamera) => void>()
 vi.mock('./renderer', () => ({ renderer: () => ({ render, setSize() {}, dispose() {} }) }))
 afterEach(() => {
   render.mockClear()
   vi.unstubAllGlobals()
 })
 
-function setup(level: WorldProps['level'], width: number, height: number) {
+function setup(level: WorldProps['level'], width: number, height: number, options?: Partial<Pick<WorldProps, 'world' | 'preview'>>) {
   let frame: FrameRequestCallback
   vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
     frame = cb
@@ -25,7 +25,7 @@ function setup(level: WorldProps['level'], width: number, height: number) {
     clientWidth: width, clientHeight: height, dataset: { turn: '' }, setPointerCapture() {},
     getContext: () => ({ clearRect() {} }),
   }) as unknown as HTMLCanvasElement
-  const props: WorldProps = { level, state: initialState(level), duration: 0, world: 'forest', skin: 'silver' }
+  const props: WorldProps = { level, state: initialState(level), duration: 0, world: 'forest', skin: 'silver', ...options }
   const stage = new Stage(canvas, canvas, null, props)
   const camera = render.mock.calls[0][1]
   function measure() {
@@ -68,8 +68,27 @@ test.each([
   stage.dispose()
 })
 
-test('Treppenlicht behält den Maßstab bei Bewegung, Kristallen, Portal und Kompass', () => {
-  const { stage, canvas, props, measure, pointer, draw } = setup(levels[15], 910, 888)
+test.each(levels)('Die Vorschau von Robo-Santa zeigt die ganze Insel in $id', level => {
+  const { stage } = setup(level, 320, 165, { world: 'santa', preview: true })
+  const [scene, camera] = render.mock.calls[0]
+  const point = new Vector3()
+  let extent = 0
+  scene.updateMatrixWorld()
+  scene.traverseVisible(mesh => {
+    if (!(mesh instanceof Mesh)) return
+    const points = mesh.geometry.getAttribute('position')
+    for (let i = 0; i < points.count; i++) {
+      point.fromBufferAttribute(points, i).applyMatrix4(mesh.matrixWorld).project(camera)
+      extent = Math.max(extent, Math.abs(point.x), Math.abs(point.y))
+    }
+  })
+  expect(extent).toBeGreaterThan(0)
+  expect(extent).toBeLessThan(1)
+  stage.dispose()
+})
+
+test.each(['forest', 'space', 'santa'] as const)('Treppenlicht behält den Maßstab beim Sammeln, am Ziel und beim Drehen in %s', world => {
+  const { stage, canvas, props, measure, pointer, draw } = setup(levels[15], 910, 888, { world })
   const start = measure()
   let state = props.state
   const climb = ['L', 'S', 'R', 'F'] as const

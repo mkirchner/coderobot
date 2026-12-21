@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import { crystalCount, initialState, type Level } from '../core'
+import { Gift, itemLabel } from '../app/Icons'
+import type { WorldProps } from '../world/stage'
 import World from '../world/World'
 import { HeaderActions, type HeaderProps } from './HeaderActions'
 import { ProfileSettings, type ProfileProps } from './ProfileSettings'
@@ -7,8 +9,8 @@ import { chapters } from './levels'
 import './menus.css'
 
 export type Preferences = {
-  world: 'forest' | 'space'
-  skin: 'silver' | 'rainbow'
+  world: WorldProps['world']
+  skin: WorldProps['skin']
   speed: 1 | 2 | 4
   sound: boolean
 }
@@ -97,8 +99,8 @@ export function Home({ profile, levels, selected, prefs, onSelect, onPlay, onSet
         <section className="m-preview" aria-label="Levelvorschau">
           <h2 className="m-plate m-summary" aria-live="polite" aria-atomic="true">
             <span>{number(active)}</span>
-            <span role="img" aria-label={`${crystals} ${crystals === 1 ? 'Kristall' : 'Kristalle'}`}>
-              <Icon name="gem" />{crystals}
+            <span role="img" aria-label={itemLabel(prefs.world, crystals)}>
+              {prefs.world === 'santa' ? <Gift /> : <Icon name="gem" />}{crystals}
             </span>
           </h2>
           <div className="m-map">
@@ -150,7 +152,7 @@ export function Settings({ prefs, onChange, onBack, onHelp, focusProfiles, ...pr
       <div className="m-settings">
         <ProfileSettings {...profiles} selector={selector} />
         <Gallery title="Spielwelt" current={prefs.world}
-          choices={[['forest', 'Zauberwald'], ['space', 'Raumstation']]}
+          choices={[['forest', 'Zauberwald'], ['space', 'Raumstation'], ['santa', 'Robo-Santa']]}
           onChoose={world => onChange({ ...prefs, world })} />
         <Gallery title="Roboter-Skin" current={prefs.skin}
           choices={[['silver', 'Silber'], ['rainbow', 'Regenbogen']]}

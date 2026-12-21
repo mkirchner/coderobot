@@ -6,7 +6,7 @@
 
 Ein Kind tippt auf Befehlskacheln. Der goldene Cursor zeigt, in welches Register der nächste Befehl kommt. Das Kind startet seinen Roboter und sieht, wie er das Programm Feld für Feld über die Stufen einer dreidimensionalen Blockwelt ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
 
-Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein Gehäuse lässt sich unabhängig von der Welt gestalten. In einer späteren Ausbaustufe können Spielende eine Karte malen oder sich eine erzeugen lassen. Der Editor soll die Lösbarkeit vor der Freigabe prüfen.
+Der gleiche Roboter löst Rätsel im Zauberwald, auf der Raumstation und als Robo-Santa im Schnee. Sein Gehäuse lässt sich unabhängig von der Welt gestalten. In der Weihnachtswelt sammelt er Geschenke und bringt sie zur Haustür. Im Regelwerk entsprechen die Geschenke den Kristallen und die Haustür dem Portal. In einer späteren Ausbaustufe können Spielende eine Karte malen oder sich eine erzeugen lassen. Der Editor soll die Lösbarkeit vor der Freigabe prüfen.
 
 **Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält einen eigenen Roboter, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
@@ -62,7 +62,7 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 
 **S05 · Erfolg.** Sobald der Roboter auf dem aktiven Portal landet, ist das Level geschafft. Der Lauf endet nach der Landung, auch mitten in einer Funktion. Verbleibende Befehle in dieser Funktion und im Hauptprogramm werden übersprungen. Der Entwurf bleibt unverändert. Auf `>G` gewinnt `FL` nach genau einem Schritt, der Roboter blickt weiterhin nach Osten.
 
-**S06 · Ende.** Läuft das Programm vorher aus, bleibt der Roboter sichtbar stehen. Auf dem inaktiven Portal lautet der Hinweis „Sammle erst alle Kristalle.“ Sonst lautet er „Dein Programm ist zu Ende. Wie geht es weiter?“ Keine Leben, Zeitlimits oder Punktabzüge.
+**S06 · Ende.** Läuft das Programm vorher aus, bleibt der Roboter sichtbar stehen. Auf dem inaktiven Portal lautet der Hinweis „Sammle erst alle Kristalle.“ Bei Robo-Santa heißt es „Sammle erst alle Geschenke.“ Sonst lautet er „Dein Programm ist zu Ende. Wie geht es weiter?“ Keine Leben, Zeitlimits oder Punktabzüge.
 
 ## 03 · Programmieren und Ausführen
 
@@ -138,13 +138,13 @@ Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. S
 
 „Zurücksetzen“ verwirft nach Bestätigung Programme, Erfolge, Levelauswahl und Einstellungen des aktiven Profils. Name und Avatar bleiben erhalten. Das Spiel beginnt wieder mit Level 01 und dem ersten Hinweis. „Löschen“ entfernt nach Bestätigung das aktive Profil mitsamt allen Daten und wählt das erste verbleibende Profil aus. Das letzte Profil lässt sich nur zurücksetzen.
 
-![Profil Robo, acht Avatare, Zauberwald und Raumstation, derselbe Roboter in Silber und Regenbogen, Spieltempo Mittel und Ton an.](bilder/einstellungen.png)
+![Profil Robo, acht Avatare, Zauberwald, Raumstation und Robo-Santa, derselbe Roboter in Silber und Regenbogen, Spieltempo Mittel und Ton an.](bilder/einstellungen.png)
 
 | Auswahl | Vorgabe | Verhalten |
 |---|---|---|
 | Profil | Robo | Alle Profile sind auf diesem Gerät im selben Browser auswählbar. |
 | Avatar | Roboter | Acht Bilder stehen zur Wahl. Das gewählte Bild erscheint ganz rechts oben. |
-| Spielwelt | Zauberwald | Eine Karte pro mitgelieferter Welt. Der ganze Bildbereich samt Name ist auswählbar. Weitere Welten ergänzen die Liste nach W03. |
+| Spielwelt | Zauberwald | Je eine Karte für Zauberwald, Raumstation und Robo-Santa. Der ganze Bildbereich samt Name ist auswählbar. Weitere Welten ergänzen die Liste nach W03. |
 | Roboter-Skin | Silber | Silber oder Regenbogen. Die Vorschau zeigt denselben Roboter mit anderer Lackierung. Jeder Skin ist mit jeder Welt kombinierbar. |
 | Spieltempo | Mittel | Langsam, Mittel oder Schnell. Das Tempo steuert die Befehlsausführung und die dazugehörige Bewegung nach P04. |
 | Ton | An | Schaltet sämtliche Spielgeräusche um. Ausschalten beendet laufende Klänge sofort. |
@@ -245,24 +245,26 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 ## 07 · Pixelwelten und Darstellung
 
-**W01 · Eine Bildsprache für viele Welten.** Zauberwald und Raumstation sind die ersten beiden Beispiele. Jede weitere Welt besetzt dieselben Rollen und lässt sich mit allen Leveln kombinieren. Der Roboter ist die einzige Spielfigur. Seine Silhouette, sein Visier, die Antenne, der Schal und die Bewegungsabläufe bleiben in allen Skins gleich. Nur die Lackierung wechselt. Die Standardansicht zeigt Silber im Zauberwald.
+**W01 · Eine Bildsprache für viele Welten.** Alle 16 Level sind in jeder Welt spielbar. Die Standardansicht zeigt den silbernen Roboter im Zauberwald. Beide Lackierungen lassen sich mit der Weihnachtsmütze kombinieren. Die Welt bestimmt die Ausstattung der Figur und das Aussehen der Felder.
 
-| Rolle | Raumstation | Zauberwald |
-|---|---|---|
-| Roboter | Gewählter Skin | Derselbe Skin |
-| Boden | Stahlplatten mit Fugen | Gepflasterter Waldweg |
-| Hindernis | Geschlossene Frachtkiste | Dichte Dornenhecke |
-| Kristall | Leuchtender Energiekristall | Funkelnder Mondstein |
-| Inaktives Portal | Offener Ring mit dunklem Kern | Steinbogen mit leerer Fassung |
-| Aktives Portal | Geschlossener Ring mit Pfeil | Leuchtender Bogen mit Pfeil |
+| Rolle | Raumstation | Zauberwald | Robo-Santa |
+|---|---|---|---|
+| Roboter | Gewählter Skin | Derselbe Skin | Derselbe Skin mit roter Mütze und Sack |
+| Boden | Stahlplatten mit Fugen | Gepflasterter Waldweg | Hellblauer Weg im Schnee |
+| Hindernis | Geschlossene Frachtkiste | Dichte Dornenhecke | Verschneite Tanne oder Stechpalme |
+| Kristall | Leuchtender Energiekristall | Funkelnder Mondstein | Geschenk mit goldener Schleife |
+| Inaktives Portal | Offener Ring mit dunklem Kern | Steinbogen mit leerer Fassung | Holztür mit dunklem Fenster |
+| Aktives Portal | Geschlossener Ring mit Pfeil | Leuchtender Bogen mit Pfeil | Warm erleuchtetes Fenster und Pfeil auf der Tür |
+
+An beiden Seiten der Haustür hängt ein Mistelzweig mit weißen Beeren und roter Schleife. Das Päckchen am Sack gehört zur Figur. Der Zähler in Vorschau, Spiel und Erfolgstafel zählt nur die Geschenke auf dem Weg. Bei null Geschenken leuchtet das Fenster von Anfang an. Kartenzeichen, Sammelregeln und Spielstände gelten unverändert.
 
 **W02 · Grafische Regeln.** Vorbild ist die verspielte Pixelkunst koreanischer 2D-Online-Rollenspiele der frühen 2000er. Der kleine Roboter mit großem Kopf und klarer Blickrichtung, abgerundete Formen, farbige Konturen und warmes Licht von links oben prägen alle Welten. Details wie Pilze, Blüten, Kabel und Antennen sitzen vor allem am Bildrand. Die Lauffläche bleibt ruhig.
 
 Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestellt. Quadratische Oberseiten verwenden 32 × 32 Bildpunkte als Grundmaß für Pixeltexturen. Jede Höhenstufe ist im Modell etwa eine halbe Feldbreite hoch. Unterschiedlich helle Seitenflächen und klare Kanten machen Höhenwechsel erkennbar. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Die Kamera passt die gesamte Karte an die verfügbare Fläche an.
 
-**Ausrichtung des Portals.** Der Torbogen steht quer zum Weg. Auf einem Ost-West-Weg stehen die Pfosten nördlich und südlich der Feldmitte, auf einem Nord-Süd-Weg westlich und östlich. Als Zugang zählt jedes begehbare Nachbarfeld, von dem der Roboter mit F oder S ins Portal gelangt. Die Achse mit mehr Zugängen bestimmt die Wegrichtung. Bei Gleichstand entscheidet die längere gerade Strecke auf Portalhöhe, danach die Nord-Süd-Achse. Das Tor bleibt beim Drehen der Kamera und beim Aktivieren fest auf dem Feld ausgerichtet. Die Figur kann das Portal weiterhin aus jeder nach S03 zulässigen Richtung betreten.
+**Ausrichtung des Portals.** Torbogen und Haustür stehen quer zum Weg. Auf einem Ost-West-Weg stehen die Pfosten nördlich und südlich der Feldmitte, auf einem Nord-Süd-Weg westlich und östlich. Als Zugang zählt jedes begehbare Nachbarfeld, von dem der Roboter mit F oder S ins Portal gelangt. Die Achse mit mehr Zugängen bestimmt die Wegrichtung. Bei Gleichstand entscheidet die längere gerade Strecke auf Portalhöhe, danach die Nord-Süd-Achse. Das Tor bleibt beim Drehen der Kamera und beim Aktivieren fest auf dem Feld ausgerichtet. Die Figur kann das Portal weiterhin aus jeder nach S03 zulässigen Richtung betreten.
 
-**W08 · Hintergrund und Sockel.** Ein dunkler, leicht verpixelter Hintergrund in Blau- und Violetttönen erinnert mit feinen, unbewegten Rasterzeilen und sanft abgedunkelten Rändern an einen Röhrenmonitor. Der Effekt bleibt im Hintergrund. Schrift, Kacheln und Spielfeld behalten klare Konturen. Das Bild flackert nicht. Im Zauberwald bilden ein Sternenhimmel und gestaffelte Waldsilhouetten die Kulisse.
+**W08 · Hintergrund und Sockel.** Ein dunkler, leicht verpixelter Hintergrund in Blau- und Violetttönen erinnert mit feinen, unbewegten Rasterzeilen und sanft abgedunkelten Rändern an einen Röhrenmonitor. Der Effekt bleibt im Hintergrund. Schrift, Kacheln und Spielfeld behalten klare Konturen. Das Bild flackert nicht. Im Zauberwald bilden ein Sternenhimmel und gestaffelte Waldsilhouetten die Kulisse. Bei Robo-Santa steht der Mond über einem verschneiten Bergdorf.
 
 Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 Feldbreiten dick. Die schlankere Basis ist rein dekorativ. Abstände zwischen begehbaren Höhenstufen, Sprungregeln und Kollisionsgrenzen bleiben unverändert.
 
@@ -276,7 +278,7 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 
 **W05 · Ton.** Ton ist abschaltbar. Alle nötigen Informationen stehen auch visuell und als Text zur Verfügung. Beim Wechsel in einen anderen Browser-Tab pausieren Ausführung und Ton. Die Rückkehr erfordert ein bewusstes Fortsetzen.
 
-**W06 · Gemeinsame Palette.** Die [Stilreferenz](stil.md) legt die Standardoberfläche und die Anwendung der Farben fest. Die folgenden fünf Grundfarben behalten in allen Welten ihre Rolle. Helligkeitsstufen für Licht und Schatten sind erlaubt. Auf dem Spielfeld bleiben die leuchtendsten Gold- und Türkistöne für Kristall und aktives Ziel reserviert.
+**W06 · Gemeinsame Palette.** Die [Stilreferenz](stil.md) legt die Standardoberfläche und die Anwendung der Farben fest. Die Grundfarben gelten für Zauberwald und Raumstation. Bei Robo-Santa trägt das Geschenk eine goldene Schleife. Warmes Licht zeigt an, dass die Haustür aktiv ist. Helligkeitsstufen für Licht und Schatten sind erlaubt. Auf dem Spielfeld bleiben die leuchtendsten Gold- und Türkistöne für Kristall und aktives Ziel reserviert.
 
 | Rolle | Grundfarbe | Wiedererkennbares Merkmal |
 |---|---|---|
@@ -294,7 +296,7 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 | Belegte Register | Lavendel `#BDA9EF` | Indigo `#2F254D` | Flach mit schmaler Fassung |
 | Hintergrund beider festen Leisten | Warmes Dunkelbraun `#5F4756` | Goldene Kante `#DFA96E` | Breiter Rahmen mit abgesetzten Ecken |
 
-Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den Zauberwald schlagen wir `#205564`, `#429472`, `#A5D96E` vor, für die Raumstation `#514873`, `#9186C2`, `#D8CEF1`. Ein späterer Wüstenhafen könnte rostrote Dächer und sandfarbene Wege bekommen. Der Kristall behält dort seine goldene Raute und hebt sich durch einen dunklen Rand vom Sand ab.
+Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Die Eisblöcke bei Robo-Santa verwenden `#383E78`, `#5A78B6` und `#CDEDFF`. Für den Zauberwald schlagen wir `#205564`, `#429472`, `#A5D96E` vor, für die Raumstation `#514873`, `#9186C2`, `#D8CEF1`. Ein späterer Wüstenhafen könnte rostrote Dächer und sandfarbene Wege bekommen. Der Kristall behält dort seine goldene Raute und hebt sich durch einen dunklen Rand vom Sand ab.
 
 **Sichtprüfung einer neuen Welt.** Dieselbe Karte in jeder Welt in Originalgröße und in Graustufen prüfen. Blickrichtung, Kristall, Hindernis und beide Portalzustände müssen anhand der Form erkennbar bleiben.
 
@@ -536,6 +538,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A63 | In Level 02 „Vor“ eingeben. Prüfung, Hilfe, Einstellungen und Profilauswahl jeweils direkt öffnen und mit Escape schließen. Über die Levelnummer zurückkehren, weiterspielen und Escape drücken. | Nach jedem Dialog bleibt das Spiel offen. Levelnummer und Escape im Spiel führen direkt zur Auswahl mit markierter 02. „Weiterspielen“ erhält den Befehl. |
 | A64 | Mit einem alten Spielstand starten, ein zweites Profil anlegen, einen Avatar wählen und neu laden. | Robo behält alle früheren Daten. Das neue Profil bleibt ausgewählt und hat eigene Programme, Erfolge und Einstellungen. |
 | A65 | Ein Profil zurücksetzen und anschließend löschen. Beide Vorgänge zuerst abbrechen. | Abbrechen erhält alle Daten. Nach dem Zurücksetzen bleiben Name und Avatar. Nach dem Löschen ist das Profil entfernt. Andere Profile bleiben unverändert. |
+| A66 | In Robo-Santa Level 09 mit `FF` und dann mit `FFFUF` spielen. Nach dem Einsammeln die Welt wechseln und zurückkehren. | Zuerst fehlt das Geschenk. Beim zweiten Versuch leuchtet nach dem dritten Schritt die Tür. Der Sammelstand bleibt erhalten. Die Erfolgstafel zeigt 1 Geschenk und 5 Schritte. |
 
 **Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 

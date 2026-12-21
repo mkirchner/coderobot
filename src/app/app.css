@@ -21,6 +21,7 @@ button:disabled { cursor: default }
   background: #100f27 url(./forest.png) center / cover;
   image-rendering: pixelated;
 }
+.sky.santa { background-image: url(./santa.png) }
 .sky.space { background-image: url(./space.png) }
 
 .game {

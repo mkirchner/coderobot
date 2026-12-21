@@ -1,13 +1,16 @@
+import type { WorldProps } from '../world/stage'
 import { controlKey } from '../pult/Artwork'
-import { Diamond, Footprints, LevelGrid, NextArrow } from './Icons'
+import { Diamond, Gift, itemLabel, Footprints, LevelGrid, NextArrow } from './Icons'
 import PixelNumber from './PixelNumber'
 import { Glyph } from '../pult/Glyph'
 import { Modal } from './Dialog'
 import robot from './robot.png'
+import santa from './santa-head.png'
 import heading from './geschafft.svg'
 import './success.css'
 
 interface SuccessProps {
+  world: WorldProps['world']
   crystals: number
   steps: number
   onNext?: () => void
@@ -16,7 +19,7 @@ interface SuccessProps {
   onClose: () => void
 }
 
-function Celebration() {
+function Celebration({ world }: Pick<SuccessProps, 'world'>) {
   return <div className="victory-art" aria-hidden="true">
     <svg viewBox="0 0 120 34" shapeRendering="crispEdges">
       <defs>
@@ -37,18 +40,18 @@ function Celebration() {
         <use href="#spark" transform="translate(5 23) scale(.6)"/>
       </g>
     </svg>
-    <img alt="" src={robot} />
+    <img alt="" src={world === 'santa' ? santa : robot} />
   </div>
 }
 
-export default function Success({ crystals, steps, onNext, onReplay, onHome, onClose }: SuccessProps) {
+export default function Success({ world, crystals, steps, onNext, onReplay, onHome, onClose }: SuccessProps) {
   return <Modal title="Geschafft!" className="victory" closeOnBackdrop onClose={onClose}>
     <div className="victory-content p-frame">
-      <Celebration />
+      <Celebration world={world} />
       <h2 tabIndex={-1}><img src={heading} alt="Geschafft!" /></h2>
       <div className="victory-stats">
-        <div role="img" aria-label={crystals + (crystals === 1 ? ' Kristall' : ' Kristalle')}>
-          <PixelNumber value={crystals} /><Diamond />
+        <div role="img" aria-label={itemLabel(world, crystals)}>
+          <PixelNumber value={crystals} />{world === 'santa' ? <Gift /> : <Diamond />}
         </div>
         <div role="img" aria-label={steps + (steps === 1 ? ' Schritt' : ' Schritte')}>
           <PixelNumber value={steps} /><Footprints />

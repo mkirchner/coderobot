@@ -1,6 +1,7 @@
 import { initialState, step } from './robot'
 import type { Basic, Command, ExpandedCommand, Level, Program, RobotState, StepResult } from './types'
 
+export const MISSING_CRYSTALS = 'Sammle erst alle Kristalle.'
 export const CALLS = ['A', 'B', 'C'] as const
 export const BASICS = ['F', 'S', 'L', 'R', 'U'] as const
 
@@ -78,7 +79,7 @@ export function executeStep(
   if (index === commands.length - 1) {
     const { x, y } = result.state
     const error = level.grid[y]![x] === 'G'
-      ? 'Sammle erst alle Kristalle.'
+      ? MISSING_CRYSTALS
       : 'Dein Programm ist zu Ende. Wie geht es weiter?'
     return { ...result, error }
   }

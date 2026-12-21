@@ -79,7 +79,7 @@ export default function App({ initial }: { initial: Profiles }) {
         onAvatar={avatar => edit(p => ({ ...p, avatar }))}
         onBack={() => setSettings(null)} onHelp={() => setHelp(true)} />
     </Dialog>}
-    {help && <Help section={settings ? 'prefs' : 'home'} onClose={() => setHelp(false)} />}
+    {help && <Help world={prefs.world} section={settings ? 'prefs' : 'home'} onClose={() => setHelp(false)} />}
     {warning && <Dialog title="Speichern fehlgeschlagen" onClose={() => setWarning(false)}>
       <p>Deine Änderungen bleiben nur bis zum Schließen oder Neuladen erhalten.</p>
       <a {...controlKey()} download="roboter-spielstand.json"

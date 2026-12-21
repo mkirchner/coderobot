@@ -53,6 +53,7 @@ test('Robo übernimmt die alten Daten, andere Profile behalten eigene Einstellun
     await expect(button(page, name)).toHaveAttribute('aria-pressed', 'true')
   }
   await expect(page.getByRole('switch')).toBeChecked()
+  await click('Robo-Santa')
   await click('Zurück')
   await expect(button(page, 'Level 01, noch offen')).toHaveAttribute('aria-pressed', 'true')
   await click('Level 02, noch offen')
@@ -62,6 +63,7 @@ test('Robo übernimmt die alten Daten, andere Profile behalten eigene Einstellun
   await selector(page).selectOption({ label: 'Robo' })
   await click('Zurück')
   await expect(button(page, 'Hauptprogramm 01, Vor')).toBeVisible()
+  await expect(page.getByRole('status', { name: '0 von 1 Kristall' })).toBeVisible()
   await expect(button(page, 'Rückgängig')).toHaveAttribute('aria-disabled', 'true')
   await expect(page.locator('.game-message')).toHaveCount(0)
   await click('Profil von Robo')
@@ -69,6 +71,7 @@ test('Robo übernimmt die alten Daten, andere Profile behalten eigene Einstellun
   await page.reload()
   await click('Profil von Léo')
   await expect(button(page, 'Avatar Fuchs')).toHaveAttribute('aria-pressed', 'true')
+  await expect(button(page, 'Robo-Santa')).toHaveAttribute('aria-pressed', 'true')
   await click('Zurück')
   await expect(button(page, 'Level 02, noch offen')).toHaveAttribute('aria-pressed', 'true')
   await click('Weiterspielen')
