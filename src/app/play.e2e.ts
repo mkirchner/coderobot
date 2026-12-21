@@ -2,6 +2,27 @@ import { test, expect, type Page } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const success = (page: Page) => page.getByRole('dialog', { name: 'Geschafft!' })
+async function checkResult(page: Page, crystals: string, steps: string) {
+  const panel = success(page)
+  await expect(panel.getByRole('heading', { name: 'Geschafft!' })).toBeVisible()
+  await expect(panel).toHaveText('')
+  for (const label of [crystals, steps]) {
+    const stat = panel.getByRole('img', { name: label })
+    await expect(stat).toBeVisible()
+    await expect(stat.locator('svg')).toHaveCount(label.split(' ')[0].length + 1)
+  }
+
+  const actions = panel.getByRole('button')
+  await expect(actions).toHaveCount(3)
+  for (const [i, name] of ['Levelauswahl', 'Noch einmal', 'Weiter'].entries()) {
+    await expect(actions.nth(i)).toHaveAccessibleName(name)
+    await expect(actions.nth(i).locator('svg')).toBeInViewport({ ratio: 1 })
+  }
+  const boxes = await actions.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()))
+  expect(boxes.every((box, i) => box.y === boxes[0].y && box.height === boxes[0].height &&
+    Math.abs(box.width - boxes[0].width) < 1 && (!i || box.x >= boxes[i - 1].right))).toBe(true)
+}
+
 async function fill(page: Page, names: string[]) {
   for (const name of names) {
     await button(page, name).click()
@@ -14,18 +35,17 @@ test('Erster Erfolg zählt sofort und bleibt nach Neuladen erhalten', async ({ p
   await button(page, 'Losspielen').click()
   await fill(page, ['Vor', 'Vor', 'Vor', 'Links'])
   await button(page, 'Start').click()
-  await expect(success(page)).toContainText('In 3 Schritten am Ziel.')
-  await expect(success(page).getByRole('heading', { name: 'Geschafft!' })).toBeVisible()
+  await checkResult(page, '0 Kristalle', '3 Schritte')
   await expect(button(page, 'Weiter')).toBeFocused()
   await button(page, 'Levelauswahl').click()
   await page.reload()
-  await expect(button(page, 'Level 01, Geradeaus, gelöst')).toBeVisible()
+  await expect(button(page, 'Level 01, gelöst')).toBeVisible()
   await button(page, 'Weiterspielen').click()
   await expect(button(page, 'Hauptprogramm 04, Links')).toBeVisible()
   await expect(page.locator('[aria-current=step]')).toHaveCount(0)
 })
 
-test('Treppenlicht mit drei Aufrufen, Stop, Schritt, Fortsetzen und Reset', async ({ page }) => {
+test('Level 16 mit drei Aufrufen, Stop, Schritt, Fortsetzen und Reset', async ({ page }) => {
   await page.goto('/')
   await button(page, 'Einstellungen').click()
   await button(page, 'Schnell').click()
@@ -43,12 +63,14 @@ test('Treppenlicht mit drei Aufrufen, Stop, Schritt, Fortsetzen und Reset', asyn
   await button(page, 'Schritt').click()
   await expect(button(page, 'Start')).toBeEnabled()
   await button(page, 'Start').click()
-  await expect(success(page)).toContainText('In 12 Schritten am Ziel.')
-  await expect(button(page, 'Weiter')).toHaveCount(0)
+  await checkResult(page, '2 Kristalle', '12 Schritte')
+  await expect(button(page, 'Weiter')).toBeDisabled()
   await expect(button(page, 'Levelauswahl')).toBeFocused()
   await button(page, 'Noch einmal').click()
+  await expect(button(page, 'Hauptprogramm 03, Funktion 1 aufrufen')).toBeVisible()
+  await expect(page.getByRole('status', { name: '0 von 2 Kristallen' })).toBeVisible()
   await button(page, 'Reset').click()
-  await expect(page.getByRole('status', {name:'0 von 2 Kristallen'})).toBeVisible()
+  await expect(page.getByRole('status', { name: '0 von 2 Kristallen' })).toBeVisible()
   await page.reload()
   await button(page, 'Einstellungen').click()
   await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', 'false')
@@ -67,7 +89,7 @@ test('Fehler auf dem Handy verbessern, Erfolg schließen und weiterspielen', asy
   await expect(wrong).toHaveAttribute('aria-pressed', 'true')
   await button(page, 'Vor').click()
   await button(page, 'Start').click()
-  await expect(success(page)).toBeVisible()
+  await checkResult(page, '0 Kristalle', '3 Schritte')
   await expect(button(page, 'Levelauswahl')).toBeInViewport({ ratio: 1 })
   await page.keyboard.press('Escape')
   await expect(success(page)).toHaveCount(0)
@@ -75,5 +97,29 @@ test('Fehler auf dem Handy verbessern, Erfolg schließen und weiterspielen', asy
   await page.keyboard.press('Enter')
   await expect(button(page, 'Weiter')).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(button(page, '02 Erster Kristall')).toBeVisible()
+  await expect(button(page, 'Level 02')).toHaveText('02')
+})
+
+test.describe('Erfolg auf dem Touchscreen', () => {
+  test.use({ viewport: { width: 360, height: 740 }, hasTouch: true })
+
+  test('Zähler bleiben sichtbar und ein Tipp außerhalb schließt nur die Tafel', async ({ page }) => {
+    await page.goto('/')
+    await button(page, 'Level 02, noch offen').tap()
+    await button(page, 'Losspielen').tap()
+    await fill(page, Array(4).fill('Vor'))
+    const help = (await button(page, 'Hilfe').boundingBox())!
+    await button(page, 'Start').tap()
+    await checkResult(page, '1 Kristall', '4 Schritte')
+    await success(page).getByRole('heading').tap()
+    await expect(success(page)).toBeVisible()
+    await page.touchscreen.tap(help.x + help.width / 2, help.y + help.height / 2)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.getByRole('status', { name: '1 von 1 Kristall' })).toBeVisible()
+    await page.setViewportSize({ width: 568, height: 320 })
+    await button(page, 'Start').tap()
+    await checkResult(page, '1 Kristall', '4 Schritte')
+    await button(page, 'Weiter').tap()
+    await expect(button(page, 'Level 03')).toHaveText('03')
+  })
 })

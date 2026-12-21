@@ -12,7 +12,7 @@ const arrivals = [
 ]
 
 levels.forEach((level, index) => {
-  test(`${level.title} – Portal steht quer zum letzten Schritt`, () => {
+  test(`${level.id} – Portal steht quer zum letzten Schritt`, () => {
     const y = level.grid.findIndex(row => row.includes('G'))
     const x = level.grid[y].indexOf('G')
     const path = portalPath(level, x, y)

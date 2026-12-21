@@ -2,15 +2,15 @@
 
 **Grundlage** · [Spielspezifikation 0.12](spielspec.md) und [Stilreferenz](stil.md). M1 bis M4 bilden den ersten spielbaren Stand. Werkstatt, umfassende formale Nachweise, Knobelvarianten, Generator und Offlinebetrieb folgen später.
 
-**Spielbares Ziel** · Im Browser eine von 16 Aufgaben wählen, ein Programm mit Maus, Touch oder Tastatur zusammenstellen und den Roboter schrittweise oder automatisch zum Portal führen. Treppenlicht ist die Referenz für das Zusammenspiel von Funktionen, Sprüngen und Kristallen.
+**Spielbares Ziel** · Im Browser eine von 16 Aufgaben wählen, ein Programm mit Maus, Touch oder Tastatur zusammenstellen und den Roboter schrittweise oder automatisch zum Portal führen. Level 16 ist die Referenz für das Zusammenspiel von Funktionen, Sprüngen und Kristallen.
 
 ## Reihenfolge
 
 | Etappe | Ergebnis für das Review | Benötigt |
 |---|---|---|
 | M0 | Abgestimmte Regeln und technische Entscheidungen | Spec 0.12 |
-| M1 | Reproduzierbare Spielzüge für Treppenlicht und kleine Testkarten | M0 |
-| M2 | Treppenlicht im Browser spielbar | M1 |
+| M1 | Reproduzierbare Spielzüge für Level 16 und kleine Testkarten | M0 |
+| M2 | Level 16 im Browser spielbar | M1 |
 | M3 | Pult, Startseite mit 16 Aufgaben, Einstellungen und lokale Spielstände | M2 |
 | M4 | Einfacher Prüfer mit einer nachspielbaren Lösung und erweiterbarer Schnittstelle | M1 |
 | Später · Formale Prüfung | Nachweise für optimale Kosten, Eindeutigkeit und Funktionsbedarf | M4 |
@@ -30,7 +30,7 @@
 **Arbeitspakete**
 
 1. TypeScript mit strikter Typprüfung, Vite, React und Vitest einrichten. Installation über eine festgeschriebene Abhängigkeitsliste reproduzierbar machen. Typprüfung, Tests und Produktionsbuild in der automatischen Prüfung ausführen.
-2. Treppenlicht aus D01 als Testdatei übernehmen. JSON Schema 2020-12 für die Struktur und zusätzliche Prüfungen für Raster, Höhen, Start, Portal und Budget umsetzen. Entwürfe dürfen unvollständig sein. Zum Spielen ist ein gültiger Stand nötig.
+2. Level 16 aus D01 als Testdatei übernehmen. JSON Schema 2020-12 für die Struktur und zusätzliche Prüfungen für Raster, Höhen, Start, Portal und Budget umsetzen. Entwürfe dürfen unvollständig sein. Zum Spielen ist ein gültiger Stand nötig.
 3. Einen deterministischen Einzelschritt für F, S, L, R und U entwickeln. Er erhält Karte und Spielzustand und liefert Folgezustand sowie Ereignisse für Bewegung, Landung, Sammeln, Fehler und Erfolg. Zustand und Ereignisse sind unabhängig von Browser, Kamera und Zeit.
 4. Hauptprogramm und Funktionsregister prüfen. Aufrufstelle und nächsten Grundbefehl als Teil des Laufzustands führen. Kosten, Einzelschritt, Pausieren, Fortsetzen und Reset separat testen. Die vom Interpreter gelieferte Schrittfolge dient später der Wiedergabe von Prüfergebnissen.
 
@@ -38,9 +38,9 @@
 
 ## M2 · Erste spielbare Fassung
 
-- Treppenlicht aus der Levelauswahl öffnen. Three.js zeichnet die isometrische Blockwelt mit Zauberwald, silbernem Roboter, zwei Kristallen und Portal. Das Portal steht nach W02 quer zum Weg. Seine Ausrichtung auf der Karte bleibt bei horizontaler Kameradrehung gleich. Kompass, Verdeckung und feste Neigung nach U06 und W07 umsetzen.
+- Level 16 aus der Levelauswahl öffnen. Three.js zeichnet die isometrische Blockwelt mit Zauberwald, silbernem Roboter, zwei Kristallen und Portal. Das Portal steht nach W02 quer zum Weg. Seine Ausrichtung auf der Karte bleibt bei horizontaler Kameradrehung gleich. Kompass, Verdeckung und feste Neigung nach U06 und W07 umsetzen.
 - Das Pult als zugängliche HTML-Bedienelemente neben der Welt aufbauen. Zunächst zwölf Hauptregister und eine Viererfunktion aus der Leveldatei verwenden. Den Cursor mit einem goldenen Rand anzeigen. Pro Tipp einen Befehl schreiben und ein Feld weiterrücken. Ersetzen, Löschen, Einfügen und Verschieben nach P01 umsetzen. Bei `{}` die Funktionswahl nach P02 öffnen.
-- Start, Schritt, Stop und Reset an denselben Interpreter anbinden. Bewegung und Markierung folgen den Ereignissen aus M1. Die Bildrate darf weder Schritte verschlucken noch zusätzliche Grundbefehle auslösen. Bei Kollision die Ursache erklären. Bei Erfolg die [Tafel im Pixelstil](bilder/erfolg.png) mit der tatsächlichen Schrittzahl zeigen.
+- Start, Schritt, Stop und Reset an denselben Interpreter anbinden. Bewegung und Markierung folgen den Ereignissen aus M1. Die Bildrate darf weder Schritte verschlucken noch zusätzliche Grundbefehle auslösen. Bei Kollision die Ursache erklären. Bei Erfolg die [Tafel im Pixelstil](bilder/erfolg.png) mit Pixelziffern für Kristalle und ausgeführte Schritte zeigen. Darunter die drei Symboltasten aus U03 in einer Reihe anordnen.
 - Playwright für den vollständigen Weg vom leeren Pult bis zum Erfolg einrichten. Auf einem Touchgerät prüfen, dass Wischen im Pult weder Befehle schreibt noch die Kamera dreht.
 
 **Review im Browser** · Die erste Funktion anlegen und dreimal aufrufen. Nach Schritt fünf anhalten, die Welt drehen, einen Schritt ausführen und fortsetzen. Nach dem Erfolg zurücksetzen, eine falsche Karte einsetzen, die Rückmeldung lesen und die Lösung wiederherstellen. Mit der [Spielansicht mit Cursor](bilder/spiel-cursor.png) vergleichen.
@@ -73,9 +73,9 @@
 | 4 | Prüfaufträge nach D04 und V08 auswerten | Bei geforderter Funktion die Suche ohne Aufruf im selben Budget abschließen. Für optimale Eindeutigkeit alle geringeren und gleich hohen Kosten abdecken, für Budgeteindeutigkeit den gesamten zulässigen Bereich. |
 | 5 | Berichte und Abbruch im Web Worker einbinden | Jede Lösung mit M1 nachspielen. Gültige Gegenbeispiele aufbewahren. Offene Aussagen nach Abbruch oder Suchgrenze bleiben „ungeklärt“. |
 
-**Prüfung des Prüfers** · Für kleine Karten und knappe Register unabhängig alle erlaubten Programme aufzählen und mit der optimierten Suche vergleichen. Dabei die Ausführung aus M1 wiederverwenden, die Aufzählung getrennt schreiben. Besonders A08, A32 und A33 schützen vor falscher Gleichsetzung von Programmen. Für Treppenlicht minimale Kosten, Eindeutigkeit im Budget und erforderliche Funktion erneut nachweisen.
+**Prüfung des Prüfers** · Für kleine Karten und knappe Register unabhängig alle erlaubten Programme aufzählen und mit der optimierten Suche vergleichen. Dabei die Ausführung aus M1 wiederverwenden, die Aufzählung getrennt schreiben. Besonders A08, A32 und A33 schützen vor falscher Gleichsetzung von Programmen. Für Level 16 minimale Kosten, Eindeutigkeit im Budget und erforderliche Funktion erneut nachweisen.
 
-**Leistungsrisiko** · Früh Knotenanzahl, Laufzeit und Abbruchverhalten für Treppenlicht, ungleiche Funktionslängen und mehrere Funktionen messen. Bei Überschreitung der vorgeschlagenen Million Suchknoten die Engstelle bestimmen und jede Optimierung erneut mit der vollständigen Aufzählung vergleichen. Ein offener Pflichtnachweis verhindert die Freigabe.
+**Leistungsrisiko** · Früh Knotenanzahl, Laufzeit und Abbruchverhalten für Level 16, ungleiche Funktionslängen und mehrere Funktionen messen. Bei Überschreitung der vorgeschlagenen Million Suchknoten die Engstelle bestimmen und jede Optimierung erneut mit der vollständigen Aufzählung vergleichen. Ein offener Pflichtnachweis verhindert die Freigabe.
 
 ## M5 · Werkstatt und Dateien
 

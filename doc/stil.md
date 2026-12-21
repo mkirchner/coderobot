@@ -46,7 +46,7 @@ Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern un
 | Cursor und Auswahl | Gold `#FFD45A` | Dunkle Fuge zum Inhalt. Aktuelle Auswahl zusätzlich mit Haken oder heller Fläche. |
 | Erläuterung im Menü | Kasten `#252441` | Hellviolett `#CDC6ED` |
 
-**Schrift.** Das Titellogo hat handgesetzte Pixelbuchstaben mit heller Oberkante und versetztem Schatten. Für alle Bedien- und Lesetexte dient DejaVu Sans Bold als Referenz. Eine lokal verfügbare, gut lesbare serifenlose Schrift mit ähnlicher Breite ist zulässig. Keine Rastereffekte auf Lesetext. In der Referenz sind Hilfstexte und Zähler 17–19 px, Tasten 20–23 px, Leveltitel und Gruppenüberschriften 26–28 px und der Seitentitel 38 px groß. Beim Umbruch längere Texte zulassen und Flächen vergrößern. Textkontrast mindestens 4,5 zu 1.
+**Schrift.** Das Titellogo hat handgesetzte Pixelbuchstaben mit heller Oberkante und versetztem Schatten. Für alle Bedien- und Lesetexte dient DejaVu Sans Bold als Referenz. Eine lokal verfügbare, gut lesbare serifenlose Schrift mit ähnlicher Breite ist zulässig. Keine Rastereffekte auf Lesetext. In der Referenz sind Hilfstexte und Zähler 17–19 px, Tasten 20–23 px, Levelnummern und Gruppenüberschriften 26–28 px und der Seitentitel 38 px groß. Beim Umbruch längere Texte zulassen und Flächen vergrößern. Textkontrast mindestens 4,5 zu 1.
 
 ## 4 · Zustände
 
@@ -63,11 +63,11 @@ Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern un
 
 ## 5 · Übertragung auf die Menüs
 
-**[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Links steht in der braunen Leiste der Fortschritt für alle 16 Level. Darunter liegen vier Kapitelzeilen mit je vier Nummern. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Der grüne Hauptknopf liegt unter der Vorschau. Die Modustasten und die drei Wege zu Sammlung, Generator und Werkstatt im älteren Bildentwurf entfallen in Fassung 0.12.
+**[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Links steht in der braunen Leiste der Fortschritt für alle 16 Level. Darunter liegen vier Kapitelzeilen mit je vier Nummern. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Die Tafel darüber zeigt nur die Nummer und den Kristallvorrat. Der grüne Hauptknopf liegt unter der Vorschau. Die Modustasten und die drei Wege zu Sammlung, Generator und Werkstatt im älteren Bildentwurf entfallen in Fassung 0.12.
 
 **[Einstellungen](bilder/einstellungen.png).** Links oben zeigt jede Welt eine kleine Insel mit Kristall. Rechts oben stehen die Roboter-Skins auf identischen Sockeln. Gleicher Kamerawinkel, gleiche Größe und gleiche Pose machen die Lackierungen vergleichbar. Die ausgewählte Karte jeder Gruppe trägt einen goldenen Rahmen, einen Haken und ein cremefarbenes Namensfeld. Neue Welten und Skins ergänzen ihre jeweilige Galerie. Bei Überlauf scrollt jede Galerie für sich. Darunter liegen die drei Tasten „Langsam“, „Mittel“ und „Schnell“ sowie der Tonschalter. Die gewählte Tempostufe ist cremefarben und mit einem Haken markiert.
 
-**Erfolgstafel.** Auf der dunkelvioletten Tafel mit gestuftem Goldrand steht der Roboterkopf aus dem Logo zwischen Sternen. „Geschafft!“ erscheint in goldener Pixelschrift. Levelnummer, Name und Schrittzahl bleiben in gut lesbarer Schrift. Ein grüner Haken bestätigt den Erfolg. Die grüne Haupttaste führt zum nächsten Level, beim letzten Level zur Übersicht. Darunter stehen die cremefarbenen Tasten „Noch einmal“ und, sofern nötig, „Levelauswahl“.
+**Erfolgstafel.** Auf der dunkelvioletten Tafel mit gestuftem Goldrand steht der Roboterkopf aus dem Logo zwischen Sternen. „Geschafft!“ erscheint in goldener Pixelschrift. Direkt darunter stehen zwei Zähler mit hellen Pixelziffern auf dunklem Grund. Links folgt auf die Zahl ein goldener Diamant, rechts ein Paar hellblaue Fußspuren. Darunter liegen drei gleich große Symboltasten nebeneinander. Raster und Kreispfeil stehen auf Creme, der Rechtspfeil auf Grün. Beim letzten Level ist der Rechtspfeil grau und inaktiv. Die Tafel hat kein Schließkreuz.
 
 ![Erfolgstafel mit Roboterkopf und goldener Pixelschrift.](bilder/erfolg.png)
 

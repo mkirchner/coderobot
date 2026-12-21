@@ -1,4 +1,5 @@
 import Check from './Check'
+import { Diamond, LevelGrid } from './Icons'
 import Success from './Success'
 import { useEffect, useMemo, useState } from 'react'
 import { crystalCount, type Level, type Program } from '../core'
@@ -28,6 +29,7 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
   const [panel, setPanel] = useState<'help' | 'menu' | 'success' | 'check' | null>(null)
   const [hint, setHint] = useState(false)
   const number = levels.indexOf(level) + 1
+  const label = String(number).padStart(2, '0')
   const total = crystalCount(level)
   const close = () => setPanel(null)
 
@@ -76,17 +78,11 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
         onRotate={() => { player.pause(); if (firstView) onViewed() }} />
       <header className="game-head">
         <button className="game-plate game-title" title="Levelauswahl und Einstellungen"
-          aria-description="Levelauswahl und Einstellungen" onClick={() => open('menu')}>
-          <strong>{String(number).padStart(2, '0')}</strong>
-          <span>{level.title}</span>
+          aria-label={'Level ' + label} aria-description="Levelauswahl und Einstellungen" onClick={() => open('menu')}>
+          <LevelGrid />{label}
         </button>
-        <div className="game-plate game-gems" role="status" aria-label={player.count + ' von ' + total + ' Kristallen'}>
-          <svg width="33" height="33" aria-hidden="true" viewBox="0 0 11 11" shapeRendering="crispEdges">
-            <path fill="#302843" d="M5.5 0 11 5.5 5.5 11 0 5.5Z"/>
-            <path fill="#ffd45a" d="M5.5 1 10 5.5 5.5 10 1 5.5Z"/>
-            <path fill="#fffbda" d="M2 5h1V4h1V3h1V2h1v2H5v1H4v1H2Z"/>
-            <path fill="#f78c40" d="M2 6h1v1h1v1h1v1h1V8h1V7h1V6h1V5h1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2Z"/>
-          </svg>
+        <div className="game-plate game-gems" role="status" aria-label={player.count + ' von ' + total + (total === 1 ? ' Kristall' : ' Kristallen')}>
+          <Diamond />
           {player.count} / {total}
         </div>
         <button className="game-plate game-help" aria-label="Hilfe" onClick={() => open('help')}>?</button>
@@ -104,7 +100,7 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
         </div>
         : firstView && <div className="game-message" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
     </div>
-    {panel === 'menu' && <Dialog title={level.title} onClose={close}>
+    {panel === 'menu' && <Dialog title={'Level ' + label} onClose={close}>
       <div className="game-options">
         <button className="game-action green" onClick={close}>Zurück zum Spiel</button>
         <button className="game-action" onClick={onHome}>Levelauswahl</button>
@@ -115,7 +111,7 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
     {panel === 'check' && <Check level={level} onClose={close} />}
     {panel === 'help' && <Help section="game" hasFunctions={level.functionSlots.length > 0}
       onClose={close} onHint={() => { setHint(true); close() }} />}
-    {panel === 'success' && <Success number={number} title={level.title} steps={player.index + 1}
+    {panel === 'success' && <Success crystals={player.count} steps={player.index + 1}
       onNext={levels[number] ? () => onNext(levels[number]) : undefined}
       onReplay={() => { player.reset(); close() }} onHome={onHome} onClose={close} />}
   </main>

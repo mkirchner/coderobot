@@ -1,3 +1,6 @@
+import { useLayoutEffect, useRef } from 'react'
+import { Diamond, Footprints, LevelGrid, NextArrow } from './Icons'
+import PixelNumber from './PixelNumber'
 import { Glyph } from '../pult/Glyph'
 import { Modal } from './Dialog'
 import robot from './robot.png'
@@ -5,8 +8,7 @@ import heading from './geschafft.svg'
 import './success.css'
 
 interface SuccessProps {
-  number: number
-  title: string
+  crystals: number
   steps: number
   onNext?: () => void
   onReplay: () => void
@@ -39,33 +41,30 @@ function Celebration() {
   </div>
 }
 
-export default function Success({ number, title, steps, onNext, onReplay, onHome, onClose }: SuccessProps) {
-  const overview = <button onClick={onHome}>
-    <svg width="20" height="20" viewBox="0 0 5 5" fill="currentColor" aria-hidden="true">
-      <path d="M0 0h2v2H0zM3 0h2v2H3zM0 3h2v2H0zM3 3h2v2H3z"/>
-    </svg>
-    Levelauswahl
-  </button>
+export default function Success({ crystals, steps, onNext, onReplay, onHome, onClose }: SuccessProps) {
+  const next = useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    // Ohne Folgelevel bleibt der Fokus auf der ersten Taste (Levelauswahl).
+    next.current?.focus()
+  }, [])
 
-  return <Modal title="Geschafft!" className="victory" onClose={onClose}>
+  return <Modal title="Geschafft!" className="victory" closeOnBackdrop onClose={onClose}>
     <div className="victory-content">
       <Celebration />
-      <h2><span>Geschafft!</span><img src={heading} alt="" /></h2>
-      <p className="victory-level">
-        <img alt="" src={import.meta.env.BASE_URL + 'menus/badge.png'} />
-        <span><strong>{String(number).padStart(2, '0')}</strong> {title}</span>
-      </p>
-      <p>In {steps === 1 ? 'einem Schritt' : steps + ' Schritten'} am Ziel.</p>
-      <div className="victory-actions">
-        {onNext ? <button onClick={onNext}><Glyph code="play" />Weiter</button> : overview}
-        <button onClick={onReplay}><Glyph code="reset" scale={1.5} />Noch einmal</button>
-        {onNext && overview}
+      <h2><img src={heading} alt="Geschafft!" /></h2>
+      <div className="victory-stats">
+        <div role="img" aria-label={crystals + (crystals === 1 ? ' Kristall' : ' Kristalle')}>
+          <PixelNumber value={crystals} /><Diamond />
+        </div>
+        <div role="img" aria-label={steps + (steps === 1 ? ' Schritt' : ' Schritte')}>
+          <PixelNumber value={steps} /><Footprints />
+        </div>
       </div>
-      <button className="victory-close" aria-label="Schließen" onClick={onClose}>
-        <svg width="21" height="21" viewBox="0 0 7 7" fill="currentColor" aria-hidden="true">
-          <path d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0Z"/>
-        </svg>
-      </button>
+      <div className="victory-actions">
+        <button aria-label="Levelauswahl" onClick={onHome}><LevelGrid /></button>
+        <button aria-label="Noch einmal" onClick={onReplay}><Glyph code="reset" /></button>
+        <button aria-label="Weiter" ref={next} disabled={!onNext} onClick={onNext}><NextArrow /></button>
+      </div>
     </div>
   </Modal>
 }

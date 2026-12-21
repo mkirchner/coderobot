@@ -47,7 +47,7 @@ test('Funktionswahl am Cursor lässt sich abbrechen oder wiederholen', async ({ 
   const popup = page.getByRole('dialog', { name: 'Funktion wählen' })
   const source = button('Funktion aufrufen')
   await page.goto('/')
-  await page.getByRole('button', { name: /Level 16, Treppenlicht/ }).click()
+  await page.getByRole('button', { name: /Level 16,/ }).click()
   await button('Losspielen').click()
   await button('Vor').click()
   await slot(0,1).click()
@@ -116,7 +116,7 @@ test.describe('Touchbedienung', () => {
   test('Eine Funktion antippen und die Befehle in Folge eingeben', async ({ page }) => {
     const { button, slot, cursor } = pult(page)
     await page.goto('/')
-    await page.getByRole('button', { name: /Level 16, Treppenlicht/ }).tap()
+    await page.getByRole('button', { name: /Level 16,/ }).tap()
     await button('Losspielen').tap()
     await slot(0,1).tap()
     await expect(cursor).toHaveAttribute('data-slot','1:0')

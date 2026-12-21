@@ -1,7 +1,6 @@
 {
   "version": 1,
   "id": "treppenlicht",
-  "title": "Treppenlicht",
   "grid": ["##.###", "#....<", "####..", "##.*..", "##G*.."],
   "heights": [
     [0, 0, 0, 0, 0, 0],

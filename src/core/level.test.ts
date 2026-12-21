@@ -6,7 +6,8 @@ const text = readFileSync('public/levels/treppenlicht.json', 'utf8')
 const level = parseLevel(text)
 
 describe('Leveldateien', () => {
-  it('D01 – Treppenlicht und Titel mit Anführungszeichen sind gültig', () => {
+  it('D01 – Dateien ohne Titel und ältere Dateien mit Titel sind gültig', () => {
+    expect(level).not.toHaveProperty('title')
     expect(validateLevel(level)).toEqual([])
     const title = '„{ Stern }“ "grid": und \\'
     expect(parseLevel(JSON.stringify({ ...level, title: '  ' + title + '  ' }))).toEqual({ ...level, title })
@@ -14,8 +15,8 @@ describe('Leveldateien', () => {
   })
 
   it('D01 – die Größe zählt UTF-8-Bytes und schließt genau 64 KiB ein', () => {
-    const exact = text.padEnd(65536)
-    expect(parseLevel(exact)).toEqual(level)
+    const exact = JSON.stringify({ ...level, title: 'Treppenlicht' }).padEnd(65536)
+    expect(parseLevel(exact)).toEqual({ ...level, title: 'Treppenlicht' })
     expect(() => parseLevel(exact.replace('Treppenlicht', 'Tréppenlicht'))).toThrow('64 KiB')
   })
 

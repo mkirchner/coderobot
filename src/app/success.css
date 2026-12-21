@@ -35,62 +35,93 @@
   width: 32%;
 }
 .victory h2 { margin: 20px auto; max-width: 440px }
-.victory h2 span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
 .victory h2 img { display: block; width: 100% }
-.victory p { margin: 0; color: #cdc6ed; font-size: 1.125rem }
-.victory .victory-level {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45em;
-  color: #fff4d8;
-  font-size: clamp(1.25rem, 5vw, 1.625rem);
-  margin-bottom: 5px;
+.victory-stats {
+  --pixel: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 392px;
+  margin-inline: auto;
 }
-.victory-level img { width: 1.2em }
-.victory-level strong { color: #ffd45a; margin-right: .25em }
-.victory button {
+.victory-stats > div {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .6em;
-  min-height: 60px;
-  padding: 10px 12px 14px;
-  font-size: 1.15rem;
+  gap: calc(3 * var(--pixel));
+  background: #1a1b37;
+  border: 3px solid #100f27;
+  box-shadow: 0 3px #534977;
+  padding: 9px 0;
+}
+.pixel-number {
+  display: flex;
+  gap: var(--pixel);
+}
+.pixel-number svg { width: calc(7 * var(--pixel)) }
+.victory-stats > div > svg {
+  width: calc(12 * var(--pixel));
+  height: auto;
+}
+.victory-stats > div:first-child > svg { width: calc(13 * var(--pixel)) }
+.victory-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+.victory-actions button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 80px;
+  padding: 0 0 6px;
   color: #302843;
   background: transparent;
   border: none;
   border-image: url('/menus/cream.png') 17 fill / 17px / 0 0 4px;
 }
-.victory button svg { flex: none }
-.victory button:hover { filter: brightness(1.1) }
-.victory button:active { transform: translateY(3px) }
-.victory-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px }
-.victory-actions button { flex: 1 1 12rem }
-.victory-actions button:first-child {
-  flex-basis: 100%;
-  border-image-source: url('/menus/green.png');
-  min-height: 72px;
-  font-size: 1.5rem;
-}
-.victory .victory-close {
+.victory-actions button:last-child { border-image-source: url('/menus/green.png') }
+.victory-actions button:disabled { filter: grayscale(1); opacity: .5 }
+.victory-actions button:enabled:active { transform: translateY(3px) }
+.victory-actions svg { width: 45px; height: auto }
+.victory-actions button:first-child svg { width: 33px }
+.victory-actions button::after {
+  content: attr(aria-label);
   position: absolute;
-  top: 34px; right: 34px;
-  width: 46px; min-height: 46px;
-  padding: 0 0 4px;
-  border-image-source: url('/menus/plum.png');
+  top: calc(100% + 6px);
+  padding: 3px 8px;
   color: #fff4d8;
+  font-size: 1rem;
+  white-space: nowrap;
+  background: #19182e;
+  border: 2px solid #b699fb;
+  pointer-events: none;
+  visibility: hidden;
+}
+.victory-actions button:first-child::after { left: 0 }
+.victory-actions button:last-child::after { right: 0 }
+.victory-actions button:focus-visible::after { visibility: visible }
+@media (hover: hover) {
+  .victory-actions button:enabled:hover { filter: brightness(1.1) }
+  .victory-actions button:enabled:hover::after { visibility: visible; transition-delay: .4s }
 }
 @media (max-width: 540px), (max-height: 540px) {
+  .victory { width: min(94vw, 458px) }
   .victory-content { padding: 30px 36px 40px }
   .victory-art { max-width: 280px }
-  .victory-art svg { clip-path: inset(0 16%) }
   .victory h2 { margin-block: 10px; max-width: 352px }
-  .victory-actions { margin-top: 16px; gap: 12px }
-  .victory-actions button { min-height: 48px; font-size: 1.05rem }
-  .victory-actions button:first-child { min-height: 56px; font-size: 1.25rem }
+  .victory-stats { --pixel: 3px; gap: 12px }
+  .victory-stats > div { padding: 6px 0 }
+  .victory-actions { margin-top: 18px; gap: 10px }
+  .victory-actions button { min-height: 58px }
+  .victory-actions svg { width: 30px }
+  .victory-actions button:first-child svg { width: 22px }
 }
-@media (max-height: 450px) {
+@media (max-height: 375px) {
   .victory-art { display: none }
-  .victory h2 { width: min(66%, 264px); margin-block: 6px 12px }
+  .victory h2 { max-width: 264px; margin-block: 6px 12px }
+}
+@media (max-width: 349px) {
+  .victory-stats { --pixel: 2px }
 }

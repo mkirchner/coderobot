@@ -4,7 +4,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "version", "id", "title", "grid", "heights", "mainSlots", "functionSlots",
+    "version", "id", "grid", "heights", "mainSlots", "functionSlots",
     "challengeBudget", "uniqueness", "requireFunction"
   ],
   "properties": {

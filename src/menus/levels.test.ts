@@ -21,13 +21,13 @@ test('Vier Kapitel mit je vier direkt spielbaren Aufgaben', () => {
 })
 
 levels.forEach((level, index) => {
-  test(level.title, () => {
+  test(level.id, () => {
     expect(validateLevel(level)).toEqual([])
     expect(run(level, programs[index]!)).toMatchObject({ won: true })
   })
 })
 
-test('Treppenlicht stimmt mit der Beispielkarte überein', () => {
+test('Level 16 stimmt mit der Beispielkarte überein', () => {
   const sample = JSON.parse(readFileSync('public/levels/treppenlicht.json', 'utf8'))
   expect(levels[15]).toEqual({ ...sample, challengeBudget: null, uniqueness: 'none', requireFunction: false })
 })

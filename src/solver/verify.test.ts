@@ -64,7 +64,7 @@ test('Höhen und Register gehören zum Fingerabdruck', () => {
   expect(fingerprint(row('>G'))).not.toBe(fingerprint({ ...row('>G'), functionSlots: [2] }))
 })
 
-test.each(levels)('Kampagne – $title ohne Hinweis suchen und nachspielen', level => {
+test.each(levels)('Kampagne – $id ohne Hinweis suchen und nachspielen', level => {
   const report = verify(level)
   expect(report.status, report.warnings.join(' ')).toBe('passed')
   expect(run(level, report.program!).won).toBe(true)

@@ -87,7 +87,7 @@ export function Home({ levels, selected, prefs, onSelect, onPlay, onSettings, on
                   const index = row * 4 + column
                   return <button key={level.id} className="m-plate m-level"
                     ref={node => { tiles.current[index] = node }}
-                    aria-label={`Level ${number(index)}, ${level.title}, ${completed[index] ? 'gelöst' : 'noch offen'}`}
+                    aria-label={`Level ${number(index)}, ${completed[index] ? 'gelöst' : 'noch offen'}`}
                     aria-pressed={index === active} tabIndex={index === active ? 0 : -1}
                     onKeyDown={event => navigate(event, index)}
                     onClick={() => onSelect(level)}>
@@ -99,8 +99,8 @@ export function Home({ levels, selected, prefs, onSelect, onPlay, onSettings, on
           </div>
         </section>
         <section className="m-preview" aria-label="Levelvorschau">
-          <h2 className="m-plate m-name" aria-live="polite" aria-atomic="true">
-            <span>{number(active)}</span>{selected.title}
+          <h2 className="m-plate m-summary" aria-live="polite" aria-atomic="true">
+            <span>{number(active)}</span>
             <span role="img" aria-label={`${crystals} ${crystals === 1 ? 'Kristall' : 'Kristalle'}`}>
               <Icon name="gem" />{crystals}
             </span>

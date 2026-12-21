@@ -124,17 +124,17 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 **U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Oben rechts öffnen Zahnrad und „Einstellungen“ die persönlichen Optionen. Das Fragezeichen daneben erklärt die aktuelle Ansicht.
 
-![Früherer Entwurf mit 16 frei wählbaren Leveln, einer Vorschau von Treppenlicht und dem Zugang zu den Einstellungen.](bilder/start.png)
+![Früherer Entwurf mit 16 frei wählbaren Leveln, einer Vorschau von Level 16 und dem Zugang zu den Einstellungen.](bilder/start.png)
 
-*Die Abbildung zeigt eine frühere Planung. Anstelle der Modustasten steht der Fortschritt. Die zusätzlichen Wege zu Sammlung, Generator und Werkstatt entfallen.*
+*Die Abbildung zeigt eine frühere Planung. Anstelle der Modustasten steht der Fortschritt. Die Level tragen nur Nummern. Die zusätzlichen Wege zu Sammlung, Generator und Werkstatt entfallen.*
 
-- **Erster Besuch.** Level 01 ist ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Name, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
+- **Erster Besuch.** Level 01 ist ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
 - **Rückkehr.** Die letzte Levelauswahl bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
-- **Navigation.** Im Spiel öffnet ein Tipp auf die Tafel mit Nummer und Levelname die Navigation zu Levelauswahl und Einstellungen. Ihr Tooltip lautet „Levelauswahl und Einstellungen“. Ein laufender Versuch pausiert an der nächsten Befehlsgrenze. Escape öffnet dieselbe Navigation, wenn kein Popup oder anderer Dialog aktiv ist.
+- **Navigation.** Im Spiel öffnet ein Tipp auf die Tafel mit Raster und Levelnummer die Navigation zu Levelauswahl und Einstellungen. Ihr Tooltip lautet „Levelauswahl und Einstellungen“. Ein laufender Versuch pausiert an der nächsten Befehlsgrenze. Escape öffnet dieselbe Navigation, wenn kein Popup oder anderer Dialog aktiv ist.
 
 **U07 · Fortschritt in der Levelauswahl.** Ein gemeinsamer Zähler zeigt die Anzahl gelöster Level von insgesamt 16. Ein grünes Häkchen an einer Nummer bedeutet „gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
 
-Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Titel, Auswahl und Lösungsstatus.
+Pfeiltasten wechseln zwischen den Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Auswahl und Lösungsstatus.
 
 **U08 · Persönliche Einstellungen.** Oben stehen zwei unabhängige Auswahlen für die Spielwelt und den Roboter-Skin. Darunter liegen Spieltempo und Ton. Die Abbildung zeigt den ersten Besuch.
 
@@ -172,7 +172,7 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 ![Dasselbe Pult mit zwei Funktionen vor und nach dem Scrollen. Nur die Register zwischen den beiden Leisten haben sich verschoben.](bilder/register-scroll.png)
 
-**Beispiel „Treppenlicht“.** Zwei Aufrufe liegen bereits im Hauptprogramm. Der Cursor steht auf Register 03. Das Kind tippt auf `{}` und wählt `{1}`. Erst dann erscheint die dritte lavendelfarbene `{1}` und der Zähler wechselt von 2/12 auf 3/12. Die Quelle und die vier Register der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
+**Beispiel Level 16.** Zwei Aufrufe liegen bereits im Hauptprogramm. Der Cursor steht auf Register 03. Das Kind tippt auf `{}` und wählt `{1}`. Erst dann erscheint die dritte lavendelfarbene `{1}` und der Zähler wechselt von 2/12 auf 3/12. Die Quelle und die vier Register der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
 
 **Funktionswahl bei zwei Funktionen.** Links sieht man das Popup nach dem Tipp auf `{}` am Register 03. Der goldene Rahmen markiert den Fokus auf `{2}`. Rechts ist die Auswahl bestätigt. Die obere Leiste bleibt in beiden Fällen gleich.
 
@@ -180,9 +180,11 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 **U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Der goldene Cursor kennzeichnet den Platz für die Eingabe. Während der Ausführung übernimmt ein mintgrüner Pfeil die Markierung des laufenden Befehls. Bei einem Fehler wird die Markierung rot.
 
-**Erfolgsbildschirm.** Nach der Landung auf dem aktiven Portal öffnet sich die Tafel „Geschafft!“ im Pixelstil. Sie zeigt Levelnummer, Name und die Zahl der tatsächlich ausgeführten Grundbefehle. „Weiter“ öffnet das nächste Level, „Noch einmal“ setzt den Versuch mit demselben Programm zurück. „Levelauswahl“ führt zur Übersicht und ist im letzten Level die Hauptaktion. Mit Escape oder dem Kreuz lässt sich die Tafel schließen. Der Roboter bleibt am Ziel.
+**Erfolgsbildschirm.** Nach der Landung auf dem aktiven Portal öffnet sich die Tafel „Geschafft!“ im Pixelstil. Eine Reihe zeigt die Zahl der gesammelten Kristalle mit einem Diamanten dahinter und die Zahl der ausgeführten Grundbefehle mit Fußspuren dahinter. Auch null Kristalle erhalten eine Pixelziffer.
 
-![Erfolgstafel mit Roboterkopf, Schriftzug „Geschafft!“ und Schrittzahl.](bilder/erfolg.png)
+Darunter stehen von links nach rechts drei Symboltasten. Das Raster öffnet die „Levelauswahl“. Der Kreispfeil „Noch einmal“ bringt den Roboter mit demselben Programm an den Ausgangspunkt zurück. Der Rechtspfeil „Weiter“ öffnet das nächste Level. Im letzten Level bleibt „Weiter“ sichtbar und inaktiv. Der Fokus liegt dann auf „Levelauswahl“, sonst auf „Weiter“. Die Namen der Tasten sind als Tooltip und für Screenreader verfügbar. Escape oder ein Tipp neben die Tafel schließt sie ohne weitere Aktion. Der Roboter bleibt am Ziel.
+
+![Erfolgstafel mit Roboterkopf, Schriftzug „Geschafft!“, einem Kristall und vier Schritten.](bilder/erfolg.png)
 
 **U04 · Hilfe.** Unter den Befehlskacheln stehen keine Beschriftungen. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name als Tooltip, etwa „Sprung“, „Wende um 180°“ oder „Funktion aufrufen“. Bei einem zugewiesenen Aufruf nennt der Tooltip die Nummer, etwa „Funktion 1 aufrufen“. Beim Verlassen oder Drücken von Escape verschwindet er. Das gilt auch für die vier Steuertasten. Die Symbolnamen bleiben für Screenreader verfügbar.
 
@@ -209,7 +211,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 | 1 · Erste Schritte | Geradeaus, erster Kristall, Linkskurve, Rechtskurve | Programmieren und Beobachten unterscheiden. |
 | 2 · Orientierung | Wende nach Süden, erster Sprung, sicherer Fall, Rückweg um die Steilkante | Die Blickrichtung der Figur und die Höhe des nächsten Felds gemeinsam beachten. |
 | 3 · Umwege | Portal überqueren, Reihenfolge wählen, Kreuzung erneut besuchen, knapper Weg | Verstehen, dass der kürzeste Weg zum Portal nicht immer genügt. |
-| 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, Treppenlicht | Ein Muster erkennen und als Funktion nutzen. |
+| 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, drei Stufen überwinden | Ein Muster erkennen und als Funktion nutzen. |
 
 **L02 · Spielen.** Jedes Level startet mit den in der Leveldatei festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. Spätere Level dürfen auch mehrere Funktionen anbieten. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
 
@@ -227,7 +229,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 **E02 · Zeichnen.** Werkzeuge sind Boden, Wand, Höhe +1, Höhe −1, Start mit Blickrichtung, Kristall, Portal und Radierer. Neue Felder starten auf Höhe 0. Höhenwerkzeuge heben oder senken eine Säule samt Inhalt innerhalb der Grenzen 0 bis 7. Einblendbare Höhenzahlen, Sprungsymbole und Richtungspfeile zeigen die Wirkung. Ab zwei Stufen Unterschied weist ein Pfeil von der höheren zur tieferen Seite auf den einseitigen Übergang hin. Die Auswahl trifft die sichtbare Oberfläche auch nach Kameradrehung. Zum Drehen per Ziehen gibt es in der Werkstatt einen eigenen Kameramodus, damit dabei kein Feld bemalt wird. Antippen oder Streichen setzt Zellen. Pfeiltasten bewegen den Rastercursor, Eingabe wendet das Werkzeug an. Ein neuer Start oder ein neues Portal versetzt das bisherige. Radieren ergibt Boden auf der bisherigen Höhe. Ein Strich zählt als eine rückgängig zu machende Änderung. Vor dem Abschneiden belegter Felder beim Verkleinern zeigt die Werkstatt die betroffenen Zellen und verlangt Bestätigung.
 
-**E03 · Konfiguration.** Einstellbar sind Titel, Rastergröße, Hauptprogrammlänge, Funktionsanzahl, Länge jeder Funktion, optionales Knobelbudget, Eindeutigkeitsziel und die Vorgabe „Funktion erforderlich“. Neue Funktionen erhalten zunächst vier Register. Bei null Funktionen ist die Vorgabe „Funktion erforderlich“ gesperrt. Die Vorschau zeigt sofort die verfügbaren Register. Beim Verkleinern weist die Werkstatt auf betroffene Testprogramme hin. Sie kürzt diese nie stillschweigend. Jede Änderung der Grenzwerte entwertet den Prüfbericht. Ein Weltwechsel verändert nur die Vorschau. Die Werkstatt zeigt strukturelle Fehler sofort mit anklickbarer Position.
+**E03 · Konfiguration.** Einstellbar sind Rastergröße, Hauptprogrammlänge, Funktionsanzahl, Länge jeder Funktion, optionales Knobelbudget, Eindeutigkeitsziel und die Vorgabe „Funktion erforderlich“. Neue Funktionen erhalten zunächst vier Register. Bei null Funktionen ist die Vorgabe „Funktion erforderlich“ gesperrt. Die Vorschau zeigt sofort die verfügbaren Register. Beim Verkleinern weist die Werkstatt auf betroffene Testprogramme hin. Sie kürzt diese nie stillschweigend. Jede Änderung der Grenzwerte entwertet den Prüfbericht. Ein Weltwechsel verändert nur die Vorschau. Die Werkstatt zeigt strukturelle Fehler sofort mit anklickbarer Position.
 
 **E04 · Testen.** „Probespielen“ öffnet den aktuellen Stand im normalen Spieler mit eigenem Testprogramm. Die Rückkehr bewahrt Karte, Werkzeug und Änderungshistorie. Testläufe verändern keinen regulären Fortschritt. Das Spiel darf schon vor der vollständigen Suche getestet werden, sobald die Karte regelkonform ist.
 
@@ -292,13 +294,12 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
 
 ## 08 · Austauschformat für Level
 
-**D01 · Datei.** Ein Level ist ein UTF-8-JSON-Objekt, maximal 64 KiB. Das Dateiformat bleibt bei Version 1. Es enthält genau die folgenden Felder. [Treppenlicht](../public/levels/treppenlicht.json) dient zugleich als Testdatei.
+**D01 · Datei.** Ein Level ist ein UTF-8-JSON-Objekt, maximal 64 KiB. Das Dateiformat bleibt bei Version 1. Die folgenden Felder sind Pflicht. Das optionale Feld `title` aus älteren Dateien bleibt zulässig. [Level 16](../public/levels/treppenlicht.json) dient zugleich als Testdatei.
 
 ```json
 {
   "version": 1,
   "id": "treppenlicht",
-  "title": "Treppenlicht",
   "grid": ["##.###", "#....<", "####..", "##.*..", "##G*.."],
   "heights": [
     [0, 0, 0, 0, 0, 0],
@@ -315,7 +316,7 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
 }
 ```
 
-**Treppenlicht am Tisch durchspielen.** Die Figur startet rechts oben auf dem Pfeil und blickt nach Westen. Für eine Stufe dreht sie sich nach links, springt eine Stufe hinauf, dreht sich nach rechts und geht auf gleicher Höhe vor. So kommt sie pro Aufruf in der Kartenskizze eine Zeile nach Süden und ein Feld nach Westen. Jeder Aufruf gewinnt eine Höhenstufe.
+**Level 16 am Tisch durchspielen.** Die Figur startet rechts oben auf dem Pfeil und blickt nach Westen. Für eine Stufe dreht sie sich nach links, springt eine Stufe hinauf, dreht sich nach rechts und geht auf gleicher Höhe vor. So kommt sie pro Aufruf in der Kartenskizze eine Zeile nach Süden und ein Feld nach Westen. Jeder Aufruf gewinnt eine Höhenstufe.
 
 ```text
         x   0  1  2  3  4  5
@@ -340,19 +341,19 @@ Die ausgeschriebene Folge `LSRF LSRF LSRF` passt genau in die zwölf Hauptregist
 
 **D06 · Höhenmatrix.** `heights` enthält genau eine Zeile pro Rasterzeile und genauso viele Ganzzahlen je Zeile wie Felder in der Karte. `heights[y][x]` ist die Höhe z der Oberfläche und muss zwischen 0 und 7 liegen. Auch gesperrte Felder erhalten einen Wert für die Darstellung. Eine flache Karte verwendet ausschließlich Nullen. Die Kameraausrichtung ist eine lokale Einstellung und fehlt in der Leveldatei.
 
-**D03 · Grenzen.** `id` enthält 1 bis 64 Kleinbuchstaben a–z, Ziffern oder Bindestriche. Titel sind reiner Text mit 1 bis 80 Zeichen nach Entfernen äußerer Leerzeichen. `mainSlots` ist eine ganze Zahl von 1 bis 24. `functionSlots` ist eine Liste mit null bis drei ganzen Zahlen von jeweils 1 bis 8. Die Listenlänge bestimmt die Anzahl der Funktionen. Die Werte stehen in der Reihenfolge A, B, C. Damit gibt es keine widersprüchlichen Angaben zur Funktionsanzahl.
+**D03 · Grenzen.** `id` enthält 1 bis 64 Kleinbuchstaben a–z, Ziffern oder Bindestriche. Falls vorhanden, ist `title` reiner Text mit 1 bis 80 Zeichen nach Entfernen äußerer Leerzeichen. Das Spiel zeigt nur die Levelnummer. Der Titel beeinflusst den Spielstand nicht. `mainSlots` ist eine ganze Zahl von 1 bis 24. `functionSlots` ist eine Liste mit null bis drei ganzen Zahlen von jeweils 1 bis 8. Die Listenlänge bestimmt die Anzahl der Funktionen. Die Werte stehen in der Reihenfolge A, B, C. Damit gibt es keine widersprüchlichen Angaben zur Funktionsanzahl.
 
 | Beispiel | `mainSlots` | `functionSlots` | Pult |
 |---|---|---|---|
 | Einstieg | 6 | `[]` | Sechs Hauptregister, keine Aufrufe |
-| Treppenlicht | 12 | `[4]` | Zwölf Hauptregister, A mit vier Plätzen |
+| Level 16 | 12 | `[4]` | Zwölf Hauptregister, A mit vier Plätzen |
 | Zwei Muster | 8 | `[3, 5]` | Acht Hauptregister, A mit drei und B mit fünf Plätzen |
 
 `challengeBudget` ist entweder `null` oder eine ganze Zahl von 1 bis zur Summe aller konfigurierten Register. Erst eine spätere Knobelvariante würde die Summe der belegten Plätze zusätzlich begrenzen.
 
 **D04 · Prüfauftrag für spätere Knobelvarianten.** `uniqueness` ist `none`, `optimal` oder `budget`. Die Vorgabe gilt für den Knobelmodus. Ohne diesen sind nur `none` und `requireFunction: false` zulässig. `requireFunction: true` setzt mindestens eine verfügbare Funktion voraus und verlangt eine Aufgabe, die im Knobelmodus ohne Funktionsaufruf unmöglich ist. Die Verwendung aller verfügbaren Funktionen ist freiwillig. Der Aufruf wird nicht künstlich erzwungen.
 
-**D05 · Import.** Unbekannte Versionen, doppelte Schlüssel, fehlende oder zusätzliche Felder und Grenzverletzungen führen zu verständlichen Fehlermeldungen. Bei gleicher ID und anderem Inhalt wird eine Kopie mit neuer ID angeboten. Datei und Fortschritt werden nie still überschrieben. Lösungen, Prüfnachweise, persönliche Einstellungen und Spielstand gehören nicht in die Leveldatei.
+**D05 · Import.** Unbekannte Versionen, doppelte Schlüssel, fehlende Pflichtfelder, unbekannte Felder und Grenzverletzungen führen zu verständlichen Fehlermeldungen. Bei gleicher ID und anderem Inhalt wird eine Kopie mit neuer ID angeboten. Datei und Fortschritt werden nie still überschrieben. Lösungen, Prüfnachweise, persönliche Einstellungen und Spielstand gehören nicht in die Leveldatei.
 
 ## 09 · Was der Prüfer nachweisen muss
 
@@ -472,15 +473,15 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A06 | `>G*`, fünf Hauptregister | F reicht nicht. FFUF holt den Kristall und kehrt in vier Schritten zurück. FFLLF braucht fünf. |
 | A07 | `>G`, Programm FL | Erfolg nach einem Schritt. L bleibt im Programm und wird übersprungen. Dasselbe gilt für A mit A = FL. |
 | A08 | `>.....G`, Budget 5 | Hauptprogramm AAA mit A = FF und AA mit A = FFF sind optimal. Beide ergeben sechs Vorwärtsschritte. |
-| A09 | Treppenlicht aus Abschnitt 08 | AAA mit A = LSRF sammelt beide Kristalle. Zwölf Einzelbefehle kosten sieben Plätze. |
+| A09 | Level 16 aus Abschnitt 08 | AAA mit A = LSRF sammelt beide Kristalle. Zwölf Einzelbefehle kosten sieben Plätze. |
 | A10 | Prüfung vor dem ersten Nachweis abbrechen | Ergebnis ungeklärt, kein Export als geprüftes Level. |
 | A11 | Während der Prüfung Wand setzen, rückgängig machen, erneut prüfen | Nur das Ergebnis der zuletzt angeforderten Fassung zählt. |
-| A12 | In Treppenlicht nach Schritt fünf von Silber zu Regenbogen wechseln | Nur die Lackierung ändert sich. Position, Richtung, Aufrufstelle und Sammelstand bleiben bestehen. Die weitere Ausführung führt zum selben Ziel. |
+| A12 | In Level 16 nach Schritt fünf von Silber zu Regenbogen wechseln | Nur die Lackierung ändert sich. Position, Richtung, Aufrufstelle und Sammelstand bleiben bestehen. Die weitere Ausführung führt zum selben Ziel. |
 | A13 | Exportieren, neu importieren, erneut prüfen | Gleiche Karte und Regeln, gleiche Lösungsmengen. |
 | A14 | Offline neu laden und ein Rätsel erzeugen | Spielen, Prüfen, Speichern und Wiederöffnen ohne Netzwerk möglich. |
 | A15 | `>.*G`, Höhen 0, 1, 2, 1 | SSF sammelt oben den Kristall und landet im Portal. |
 | A16 | `>G`, Höhen 0, 2 oder 2, 0 | Von 0 auf 2 scheitern F und S. Von 2 auf 0 genügt F. Der Editor zeigt den Einbahnweg. |
-| A17 | Treppenlicht viermal um 90° drehen | Ursprünglicher Bildwinkel kehrt zurück. Die Neigung bleibt gleich. AAA besucht dieselben Raumkoordinaten wie in D01. |
+| A17 | Level 16 viermal um 90° drehen | Ursprünglicher Bildwinkel kehrt zurück. Die Neigung bleibt gleich. AAA besucht dieselben Raumkoordinaten wie in D01. |
 | A18 | Während eines Laufs die Welt horizontal drehen, danach vertikal ziehen | Pause an der Befehlsgrenze, keine Neigungsänderung. „Start“ setzt ohne verlorenen oder doppelten Schritt fort. |
 | A19 | Eine Säule im gedrehten Editor anheben, bis sie einen Weg sperrt | Die richtige Zelle ändert sich. Der alte Bericht verfällt. Export und Import erhalten die Höhen. |
 | A20 | `>G`, Höhen 0, 1 | F stoppt mit Sprunghinweis. S allein löst. |
@@ -491,13 +492,13 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A25 | Bei zwei Aufrufen und Cursor auf Hauptregister 03 auf `{}` tippen | Die Auswahl zeigt nur `{1}`. Erst nach Bestätigung steigt der Zähler von 2/12 auf 3/12 und der Cursor geht auf 04. Die Definition bleibt gleich. |
 | A26 | Nach dem letzten Haupt- oder Funktionsregister erneut „Vor“ antippen | Der goldene Zähler markiert das Ende. Das Programm bleibt unverändert. Nach Wahl eines belegten Registers ist Ersetzen möglich. |
 | A27 | Bei Cursor in einer Funktion oder am Ende des vollen Hauptprogramms auf `{}` tippen | Kein Popup und keine Änderung am Programm. |
-| A28 | Auf Treppenlicht mit A = LS und Hauptprogramm AF drei Einzelschritte ausführen | Nach L und S kehrt die Markierung zum zweiten Hauptregister zurück. Dort folgt F. |
+| A28 | Auf Level 16 mit A = LS und Hauptprogramm AF drei Einzelschritte ausführen | Nach L und S kehrt die Markierung zum zweiten Hauptregister zurück. Dort folgt F. |
 | A29 | Im Hauptprogramm `FLF` auf 02 tippen, dann „Rechts“ wählen und rückgängig machen | `FRF` mit Cursor auf 03, danach wieder `FLF` mit Cursor auf 02. Der Zähler bleibt bei 3/12. |
 | A30 | Sechs Hauptregister und `[]` | Sechs verfügbare Plätze, keine Funktionsbereiche oder Aufrufkacheln. |
 | A31 | Acht Hauptregister und `[3, 5]` | Ein vierter Befehl passt in B, nicht in A. Nach Export und Import bleiben alle drei Grenzen erhalten. |
 | A32 | Auf `>..G` mit Höhen 0, 0, 1, 1 und `[1, 1]` die zwei Programme aus V03 vergleichen | Beide führen FSF aus. Allein durch das Vertauschen der Namen entsteht keine zweite Lösung. |
 | A33 | Auf `>...G` mit einem Hauptregister und `[2, 4]` | B mit FFFF löst. Eine auf den ersten Aufruf A beschränkte Suche würde die Lösung übersehen. |
-| A34 | Treppenlicht mit derselben Karte von `[4]` auf `[]` umstellen | Der bisherige Nachweis für AAA verfällt. Die Knobelvorgabe „Funktion erforderlich“ ist mit dieser Einstellung unzulässig. |
+| A34 | Level 16 mit derselben Karte von `[4]` auf `[]` umstellen | Der bisherige Nachweis für AAA verfällt. Die Knobelvorgabe „Funktion erforderlich“ ist mit dieser Einstellung unzulässig. |
 | A35 | Standardpult in Quer- und Hochformat ansehen | Oben liegen die Befehle, darunter die zwölf Hauptregister und der Viererkasten. Eigene Rahmen trennen die Gruppen. Keine sichtbaren Bereichsüberschriften oder Trennlinien. |
 | A36 | Nacheinander eine, zwei und drei Funktionen konfigurieren | Oben bleibt genau eine Kachel `{}`. Nur die Zahl der nummerierten Funktionskästen und der Optionen im Popup ändert sich. |
 | A37 | Auf der Welt nach links oder rechts ziehen, dann den Kompass unten rechts antippen | Die Ansicht dreht sich horizontal und kehrt zur Startausrichtung zurück. Roboter, Programm und Sammelstand bleiben unverändert. |
@@ -506,7 +507,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A40 | Die vier Tasten in Quer- und Hochformat vergleichen | Gleiche Abmessungen, unveränderte Reihenfolge, am unteren Bildschirmrand. „Start“ ist grün, „Stop“ zeigt ein Quadrat auf Rot. |
 | A41 | Mit zwei oder drei Funktionen von ganz oben zur letzten Funktion scrollen | Nur der mittlere Bereich verschiebt sich. Befehle, Steuertasten und Spielwelt bleiben fest. Alle Register lassen sich vollständig anzeigen. |
 | A42 | Zur letzten Funktion scrollen, ihren ersten Platz antippen und viermal „Vor“ wählen | Bei vier Registern ergibt das `FFFF` und einen goldenen Zähler 4/4. Die Befehlsleiste bleibt erreichbar. Das Hauptprogramm bleibt unverändert. |
-| A43 | Treppenlicht innerhalb der ersten Funktion mit „Stop“ anhalten, „Schritt“, „Start“ und dann „Reset“ betätigen | Ein Befehl im Einzelschritt, danach Fortsetzung an der richtigen Stelle. „Reset“ stellt die Ausgangslage wieder her und bewahrt alle Kacheln. |
+| A43 | Level 16 innerhalb der ersten Funktion mit „Stop“ anhalten, „Schritt“, „Start“ und dann „Reset“ betätigen | Ein Befehl im Einzelschritt, danach Fortsetzung an der richtigen Stelle. „Reset“ stellt die Ausgangslage wieder her und bewahrt alle Kacheln. |
 | A44 | Alle sechs Kacheln oben nacheinander antippen, für `{}` die Funktion `{1}` wählen | Alle Quellen sind cremefarben wie „Reset“. Alle belegten Register sind lavendelfarben. Nur der Aufruf erhält eine Nummer. |
 | A45 | Einen vollen Funktionskasten direkt unter die Befehlsleiste scrollen und in Graustufen prüfen | Die erhabenen Tasten mit drei Punkten, die flachen Register und der gemeinsame Rahmen der Steuerung bleiben erkennbar. |
 | A46 | U an einer Kante aus jeder Blickrichtung im Einzelschritt ausführen | Nach einem Schritt blickt der Roboter genau entgegengesetzt. Feld, Höhe, Kristalle und Kamera bleiben gleich. Ein zweites U stellt die Ausgangsrichtung wieder her. |
@@ -515,17 +516,17 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A49 | Beim Ersetzen einer Kachel die Funktionswahl mit Escape oder einem Tipp auf „Start“ außerhalb abbrechen | Nur die nummerierten Optionen sind sichtbar. Das Popup schließt. Kein Programmstart. Belegung, Reihenfolge, Laufzustand und Rückgängig-Verlauf bleiben erhalten. |
 | A50 | Bei zwei Funktionen eine vorhandene `{2}` markieren und mit Umschalt+Klick auf ein anderes Hauptregister verschieben | Die Nummer bleibt erhalten. Es öffnet sich kein Popup. |
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
-| A52 | Erster Besuch, dann Level 16 antippen | Zunächst ist 01 gewählt. Die Vorschau wechselt auf Treppenlicht mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
+| A52 | Erster Besuch, dann Level 16 antippen | Zunächst ist 01 gewählt. Die Vorschau wechselt auf Level 16 mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
 | A53 | Gelöstes Level wählen, ein anderes öffnen und zum ersten zurückkehren | Lösungsmarkierung und Entwurf bleiben erhalten. Jede Nummer zählt höchstens einmal. |
 | A54 | Aus einem laufenden Versuch über die Leveltafel zu den Einstellungen gehen. Mit Regenbogen zur Raumstation wechseln, dort Silber wählen und zurückkehren. | Beim Weltwechsel bleibt Regenbogen aktiv. Beim Skinwechsel bleibt die Raumstation sichtbar. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
 | A55 | „Schnell“ und Ton aus wählen, dann neu laden und „Schritt“ betätigen | Beide Einstellungen bleiben erhalten. Genau ein Grundbefehl läuft ohne Ton. |
 | A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
 | A57 | Startbildschirm, Einstellungen und Spiel bei 360 CSS-Pixel Breite bedienen | Keine horizontale Seitennavigation nötig. Alle Ziele sind mindestens 44 × 44 CSS-Pixel groß. Die Levelauswahl und die Einstellungsgruppen sind vollständig erreichbar. |
-| A58 | Treppenlicht mit `AAA` und `A = LSRF` in allen drei Tempostufen ausführen | Ausgehend von den Zeitwerten aus P04 dauern die zwölf Grundbefehle ohne Verzögerungen 12, 6 und 3 Sekunden. Registerfolge, Sammelstand und Ziel sind gleich. |
+| A58 | Level 16 mit `AAA` und `A = LSRF` in allen drei Tempostufen ausführen | Ausgehend von den Zeitwerten aus P04 dauern die zwölf Grundbefehle ohne Verzögerungen 12, 6 und 3 Sekunden. Registerfolge, Sammelstand und Ziel sind gleich. |
 | A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Es gibt genau vier Gruppen. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
 | A60 | Leeres Hauptprogramm öffnen, dreimal „Vor“ und dann Hauptregister 09 antippen | Goldener Rand zuerst auf 01, nach jedem Tipp ein Feld weiter bis 04. Auch nach Wahl von 09 bleibt er auf 04. Das Programm lautet `FFF`. |
-| A61 | Treppenlicht und Steilkante in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Treppenlicht quer zum Weg von Osten, in Steilkante quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
-| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | „Geschafft!“ erscheint in Pixelschrift mit drei bzw. zwölf Schritten. Die Haupttaste zeigt „Weiter“ bzw. „Levelauswahl“. „Noch einmal“ erhält das Programm. |
+| A61 | Level 16 und Level 08 in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Level 16 quer zum Weg von Osten, in Level 08 quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
+| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe. „Weiter“ ist im letzten Level deaktiviert. „Noch einmal“ erhält das Programm. |
 
 **Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 

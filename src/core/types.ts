@@ -1,7 +1,7 @@
 export type Level = {
   version: 1
   id: string
-  title: string
+  title?: string
   grid: string[]
   heights: number[][]
   mainSlots: number

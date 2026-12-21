@@ -22,7 +22,7 @@ export default function Check({ level, onClose }: { level: Level; onClose: () =>
   return <Dialog title="Level prüfen" onClose={onClose}>
     <p role="status">{working ? 'Ich suche einen Weg für den Roboter …' :
       failed ? 'Die Prüfung konnte nicht gestartet werden.' :
-      program ? 'Für „' + level.title + '“ gibt es eine Lösung.' :
+      program ? 'Für dieses Level gibt es eine Lösung.' :
       report?.status === 'failed' ? 'Die Aufgabe ist nicht spielbar.' : 'Das Ergebnis ist noch offen.'}</p>
     {report && [...report.errors, ...report.warnings].map(note => <p key={note}>{note}</p>)}
     {program && (!show

@@ -7,7 +7,7 @@ interface ModalProps {
   onClose: () => void
 }
 
-export function Modal({ title, className, children, onClose }: ModalProps & { className: string }) {
+export function Modal({ title, className, children, onClose, closeOnBackdrop }: ModalProps & { className: string; closeOnBackdrop?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const element = ref.current!
@@ -15,6 +15,9 @@ export function Modal({ title, className, children, onClose }: ModalProps & { cl
     return () => element.close()
   }, [])
   return <dialog ref={ref} className={className} aria-label={title}
+    onClick={event => {
+      if (closeOnBackdrop && event.target === event.currentTarget) onClose()
+    }}
     onCancel={event => { event.preventDefault(); onClose() }}>
     {children}
   </dialog>
@@ -62,7 +65,7 @@ export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
       </ul>
       <p>Mit den Pfeiltasten und Eingabe kannst du Plätze und Befehle auswählen. Halte die Umschalttaste gedrückt, um einen Befehl einzufügen oder die gewählte Kachel auf einen anderen Platz zu verschieben.</p>
       <p>Ziehe die Welt zur Seite oder drücke Q oder E, um sie zu drehen. Der Kompass bringt dich zur Startansicht.</p>
-      <p>Tippe auf den Levelnamen oder drücke Escape für die Levelauswahl und Einstellungen.</p>
+      <p>Tippe auf die Levelnummer oder drücke Escape für die Levelauswahl und Einstellungen.</p>
     </> : section === 'home' ? <>
       <p>Wähle eine Nummer und sieh dir die Aufgabe an. Mit „Losspielen“ öffnest du das Level.</p>
       <p>Die Pfeiltasten wechseln zwischen den Nummern. Ein Haken zeigt, welche Aufgaben du schon gelöst hast.</p>

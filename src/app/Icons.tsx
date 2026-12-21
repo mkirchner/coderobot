@@ -1,0 +1,28 @@
+export function LevelGrid() {
+  return <svg viewBox="0 0 11 11" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+    <path d="M0 0h5v5H0zM6 0h5v5H6zM0 6h5v5H0zM6 6h5v5H6z"/>
+  </svg>
+}
+
+export function Diamond() {
+  return <svg width="33" height="33" aria-hidden="true" viewBox="0 0 11 11" shapeRendering="crispEdges">
+    <path fill="#302843" d="M5.5 0 11 5.5 5.5 11 0 5.5Z"/>
+    <path fill="#ffd45a" d="M5.5 1 10 5.5 5.5 10 1 5.5Z"/>
+    <path fill="#fffbda" d="M2 5h1V4h1V3h1V2h1v2H5v1H4v1H2Z"/>
+    <path fill="#f78c40" d="M2 6h1v1h1v1h1v1h1V8h1V7h1V6h1V5h1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2Z"/>
+  </svg>
+}
+
+export function Footprints() {
+  return <svg viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
+    <path fill="#8dd0fc" d="M2 5h3v1h1v2h1v4H2v-2H1V6h1ZM3 13h4v2H6v1H4v-1H3Z
+      M11 0h3v1h1v4h-1v2H9V3h1V1h1ZM9 8h4v2h-1v1h-2v-1H9Z"/>
+    <path fill="#dff6ff" d="M2 6h2v1H3v2H2ZM11 1h2v1h-1v1h-1Z"/>
+  </svg>
+}
+
+export function NextArrow() {
+  return <svg viewBox="0 0 15 13" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+    <path d="M6 0h3v1h1v1h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H6v-2h1v-1h1V9h1V8H0V5h9V4H8V3H7V2H6Z"/>
+  </svg>
+}

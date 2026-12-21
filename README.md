@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-Ein Browser-Rätselspiel mit 16 frei wählbaren Aufgaben. Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Die Levelauswahl ist der Startbildschirm. Du kannst direkt mit **01 Geradeaus** beginnen oder auf **16 Treppenlicht** die Funktionen ausprobieren.
+Ein Browser-Rätselspiel mit 16 frei wählbaren Aufgaben. Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Die Levelauswahl ist der Startbildschirm. Du kannst direkt mit **Level 01** beginnen oder in **Level 16** die Funktionen ausprobieren.
 
 ## Lokal starten
 
@@ -18,15 +18,16 @@ npm run dev
 1. Wähle eine Nummer und drücke **Losspielen**. Die Vorschau zeigt Karte und Kristallzahl.
 2. Tippe oben auf die Befehlskacheln. Jeder Tipp schreibt einen Befehl in das goldumrandete Register. Der Cursor rückt von selbst weiter. Für Level 01 genügt es, dreimal auf **Vor** zu tippen.
 3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
-4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zählt nur die ausgeführten Schritte. Übrige Befehle werden übersprungen.
-5. Über den Levelnamen oder Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Mit dem Mausrad, zwei Fingern oder + und − zoomst du. Beim Drehen bleibt der Zoom gleich, auch wenn der Kompass die Welt wieder wie am Start ausrichtet.
+4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zeigt neben dem Diamanten die gesammelten Kristalle und neben den Fußspuren die ausgeführten Schritte. Übrige Befehle werden übersprungen.
+5. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 16 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
+6. Über die Levelnummer oder mit Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Mit dem Mausrad, zwei Fingern oder + und − zoomst du. Beim Drehen bleibt der Zoom gleich, auch wenn der Kompass die Welt wieder wie am Start ausrichtet.
 
 **Korrigieren.** Tippe auf ein belegtes Register und dann oben auf den neuen Befehl. **Kachel löschen** entfernt den markierten Befehl. Nach dem letzten Platz leuchtet der Zähler gold. Tippe dann auf den Platz, den du ändern möchtest.
 
 **Tastatur.** Mit den Pfeiltasten bewegst du den Fokus, mit Eingabe oder Leertaste bestätigst du. Umschalt+Eingabe auf einer Befehlskachel fügt sie vor dem Cursor ein. Auf einem Register verschiebst du damit die markierte Kachel dorthin.
 
 <details>
-<summary>Treppenlicht mit einer Funktion lösen</summary>
+<summary>Level 16 mit einer Funktion lösen</summary>
 
 Tippe auf Platz 01 der Funktion `{1}` und dann oben auf **Links**, **Sprung**, **Rechts** und **Vor**. Tippe nun auf Platz 01 im Hauptprogramm. Tippe dreimal auf `{}` und wähle jedes Mal `{1}`. Der Roboter führt zwölf Grundbefehle aus und sammelt zwei Kristalle. Du kannst den Weg auch in Einzelschritten verfolgen.
 
@@ -40,7 +41,7 @@ Der einfache Prüfer läuft in einem Web Worker. Er prüft die Erreichbarkeit, s
 
 ## Entwicklung und Tests
 
-Die Oberfläche nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Eine Softwaredarstellung steht für Browser ohne WebGL 2 bereit. Regelkern, Pult, Welt, Menüs und Prüfer liegen unter [src](src). Die Spieldaten stehen in [levels.ts](src/menus/levels.ts), das JSON-Beispiel unter [Treppenlicht](public/levels/treppenlicht.json).
+Die Oberfläche nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Eine Softwaredarstellung steht für Browser ohne WebGL 2 bereit. Regelkern, Pult, Welt, Menüs und Prüfer liegen unter [src](src). Die Spieldaten stehen in [levels.ts](src/menus/levels.ts), [Level 16](public/levels/treppenlicht.json) dient als JSON-Beispiel. Das Feld `title` in älteren Leveldateien ist optional und bleibt im Spiel unsichtbar.
 
 | Befehl | Wirkung |
 | --- | --- |
