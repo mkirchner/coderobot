@@ -1,6 +1,6 @@
 # Das Maus-Roboter-Spiel der WDR-App DieMaus
 
-[Übersicht](../README.md) · [Quellen und Fundstellen](quellen.md) · [Eigener Entwurf](architektur.md)
+[Übersicht](../README.md) · [Quellen und Fundstellen](quellen.md) · [Eigener Entwurf](spielspec.md)
 
 ## Was ist das für ein Spiel?
 
@@ -47,4 +47,4 @@ Falls später eine eigene Spielbeobachtung vorliegt, pro Beobachtung Plattform, 
 4. Wie zählt die Oberfläche Befehle im Hauptprogramm und in Funktionen? Gibt es getrennte Grenzen oder eine Belohnung für Kürze?
 5. Welche Welten, Bonusaufgaben und Wiederholungsoptionen sind aktuell sichtbar? Wie erklärt das Spiel den ersten Fehler?
 
-Diese Fragen grenzen die Recherche ein. Die nachfolgenden [Regeln des eigenen Prüfmodells](raetsel.md) sind unabhängig davon festgelegt.
+Diese Fragen grenzen die Recherche ein. Die nachfolgenden [Regeln des eigenen Prüfmodells](spielspec.md) sind unabhängig davon festgelegt.
