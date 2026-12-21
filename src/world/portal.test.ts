@@ -14,6 +14,8 @@ const arrivals = [
   'W', 'E', 'E', 'N',
   'W', 'E', 'E', 'N',
   'E', 'S', 'W', 'W',
+  'W', 'W', 'S', 'W',
+  'S', 'N', 'W', 'S',
 ]
 
 levels.forEach((level, index) => {

@@ -1,20 +1,22 @@
-import type { Level } from '../core'
+import type { Bridge, Level } from '../core'
 
 /** In der Skizze entspricht jede Ziffer genau einer Säule der Rasterzeile. */
 function level(
   id: string, grid: string[], heights?: string[],
-  mainSlots = 12, functionSlots: number[] = [],
+  mainSlots = 12, functionSlots: number[] = [], bridges?: Bridge[],
 ): Level {
   return {
     version: 1, id, grid,
     heights: heights?.map(row => Array.from(row, Number)) ?? grid.map(row => Array(row.length).fill(0)),
+    ...(bridges && { bridges }),
     mainSlots, functionSlots, challengeBudget: null, uniqueness: 'none', requireFunction: false,
   }
 }
 
 export const chapters = [
   'Erste Schritte', 'Orientierung', 'Umwege', 'Muster',
-  'Rückwege', 'Höhenwege', 'Runden', 'Finale',
+  'Rückwege', 'Höhenwege', 'Runden', 'Kombinationen',
+  'Zugbrücken', 'Schaltwege',
 ]
 
 export const levels: Level[] = [
@@ -76,4 +78,39 @@ export const levels: Level[] = [
   level('sternwarte', ['####*', '.*<G.', '*####'], ['00001', '01010', '10000'], 12, [4]),
   level('gipfelrunde', ['..*.', '.##.', '.##*', '*.Gv', '###*'],
     ['2230', '2000', '1001', '1100', '0001'], 10, [4]),
+
+  // Auf dem Weg, im Seitenarm, per Sprung und zum zweiten Mal auf den Hebel.
+  level('zugbruecke', ['######', 'G*...<', '######'], undefined, 6, [], [
+    { deck: [2, 1], lever: [4, 1], raised: true },
+  ]),
+  level('abstecher', ['###.#', 'G.*.<', '#####'], undefined, 10, [], [
+    { deck: [1, 1], lever: [3, 0], raised: true },
+  ]),
+  level('brueckensprung', ['#v#', '#.*', '#.#', '#.#', '#G#'],
+    ['000', '001', '010', '020', '010'], 10, [], [
+      { deck: [1, 3], lever: [1, 2], raised: true },
+    ]),
+  level('noch-einmal', ['##*##', 'G...<'], undefined, 12, [], [
+    { deck: [1, 1], lever: [3, 1], raised: false },
+  ]),
+
+  // Welcher Hebel gehört zu welcher Brücke? Am Schluss schalten die Seitenarme über Kreuz.
+  level('zwei-ufer', ['.###v', '....*', '.###.', 'G####'], undefined, 12, [3], [
+    { deck: [2, 1], lever: [4, 2], raised: true },
+    { deck: [0, 2], lever: [0, 0], raised: true },
+  ]),
+  level('hebelwahl', ['#G#', '#.#', '#*#', '#.#', '...', '#^#'],
+    ['000', '000', '010', '010', '101', '000'], 10, [3], [
+      { deck: [1, 3], lever: [2, 4], raised: true },
+      { deck: [1, 1], lever: [0, 4], raised: false },
+    ]),
+  level('kehrschleife', ['*..v', '###.', 'G..*'], ['0110', '0001', '2221'], 12, [3], [
+    { deck: [1, 0], lever: [3, 1], raised: true },
+    { deck: [1, 2], lever: [2, 0], raised: false },
+  ]),
+  level('schaltkreuz', ['###.###', '*..<..*', '###.###', '###G###'], undefined, 10, [5], [
+    { deck: [1, 1], lever: [4, 1], raised: true },
+    { deck: [5, 1], lever: [2, 1], raised: true },
+    { deck: [3, 2], lever: [3, 0], raised: true },
+  ]),
 ]
