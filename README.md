@@ -2,6 +2,8 @@
 
 Ein Browser-Rätselspiel mit 16 frei wählbaren Aufgaben. Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Die Levelauswahl ist der Startbildschirm. Du kannst direkt mit **Level 01** beginnen oder in **Level 16** die Funktionen ausprobieren.
 
+[Im Browser spielen](https://mkirchner.github.io/coderobot/)
+
 ## Lokal starten
 
 Du brauchst Node.js 22.12 oder neuer mit npm. Im Projektordner genügen zwei Befehle.
@@ -53,6 +55,12 @@ Die Oberfläche nutzt React, TypeScript und Vite. Three.js zeichnet die orthogra
 | `npm run check` | Build, Vitest und Playwright nacheinander |
 
 Für die Browser-Tests einmalig `npx playwright install chromium` ausführen, sofern Chromium nicht bereits unter `/usr/bin/chromium` installiert ist. Ein anderer Browserpfad lässt sich über `CHROMIUM_PATH` auswählen. Der Testserver verwendet standardmäßig Port 4173. Bei Bedarf lässt sich `PLAYWRIGHT_PORT` setzen.
+
+## Auf GitHub Pages veröffentlichen
+
+Wähle im Repository unter **Settings → Pages → Build and deployment → Source** einmalig **GitHub Actions** aus. Bei jedem Push auf `main` prüft der [Workflow](.github/workflows/deploy.yml) die Typen, führt die Unit- und Browser-Tests aus und baut das Spiel mit `npm run build -- --base=/coderobot/`. Erst nach erfolgreichem Build veröffentlicht er den Inhalt von `dist/`. Pull Requests durchlaufen dieselben Prüfungen und den Build ohne Veröffentlichung.
+
+Um den aktuellen Stand erneut zu veröffentlichen, wähle **Actions → GitHub Pages → Run workflow** und den Branch `main`. Markiere freigegebene Versionen mit einem Git-Tag nach dem Muster `vMAJOR.MINOR.PATCH`, etwa `v0.1.0`. Tags lösen keine Veröffentlichung aus.
 
 ## Stand der Umsetzung
 
