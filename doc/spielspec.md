@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.7 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.8 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
@@ -119,11 +119,11 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ![Treppenlicht mit der Aufrufkachel {1}, Symbolen oben und vier gleich großen Steuertasten unten.](bilder/programm.png)
 
-**Feste Leisten und verschiebbare Kacheln.** Die obere und die untere Leiste haben breite, durchgehende Rahmen mit abgesetzten Ecken. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
+**Feste Leisten und verschiebbare Kacheln.** Befehlsleiste und Steuerleiste haben denselben warmen dunkelbraunen Hintergrund und dieselbe goldene Einfassung mit abgesetzten Ecken. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
 
 - In der oberen Leiste sind alle Befehle türkis, einschließlich der Funktionsaufrufe. Die erhabenen Kacheln haben eine markante Unterkante mit drei Griffpunkten.
 - Im Hauptprogramm und in allen Funktionen sind die abgelegten Kacheln einheitlich lavendelfarben. Sie sitzen flach im Register. Die Symbole bleiben beim Ablegen gleich.
-- Die untere Steuerleiste hat einen gemeinsamen warmen Rahmen. Die vier Tasten behalten die Farben und Symbole aus P04. Sie sind fest eingebaut und lassen sich nicht in die Register ziehen.
+- Die vier Tasten der Steuerleiste behalten die Farben und Symbole aus P04. Sie sind fest eingebaut und lassen sich nicht in die Register ziehen.
 
 **Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind keine Ablageziele. Ohne Funktionen entfallen Funktionskästen und Aufrufkacheln. Bei mehreren Funktionen hat jeder Kasten einen eigenen Zähler und die passende Nummer aus P02.
 
@@ -229,9 +229,9 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 
 | Ort | Fläche | Symbol | Form |
 |---|---|---|---|
-| Befehlsleiste | Türkis `#81E6DA` | Petrol `#173244` | Erhaben mit drei Griffpunkten |
+| Befehlskacheln oben | Türkis `#81E6DA` | Petrol `#173244` | Erhaben mit drei Griffpunkten |
 | Belegte Register | Lavendel `#BDA9EF` | Indigo `#2F254D` | Flach mit schmaler Fassung |
-| Steuerleiste | Warmes Dunkelbraun `#5F4756` | Tasten gemäß P04 | Gemeinsamer Rahmen mit goldener Kante |
+| Hintergrund beider festen Leisten | Warmes Dunkelbraun `#5F4756` | Goldene Kante `#DFA96E` | Breiter Rahmen mit abgesetzten Ecken |
 
 Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den Zauberwald schlagen wir `#205564`, `#429472`, `#A5D96E` vor, für die Raumstation `#514873`, `#9186C2`, `#D8CEF1`. Ein späterer Wüstenhafen könnte rostrote Dächer und sandfarbene Wege bekommen. Der Kristall behält dort seine goldene Raute und hebt sich durch einen dunklen Rand vom Sand ab.
 
