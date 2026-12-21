@@ -4,6 +4,15 @@ export function LevelGrid() {
   </svg>
 }
 
+export function LevelCheck() {
+  return <svg viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+    <path fillRule="evenodd" d="M4 0h5v1h2v1h1v2h1v5h-1v2h-1v1H9v1H4v-1H2v-1H1V9H0V4h1V2h1V1h2Z
+      M4 2h5v1h1v1h1v5h-1v1H9v1H4v-1H3V9H2V4h1V3h1Z"/>
+    <path d="M10 10h3v1h1v1h1v1h1v3h-3v-1h-1v-1h-1v-1h-1Z"/>
+    <path fill="#6fe2a1" d="M3 6h2v1h1V6h1V5h1V4h2v2H9v1H8v1H7v1H5V8H4V7H3Z"/>
+  </svg>
+}
+
 export function Diamond() {
   return <svg width="33" height="33" aria-hidden="true" viewBox="0 0 11 11" shapeRendering="crispEdges">
     <path fill="#302843" d="M5.5 0 11 5.5 5.5 11 0 5.5Z"/>

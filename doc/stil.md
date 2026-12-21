@@ -26,7 +26,7 @@ Die Maße beziehen sich auf den früheren Entwurf mit 1440 × 888 Pixeln. Urspru
 | Erste Funktion | x 28, y 582, 478 × 144 | Vier Plätze. Nummer links und Zähler rechts unterbrechen den oberen Rahmen. Weitere Funktionen folgen im selben Raster. |
 | Steuerleiste | x 20, y 786, 494 × 102 | Bündig unten. Vier gleich große Tasten à 107 × 76. Reihenfolge Start, Schritt, Stop, Reset. |
 | Spielfeld | rechts vom Pult | Die Karte ist zwischen Kopfleiste und Kompass zentriert. Die Figur bleibt beim Drehen erkennbar. |
-| Kopf und Kompass | Tafeln ab y 32, Höhe 64. Kompasszentrum bei x 1360, y 807 | Leveltafel links, Sammelstand und Hilfe rechts. Kompass rechts unten. |
+| Kopf und Kompass | Tafeln ab y 32, Höhe 64. Kompasszentrum bei x 1360, y 807 | Leveltafel links. Rechts folgen in derselben Zeile Sammelstand, Lupe mit Haken, Zahnrad und Fragezeichen. Kompass rechts unten. |
 
 Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern und Zähler bleiben auch neben den Bearbeitungstasten lesbar. Die Befehlsfolge oben ist Vor, Sprung, Links, Rechts, Wende, `{}`. Der Pfeilschaft ist bei der Referenz drei Symbolpixel breit. Die gefüllte Spitze berührt den Schaft. Der U-Pfeil ist unten offen und zeigt rechts nach unten. Reset bildet einen fast geschlossenen Kreis. Symbole entstehen auf einem kleinen Raster und werden in der Regel dreifach gezeichnet. Ziffern in Klammern bleiben auch bei kleinerer Darstellung lesbar.
 

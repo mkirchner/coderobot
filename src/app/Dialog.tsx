@@ -66,7 +66,8 @@ export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
       </ul>
       <p>Mit den Pfeiltasten und Eingabe kannst du Plätze und Befehle auswählen. Halte die Umschalttaste gedrückt, um einen Befehl einzufügen oder die gewählte Kachel auf einen anderen Platz zu verschieben.</p>
       <p>Ziehe die Welt zur Seite oder drücke Q oder E, um sie zu drehen. Der Kompass bringt dich zur Startansicht.</p>
-      <p>Tippe auf die Levelnummer oder drücke Escape für die Levelauswahl und Einstellungen.</p>
+      <p>Tippe auf die Levelnummer, um direkt zur Levelauswahl zu kommen. Escape schließt das offene Fenster oder führt dich aus dem Spiel zur Levelauswahl.</p>
+      <p>Die Lupe mit Haken sucht nach einer Lösung für das Level. Deine Kacheln bleiben liegen. Das Zahnrad öffnet die Einstellungen.</p>
     </> : section === 'home' ? <>
       <p>Wähle eine Nummer und sieh dir die Aufgabe an. Mit „Losspielen“ öffnest du das Level.</p>
       <p>Die Pfeiltasten wechseln zwischen den Nummern. Ein Haken zeigt, welche Aufgaben du schon gelöst hast.</p>

@@ -22,7 +22,8 @@ npm run dev
 3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
 4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zeigt neben dem Diamanten die gesammelten Kristalle und neben den Fußspuren die ausgeführten Schritte. Übrige Befehle werden übersprungen.
 5. Auf der Erfolgstafel ist keine Aktion vorausgewählt. Mit Tab erreichst du die Symboltasten. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 16 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
-6. Über die Levelnummer oder mit Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her. Die ganze Karte bleibt im Bild. Der Maßstab passt sich automatisch an die Fenstergröße an.
+6. Tippe auf die Levelnummer, um direkt zur Levelauswahl zurückzukehren. Escape führt ebenfalls dorthin, wenn kein Dialog offen ist. Die Lupe mit Haken startet **Level prüfen**. Das Zahnrad öffnet die Einstellungen und das Fragezeichen die Hilfe.
+7. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her. Die ganze Karte bleibt im Bild. Der Maßstab passt sich automatisch an die Fenstergröße an.
 
 **Korrigieren.** Tippe auf ein belegtes Register und dann oben auf den neuen Befehl. **Kachel löschen** entfernt den markierten Befehl. Nach dem letzten Platz leuchtet der Zähler gold. Tippe dann auf den Platz, den du ändern möchtest.
 

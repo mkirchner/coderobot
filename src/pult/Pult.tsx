@@ -157,9 +157,7 @@ export default function Pult({ level, program, onChange, active, running, error,
     function shortcuts(e: globalThis.KeyboardEvent) {
       if (pending || document.querySelector('dialog[open], [aria-modal="true"]') ||
         (e.target as HTMLElement)?.closest?.('input,textarea,[contenteditable]')) return
-      if (e.key === 'Escape' && (tip || notice)) {
-        dismiss()
-      } else if (!running && (e.ctrlKey || e.metaKey) && ['z','y'].includes(e.key.toLowerCase())) {
+      if (!running && (e.ctrlKey || e.metaKey) && ['z','y'].includes(e.key.toLowerCase())) {
         travel(e.shiftKey || e.key.toLowerCase() === 'y')
       } else if (!running && (e.key === 'Delete' || e.key === 'Backspace')) {
         const index = e.key === 'Backspace' ? cursor.index-1 : deleteIndex

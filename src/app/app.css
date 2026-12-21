@@ -35,7 +35,7 @@ button:disabled { cursor: default }
   position: absolute;
   top: max(env(safe-area-inset-top), min(3.6dvh, 3.5cqw));
   left: 2%; right: 4%;
-  display: flex; align-items: flex-start;
+  display: flex;
   gap: clamp(5px, 2cqw, 18px);
   pointer-events: none;
 }
@@ -61,7 +61,10 @@ button.game-plate:active { transform: translateY(3px) }
 .game-title svg { width: .56em; color: #fff4d8 }
 .game-gems { min-width: min(17cqw, 150px); white-space: nowrap }
 .game-gems svg { width: clamp(18px, 3.6cqw, 33px); height: auto }
-.game-help { min-width: clamp(44px, 8.3cqw, 76px); font-size: clamp(30px, 5cqw, 46px) }
+.game-action { position: relative; display: flex }
+.game-action button { width: clamp(44px, 8.3cqw, 76px); font-size: clamp(30px, 5cqw, 46px) }
+.game-action img { width: clamp(22px, 3.6cqw, 33px); image-rendering: pixelated }
+.game-action svg { width: clamp(24px, 4cqw, 36px) }
 .game-message {
   position: absolute; bottom: max(10px, 3%); left: 3%;
   --rail-unit: .85px;
@@ -87,7 +90,6 @@ button.game-plate:active { transform: translateY(3px) }
 .game-dialog header { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 20px }
 .game-dialog h2 { margin: 0; font-size: 1.4em; line-height: 1 }
 .game-dialog p { margin-block: .75em }
-.game-options { display: grid; gap: 12px }
 .game-dialog .p-control, .game-message .p-control {
   --key-unit: .8px;
   min-height: 52px;
@@ -112,6 +114,20 @@ button.game-plate:active { transform: translateY(3px) }
 @container (max-width: 490px) {
   .game-title { gap: 6px }
   .game-plate { padding: 4px 10px 8px }
+}
+@container (max-width: 340px) {
+  .game-head { right: 2%; gap: 4px }
+  .game-plate { padding-inline: 7px }
+}
+@container (max-width: 285px) {
+  .game-head { inset-inline: 2px; gap: 2px }
+  .game-title, .game-gems {
+    flex-direction: column; gap: 0; padding: 6px 0 8px;
+    font-size: 19px; line-height: .85;
+  }
+  .game-title { width: 44px }
+  .game-gems { min-width: 30px; flex: 1; max-width: 52px; word-spacing: -.2em }
+  .game-gems svg { width: 14px }
 }
 .game-solution { display: grid; grid-template-columns: repeat(4, minmax(44px, 62px)); gap: 6px }
 .game-solution span { position: relative; display: grid; place-items: center; height: 48px; color: #2f254d; background: #bda9ef }
@@ -142,20 +158,23 @@ button.game-plate:active { transform: translateY(3px) }
   border-radius: 6px;
   box-shadow: 0 4px 0 #100e28;
 }
-#menu-tip, .game-solution span::after, .island-compass::after {
+.game-head [role="tooltip"], .game-solution span::after, .island-compass::after {
   position: absolute;
   display: none;
   width: max-content;
   max-width: 196px;
 }
-#menu-tip { top: calc(100% + 6px); left: 0 }
+.game-head [role="tooltip"] { top: calc(100% + 6px); left: 0 }
+.game-action [role="tooltip"] { left: 50%; transform: translateX(-50%) }
+.game-action:last-child [role="tooltip"] { left: auto; right: 0; transform: none }
 .game-solution span::after, .island-compass::after {
   content: attr(aria-label);
   bottom: calc(100% + 6px);
   right: 0;
 }
 .game-solution span:nth-child(4n+1)::after, .game-solution span:nth-child(4n+2)::after { left: 0; right: auto }
-.game-title:focus-visible + #menu-tip, .island-compass:focus-visible::after { display: block }
+.game-head button:focus-visible + [role="tooltip"], .island-compass:focus-visible::after { display: block }
 @media (hover: hover) {
-  .game-title:hover + #menu-tip, .island-compass:hover::after, .game-solution span:hover::after { display: block }
+  .game-head:not(:has(:focus-visible)) button:hover + [role="tooltip"],
+  .island-compass:hover::after, .game-solution span:hover::after { display: block }
 }

@@ -60,11 +60,21 @@ test('Lokale Pixelschrift und lesbare Beschriftungen auf schmalen Bildschirmen',
     await page.keyboard.press('Escape')
   }
   await button('Losspielen').click()
+  const header = page.locator('.game-head')
+  await expect(header.getByRole('button')).toHaveText(['01', '', '', '?'])
+  for (const [width, height] of [[320, 640], [360, 740], [667, 375], [568, 320]]) {
+    await page.setViewportSize({ width, height })
+    const plates = await header.locator('button, [role=status]').evaluateAll(nodes =>
+      nodes.map(node => node.getBoundingClientRect()))
+    expect(plates).toHaveLength(5)
+    expect(plates.every((box, i) => box.y === plates[0].y && box.height >= 44 &&
+      (i === 1 || box.width >= 44) && box.right <= width && (!i || box.x >= plates[i - 1].right))).toBe(true)
+    await checkText(page)
+  }
   await button('Sprung').click()
   await button('Start').click()
   await expect(button('Prüfe Schritt 1.')).toBeInViewport({ ratio: 1 })
   await checkText(page)
-  await button('Level 01').click()
   await button('Level prüfen').click()
   await button('Eine Lösung zeigen').click()
   await checkText(page)

@@ -103,8 +103,7 @@ test.describe('Touchbedienung', () => {
     expect(await buttons.evaluateAll(nodes => nodes.every(node =>
       node.clientWidth >= 44 && node.clientHeight >= 44))).toBe(true)
 
-    await page.locator('.game-title').tap()
-    await button('Levelauswahl').tap()
+    await button('Level 01').tap()
     await button('Weiterspielen').tap()
     await expect(cursor).toHaveAttribute('data-slot','0:3')
     for (let i=0; i<3; i++) await button('Rechts').tap()

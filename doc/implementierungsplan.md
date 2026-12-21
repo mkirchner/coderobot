@@ -115,7 +115,7 @@ Jede Kennung hat eine federführende Etappe. Frühere Teilprüfungen bleiben als
 |---|---|
 | M1 · Regeln | A06, A07, A09, A15, A20–A23, A28, A46, A47 |
 | M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51, A60–A62 |
-| M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59 |
+| M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59, A63 |
 | M4 · Einfacher Prüfer | A04, A10, A24, A33 |
 | Später · Formale Prüfung und Budgets | A01–A03, A05, A08, A32 |
 | M5 · Werkstatt | A11, A13, A16, A19, A31, A34 |

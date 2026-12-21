@@ -1,13 +1,13 @@
 import { controlKey } from '../pult/Artwork'
 import Check from './Check'
-import { Diamond, LevelGrid } from './Icons'
+import { Diamond, LevelCheck, LevelGrid } from './Icons'
 import Success from './Success'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { crystalCount, type Level, type Program } from '../core'
 import { levels, type Preferences } from '../menus'
 import Pult from '../pult/Pult'
 import World from '../world/World'
-import { Dialog, Help } from './Dialog'
+import { Help } from './Dialog'
 import { usePlayer } from './usePlayer'
 
 interface Props {
@@ -23,20 +23,28 @@ interface Props {
   onViewed: () => void
 }
 
+function HeaderAction({ name, onClick, children }: { name: string; onClick: () => void; children: ReactNode }) {
+  return <div className="game-action">
+    <button className="game-plate" aria-label={name} onClick={onClick}>{children}</button>
+    <span role="tooltip">{name}</span>
+  </div>
+}
+
 export default function Game({ level, prefs, draft, onChange, onSettings, onNext, onHome, onWin, firstView, onViewed }: Props) {
   const empty = useMemo<Program>(() => ({ main: [], functions: level.functionSlots.map(() => []) }), [level])
   const program = draft ?? empty
   const player = usePlayer(level, program, prefs)
-  const [panel, setPanel] = useState<'help' | 'menu' | 'success' | 'check' | null>(null)
+  const [panel, setPanel] = useState<'help' | 'success' | 'check' | null>(null)
   const [hint, setHint] = useState(false)
   const number = levels.indexOf(level) + 1
   const label = String(number).padStart(2, '0')
   const total = crystalCount(level)
   const close = () => setPanel(null)
 
-  function open(panel: 'help' | 'menu') {
+  function open(panel: 'help' | 'check' | 'settings') {
     player.pause()
-    setPanel(panel)
+    if (panel === 'settings') onSettings()
+    else setPanel(panel)
   }
 
   useEffect(() => {
@@ -51,14 +59,14 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]')) {
+      if (event.key === 'Escape' && !event.repeat && !event.defaultPrevented && !document.querySelector('dialog[open]')) {
         event.preventDefault()
-        open('menu')
+        onHome()
       }
     }
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
-  })
+  }, [onHome])
 
   function run(continuous: boolean) {
     setHint(false)
@@ -79,15 +87,19 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
         onRotate={() => { player.pause(); if (firstView) onViewed() }} />
       <header className="game-head">
         <button className="game-plate game-title"
-          aria-label={'Level ' + label} aria-describedby="menu-tip" onClick={() => open('menu')}>
+          aria-label={'Level ' + label} aria-describedby="level-tip" onClick={onHome}>
           <LevelGrid />{label}
         </button>
-        <span id="menu-tip" role="tooltip">Levelauswahl und Einstellungen</span>
+        <span id="level-tip" role="tooltip">Levelauswahl</span>
         <div className="game-plate game-gems" role="status" aria-label={player.count + ' von ' + total + (total === 1 ? ' Kristall' : ' Kristallen')}>
           <Diamond />
           {player.count} / {total}
         </div>
-        <button className="game-plate game-help" aria-label="Hilfe" onClick={() => open('help')}>?</button>
+        <HeaderAction name="Level prüfen" onClick={() => open('check')}><LevelCheck /></HeaderAction>
+        <HeaderAction name="Einstellungen" onClick={() => open('settings')}>
+          <img alt="" src={import.meta.env.BASE_URL + 'menus/gear.png'} draggable={false} />
+        </HeaderAction>
+        <HeaderAction name="Hilfe" onClick={() => open('help')}>?</HeaderAction>
       </header>
       {player.error ?
         <div className="game-message p-frame" role="alert">
@@ -102,14 +114,6 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
         </div>
         : firstView && <div className="game-message p-frame" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
     </div>
-    {panel === 'menu' && <Dialog title={'Level ' + label} onClose={close}>
-      <div className="game-options">
-        <button {...controlKey('green')} onClick={close}>Zurück zum Spiel</button>
-        <button {...controlKey()} onClick={onHome}>Levelauswahl</button>
-        <button {...controlKey()} onClick={() => { close(); onSettings() }}>Einstellungen</button>
-        <button {...controlKey()} onClick={() => setPanel('check')}>Level prüfen</button>
-      </div>
-    </Dialog>}
     {panel === 'check' && <Check level={level} onClose={close} />}
     {panel === 'help' && <Help section="game" hasFunctions={level.functionSlots.length > 0}
       onClose={close} onHint={() => { setHint(true); close() }} />}

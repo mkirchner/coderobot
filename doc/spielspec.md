@@ -130,7 +130,7 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 - **Erster Besuch.** Level 01 ist ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
 - **Rückkehr.** Die letzte Levelauswahl bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
-- **Navigation.** Im Spiel öffnet ein Tipp auf die Tafel mit Raster und Levelnummer die Navigation zu Levelauswahl und Einstellungen. Ihr Tooltip lautet „Levelauswahl und Einstellungen“. Ein laufender Versuch pausiert an der nächsten Befehlsgrenze. Escape öffnet dieselbe Navigation, wenn kein Popup oder anderer Dialog aktiv ist.
+- **Navigation.** Ein Tipp auf das Raster mit der Levelnummer führt direkt zur Levelauswahl. Escape hat dieselbe Wirkung. Ist ein Dialog oder die Funktionswahl offen, schließt Escape nur das oberste Fenster.
 
 **U07 · Fortschritt in der Levelauswahl.** Ein gemeinsamer Zähler zeigt die Anzahl gelöster Level von insgesamt 16. Ein grünes Häkchen an einer Nummer bedeutet „gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
 
@@ -153,7 +153,9 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 1. **Oben fest** bleibt die Befehlsleiste. Die Kacheln zeigen ausschließlich ihre Symbole. Auch bei mehreren Funktionen bleiben alle verfügbaren Befehle erreichbar. Bei geringer Breite darf die Leiste auf zwei Zeilen umbrechen.
 2. **In der Mitte** teilen sich Hauptregister und sämtliche Funktionskästen einen vertikalen Scrollbereich. Die Reihenfolge ist Hauptprogramm, `{1}`, `{2}`, `{3}`, soweit eingerichtet. Sobald der Inhalt die verfügbare Höhe übersteigt, lässt er sich per Mausrad, Wischen oder Tastatur durchlaufen. Die anderen Bereiche und die Spielwelt bleiben an ihrem Platz.
-3. **Direkt am unteren Bildschirmrand** bleibt die Leiste aus P04 stehen. Es gibt keinen freien Streifen darunter. Auf Geräten mit Systemgesten reicht der Leistenhintergrund bis zum Rand. Die vier aktiven Flächen bleiben im sicheren Bildschirmbereich.
+3. **Unten am Bildschirmrand** bleibt die Leiste aus P04 stehen. Auf Geräten mit Systemgesten liegen alle vier Tasten im sicheren Bildschirmbereich. Der Bereich für die Systemgesten bleibt transparent.
+
+**Kopfleiste über der Welt.** Links steht die Levelnummer mit Raster. Rechts folgen in derselben Zeile der Kristallzähler und drei Symboltasten. Die Lupe mit Haken startet „Level prüfen“, das Zahnrad öffnet die Einstellungen und das Fragezeichen die Hilfe. Alle drei Aktionen pausieren einen laufenden Versuch nach dem aktuellen Befehl. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name der jeweiligen Taste als Tooltip. Beim Raster lautet er „Levelauswahl“.
 
 ![Spielansicht mit dem goldenen Cursor am aktuellen Register.](bilder/spiel-cursor.png)
 
@@ -520,7 +522,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
 | A52 | Erster Besuch, dann Level 16 antippen | Zunächst ist 01 gewählt. Die Vorschau wechselt auf Level 16 mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
 | A53 | Gelöstes Level wählen, ein anderes öffnen und zum ersten zurückkehren | Lösungsmarkierung und Entwurf bleiben erhalten. Jede Nummer zählt höchstens einmal. |
-| A54 | Aus einem laufenden Versuch über die Leveltafel zu den Einstellungen gehen. Mit Regenbogen zur Raumstation wechseln, dort Silber wählen und zurückkehren. | Beim Weltwechsel bleibt Regenbogen aktiv. Beim Skinwechsel bleibt die Raumstation sichtbar. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
+| A54 | Aus einem laufenden Versuch über das Zahnrad zu den Einstellungen gehen. Mit Regenbogen zur Raumstation wechseln, dort Silber wählen und zurückkehren. | Beim Weltwechsel bleibt Regenbogen aktiv. Beim Skinwechsel bleibt die Raumstation sichtbar. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
 | A55 | „Schnell“ und Ton aus wählen, dann neu laden und „Schritt“ betätigen | Beide Einstellungen bleiben erhalten. Genau ein Grundbefehl läuft ohne Ton. |
 | A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
 | A57 | Startbildschirm, Einstellungen und Spiel bei 360 CSS-Pixel Breite bedienen | Keine horizontale Seitennavigation nötig. Alle Ziele sind mindestens 44 × 44 CSS-Pixel groß. Die Levelauswahl und die Einstellungsgruppen sind vollständig erreichbar. |
@@ -529,6 +531,7 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A60 | Leeres Hauptprogramm öffnen, dreimal „Vor“ und dann Hauptregister 09 antippen | Goldener Rand zuerst auf 01, nach jedem Tipp ein Feld weiter bis 04. Auch nach Wahl von 09 bleibt er auf 04. Das Programm lautet `FFF`. |
 | A61 | Level 16 und Level 08 in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Level 16 quer zum Weg von Osten, in Level 08 quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
 | A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | Die Pixelzähler zeigen 0 Kristalle und 3 Schritte bzw. 2 Kristalle und 12 Schritte. Alle drei Symboltasten stehen in einer Reihe, ohne Vorauswahl oder eingeblendete Beschriftung. „Weiter“ ist im letzten Level deaktiviert. „Noch einmal“ erhält das Programm. |
+| A63 | In Level 02 „Vor“ eingeben. Prüfung, Einstellungen und Hilfe jeweils direkt öffnen und mit Escape schließen. Über die Levelnummer zurückkehren, weiterspielen und Escape drücken. | Nach jedem Dialog bleibt das Spiel offen. Levelnummer und Escape im Spiel führen direkt zur Auswahl mit markierter 02. „Weiterspielen“ erhält den Befehl. |
 
 **Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 
