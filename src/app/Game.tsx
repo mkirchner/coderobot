@@ -11,6 +11,8 @@ import World from '../world/World'
 import { Help } from './Dialog'
 import { usePlayer } from './usePlayer'
 
+const firstBridgeLevel = levels.find(level => level.bridges?.length)
+
 interface Props extends Omit<HeaderProps, 'onHelp'> {
   level: Level
   prefs: Preferences
@@ -33,6 +35,9 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
   const label = String(number).padStart(2, '0')
   const total = crystalCount(level)
   const santa = prefs.world === 'santa'
+  const bridgeIntro = level === firstBridgeLevel && !draft
+  const tip = bridgeIntro ? 'Geh auf das Feld mit dem Hebel. Was bewegt sich?'
+    : firstView && 'Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.'
   const close = () => setPanel(null)
 
   function open(panel: 'help' | 'check' | 'prefs' | 'profiles') {
@@ -42,10 +47,10 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
   }
 
   useEffect(() => {
-    if (!firstView) return
+    if (!firstView || bridgeIntro) return
     const id = window.setTimeout(onViewed, 6000)
     return () => window.clearTimeout(id)
-  }, [firstView])
+  }, [firstView, bridgeIntro])
 
   useEffect(() => {
     if (player.won) { onWin(); setPanel('success') }
@@ -103,11 +108,11 @@ export default function Game({ profile, level, prefs, draft, onChange, onSetting
             slot?.focus()
           }}>Prüfe Schritt {player.index + 1}.</button>}
         </div>
-        : firstView && <div className="game-message p-frame" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
+        : tip && <div className="game-message p-frame" role="status">{tip}</div>}
     </div>
     {panel === 'check' && <Check level={level} onClose={close} />}
     {panel === 'help' && <Help section="game" world={prefs.world} total={total} hasFunctions={level.functionSlots.length > 0}
-      onClose={close} onHint={() => { setHint(true); close() }} />}
+      hasBridges={!!level.bridges?.length} onClose={close} onHint={() => { setHint(true); close() }} />}
     {panel === 'success' && <Success world={prefs.world} crystals={player.count} steps={player.index + 1}
       onNext={levels[number] ? () => onNext(levels[number]) : undefined}
       onReplay={() => { player.reset(); close() }} onHome={onHome} onClose={close} />}

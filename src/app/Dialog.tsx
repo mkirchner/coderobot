@@ -56,16 +56,18 @@ interface HelpProps {
   section: 'game' | 'home' | 'prefs'
   onClose: () => void
   hasFunctions?: boolean
+  hasBridges?: boolean
   onHint?: () => void
 }
 
-export function Help({ section, world, total, onClose, hasFunctions, onHint }: HelpProps) {
+export function Help({ section, world, total, onClose, hasFunctions, hasBridges, onHint }: HelpProps) {
   return <Dialog title="Hilfe" onClose={onClose}>
     {section === 'game' ? <>
       {world === 'santa' ? <p>{total
         ? 'Sammle mit Robo-Santa alle Geschenke ein und bring sie zur Haustür mit dem Mistelzweig. Das Fenster leuchtet, sobald du alle Geschenke hast.'
         : 'Robo-Santas Sack ist schon gepackt. Bring ihn zur leuchtenden Haustür mit dem Mistelzweig.'}</p>
         : <p>Sammle alle Kristalle und erreiche das Portal. Sobald du dort bist, ist das Level geschafft.</p>}
+      {hasBridges && <p>Jedes Mal, wenn du ein Feld mit einem Hebel betrittst, klappt eine Brücke hoch oder runter. Nur wenn sie unten ist, kannst du hinüber. Probiere mit „Schritt“ aus, welche Brücke sich bewegt.</p>}
       <p>Tippe oben auf einen Befehl. Er kommt auf den Platz mit dem goldenen Rahmen. Der Rahmen springt von selbst weiter.</p>
       <p>Zum Ersetzen tippe auf eine Kachel im Programm und dann oben auf den neuen Befehl.</p>
       {hasFunctions && <p>Tippe auf einen Platz in der Funktion und gib ihre Befehle ein. Tippe dann auf einen Platz im Hauptprogramm, auf <b>{'{}'}</b> und auf die Nummer der Funktion. Escape bricht die Auswahl ab.</p>}

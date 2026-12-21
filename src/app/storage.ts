@@ -1,9 +1,9 @@
-import { levelFingerprint, RULE_VERSION, type Level, type Program } from '../core'
+import { levelFingerprint, ruleVersion, type Level, type Program } from '../core'
 import type { Preferences } from '../menus'
 import type { AvatarName } from '../menus/Avatar'
 
 export function levelKey(level: Level) {
-  return JSON.stringify([RULE_VERSION, level.id, levelFingerprint(level)])
+  return JSON.stringify([ruleVersion(level), level.id, levelFingerprint(level)])
 }
 
 export interface Profile {
