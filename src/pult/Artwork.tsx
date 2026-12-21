@@ -42,24 +42,29 @@ export const Frame = memo(function Frame({ height: h, fn }: { height: number; fn
   </Art>
 })
 
-export const Well = memo(function Well({ code, scale, target = false }: {
-  code?: GlyphCode; scale: number; target?: boolean
+export const Well = memo(function Well({ code, scale, cursor = false }: {
+  code?: GlyphCode; scale: number; cursor?: boolean
 }) {
-  if (code && !target) return <>
+  return <>
     <Art w={98} h={80}>
-      {box(0,0,98,80,'#695498',8)}
-      {box(3,3,92,74,'#17152f',6)}
-      {box(6,6,86,68,'#bda9ef',4)}
-      <rect x="10" y="6" width="78" height="3" fill="#dcd0ff"/>
+      {cursor && <>
+        {box(-5,-5,108,90,'#100e28',12)}
+        {box(-4,-4,106,88,'#ffd45a',12)}
+        <rect x="8" y="-4" width="82" height="3" fill="#fff3ac"/>
+      </>}
+      {code ? <>
+        {box(0,0,98,80,cursor ? '#ffd45a' : '#695498',8)}
+        {box(3,3,92,74,'#17152f',6)}
+        {box(6,6,86,68,'#bda9ef',4)}
+        <rect x="10" y="6" width="78" height="3" fill="#dcd0ff"/>
+      </> : <>
+        {box(0,0,98,80,cursor ? '#ffd45a' : '#514e78',9)}
+        {box(3,3,92,74,'#0e1028',6)}
+        {box(4,8,90,68,cursor ? '#302843' : '#1a1b37',5)}
+      </>}
     </Art>
-    <Glyph code={code} scale={scale}/>
+    {code && <Glyph code={code} scale={scale}/>}
   </>
-  return <Art w={98} h={80}>
-    {box(0,0,98,80,target ? '#f4dbff' : '#514e78',9)}
-    {box(3,3,92,74,target ? '#ab88de' : '#0e1028',6)}
-    {box(4,8,90,68,target ? '#4c3a75' : '#1a1b37',5)}
-    {target && <path d="M12 11H88M12 68H88" stroke="#b699fb" strokeWidth="3" strokeDasharray="12 7"/>}
-  </Art>
 })
 
 const colors: Partial<Record<GlyphCode, string[]>> = {

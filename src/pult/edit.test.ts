@@ -1,41 +1,41 @@
 import { describe, expect, it } from 'vitest'
 import type { Program } from '../core'
-import { complete, planDrop, removeTile, type Drop, type Tile } from './edit'
+import { complete, planEdit, removeTile, selectSlot, type Edit, type Slot, type Source } from './edit'
 
 describe('Pult', () => {
   const original: Program = { main: ['F','A','R'], functions: [['S','L'],['U']] }
-  function preview(tile: Tile, group: number, index: number, replace = false) {
-    return planDrop(original, [4,2,2], tile, { group, index }, replace)
+  function edit(source: Source | Slot, group: number, index: number, insert = false) {
+    return planEdit(original, [4,2,2], {group,index}, source, insert)
   }
 
-  it('lässt beim Einfügen keine Lücken und verschiebt belegte Plätze', () => {
-    expect(complete(preview({code:'F'}, 2, 1) as Drop).functions[1]).toEqual(['U','F'])
-    const drop = planDrop(original, [12,2,2], {code:'S'}, {group:0,index:11}) as Drop
-    expect(drop.slot.index).toBe(3)
-    expect(complete(preview({code:'U'}, 0, 1) as Drop).main).toEqual(['F','U','A','R'])
+  it('springt zum ersten freien Platz und ersetzt belegte Kacheln', () => {
+    expect(selectSlot(original,{group:0,index:11})).toEqual({group:0,index:3})
+    expect(complete(edit('F', 2, 1) as Edit).functions[1]).toEqual(['U','F'])
+    expect(complete(edit('U', 0, 1) as Edit).main).toEqual(['F','U','R'])
     expect(original.main).toEqual(['F','A','R'])
   })
 
-  it('hält die Funktionswahl bis zur Bestätigung offen', () => {
-    const drop = preview({code:'call'},0,1) as Drop
-    expect(() => complete(drop)).toThrow()
-    expect(complete(drop, 'B').main).toEqual(['F','B','A','R'])
-    expect(complete(preview({code:'call'},0,1,true) as Drop, 'B').main).toEqual(['F','B','R'])
+  it('übernimmt einen Aufruf erst nach der Funktionswahl', () => {
+    const pending = edit('call',0,1) as Edit
+    expect(() => complete(pending)).toThrow()
+    expect(complete(pending, 'B').main).toEqual(['F','B','R'])
+    expect(complete(edit('call',0,1,true) as Edit, 'B').main).toEqual(['F','B','A','R'])
     expect(original.main).toEqual(['F','A','R'])
   })
 
-  it('verbietet Aufrufe in Funktionen und zusätzliche Kacheln in vollen Reihen', () => {
-    expect(preview({code:'call'},2,0)).toMatch(/Hauptprogramm/)
-    expect(preview({code:'A',from:{group:0,index:1}},2,1)).toMatch(/Hauptprogramm/)
-    expect(preview({code:'L'},1,0)).toMatch(/voll/)
-    expect(complete(preview({code:'F'},1,0,true) as Drop).functions[0]).toEqual(['F','L'])
+  it('sperrt Aufrufe in Funktionen und schützt das letzte Feld einer vollen Gruppe', () => {
+    expect(edit('call',2,0)).toMatch(/Hauptprogramm/)
+    expect(edit({group:0,index:1},2,1)).toMatch(/Hauptprogramm/)
+    expect(edit('F',1,2)).toMatch(/voll/)
+    expect(edit('F',1,0,true)).toMatch(/voll/)
+    expect(complete(edit('F',1,1) as Edit).functions[0]).toEqual(['S','F'])
   })
 
   it('ordnet volle Reihen um und verschiebt zwischen Gruppen ohne Kopie', () => {
-    const move: Tile = { code:'L', from:{group:1,index:1} }
-    expect(complete(preview(move,1,0) as Drop).functions[0]).toEqual(['L','S'])
-    expect(complete(preview(move,2,1) as Drop).functions).toEqual([['S'],['U','L']])
-    expect(complete(preview({code:'A',from:{group:0,index:1}},0,0) as Drop).main).toEqual(['A','F','R'])
+    const from = {group:1,index:1}
+    expect(complete(edit(from,1,0) as Edit).functions[0]).toEqual(['L','S'])
+    expect(complete(edit(from,2,1) as Edit).functions).toEqual([['S'],['U','L']])
+    expect(complete(edit({group:0,index:1},0,0) as Edit).main).toEqual(['A','F','R'])
     expect(removeTile(original,{group:0,index:1}).main).toEqual(['F','R'])
     expect(original.functions[0]).toEqual(['S','L'])
   })

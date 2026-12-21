@@ -19,7 +19,7 @@
   container-type: size;
 }
 
-.pult button, .p-picker button, .p-ghost {
+.pult button, .p-picker button {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -35,13 +35,13 @@
   cursor: pointer;
 }
 
-.pult svg, .p-picker svg, .p-ghost svg {
+.pult svg, .p-picker svg {
   display: block;
   pointer-events: none;
   position: relative;
 }
 
-.pult svg.p-art, .p-picker svg.p-art, .p-ghost svg.p-art {
+.pult svg.p-art, .p-picker svg.p-art {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -65,7 +65,6 @@
 }
 
 .p-sources:has(button:nth-child(6):last-child) { padding-inline: calc(27 * var(--pu)); }
-.p-sources .p-key, .p-tile[data-filled=true] { touch-action: none; cursor: grab; }
 .p-sources .p-key svg:not(.p-art) { top: calc(-3 * var(--pu)); }
 .p-dock {
   box-sizing: border-box;
@@ -159,7 +158,11 @@
   font-size: max(15px, 19 * var(--pu));
 }
 .p-tile span { position: relative; top: calc(3 * var(--pu)); color: #9c9ac4; pointer-events: none; }
-.p-tile[data-target=true] span { color: #efdcff; }
+.p-tile[data-cursor=true] span { color: #ffe580; }
+.p-group .p-counter[data-full=true] {
+  background: #ffd45a;
+  color: #302843;
+}
 .pult [data-warning=true]::after {
   content: '!';
   position: absolute;
@@ -173,24 +176,23 @@
   pointer-events: none;
 }
 
-.pult button[aria-pressed=true], .pult button:focus-visible, .pult .p-list:focus-visible,
+.pult button:focus-visible, .pult .p-list:focus-visible,
 .p-picker button:focus, .p-picker button:hover {
-  outline: 3px solid #ffd45a;
+  outline: 3px solid #d5f1ff;
   outline-offset: 2px;
   border-radius: 6px;
   box-shadow: 0 0 0 2px #15132f;
 }
 
-.pult button[aria-pressed=true] { filter: brightness(1.13); }
 .pult button[aria-current=step] {
-  outline: 4px solid #fff4ad;
+  --marker: #7fffd1;
+  outline: 4px solid var(--marker);
   outline-offset: 1px;
   border-radius: 6px;
-  box-shadow: 0 0 15px 3px #ffd45ac0;
+  box-shadow: 0 0 14px 3px #38d99b82;
 }
-.pult button[data-invalid=true], .pult button[data-error=true] {
-  outline: 4px solid #ff817f;
-  outline-offset: 1px;
+.pult button[data-error=true] {
+  --marker: #ff817f;
   box-shadow: 0 0 14px 3px #f162628c;
 }
 .pult button[aria-current=step]::before {
@@ -200,7 +202,7 @@
   left: 50%;
   z-index: 1;
   border-inline: 8px solid transparent;
-  border-top: 9px solid #fff4ad;
+  border-top: 9px solid var(--marker);
   transform: translateX(-50%);
 }
 @media (hover: hover) {
@@ -234,13 +236,6 @@
   max-width: 196px;
   box-sizing: border-box;
   transform: translateX(-50%);
-}
-.p-ghost {
-  position: fixed;
-  z-index: 15;
-  pointer-events: none;
-  transform: translate(-52%,-92%) rotate(.115rad);
-  filter: drop-shadow(5px 6px #09061ca0);
 }
 dialog.p-picker {
   position: fixed;

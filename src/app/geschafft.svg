@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="70" viewBox="0 0 88 14" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff5bf"/>
+      <stop offset=".12" stop-color="#fff5bf"/>
+      <stop offset=".12" stop-color="#ffe585"/>
+      <stop offset=".46" stop-color="#ffe585"/>
+      <stop offset=".46" stop-color="#ffbf4d"/>
+      <stop offset=".89" stop-color="#ffbf4d"/>
+      <stop offset=".89" stop-color="#ff994c"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="
+      M3 1h6v2H4v5h3V7H6V5h3v5H3V9H2V2h1Z
+      M11 1h7v2h-5v1h4v2h-4v2h5v2h-7Z
+      M21 1h6v2h-5v1h4v1h1v4h-1v1h-6V8h5V6h-4V5h-1V2h1Z
+      M30 1h6v2h-5v5h5v2h-6V9h-1V2h1Z
+      M38 1h2v3h3V1h2v9h-2V6h-3v4h-2Z
+      M48 1h5v1h1v8h-2V7h-3v3h-2V2h1Z M49 3v2h3V3Z
+      M56 1h7v2h-5v2h4v2h-4v3h-2Z
+      M65 1h7v2h-5v2h4v2h-4v3h-2Z
+      M74 1h7v2h-2v7h-3V3h-2Z
+      M83 1h3v6h-3Z M83 8h3v2h-3Z"/>
+  </defs>
+  <use href="#letters" y="1.6" fill="#100f27" stroke="#100f27" stroke-width="2"/>
+  <use href="#letters" y="0.8" fill="#c15f46" stroke="#4e2e50" stroke-width="1.2" paint-order="stroke"/>
+  <use href="#letters" fill="url(#gold)" stroke="#4e2e50" stroke-width="1" paint-order="stroke"/>
+</svg>

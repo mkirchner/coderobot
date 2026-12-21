@@ -11,7 +11,7 @@ import {
   Vector3,
 } from 'three'
 import type { Level, RobotState } from '../core'
-import { crystal, marker, portal, robot, shadow, STEP, terrain } from './models'
+import { crystal, marker, portal, portalPath, robot, shadow, STEP, terrain } from './models'
 import { renderer } from './renderer'
 
 export type WorldProps = {
@@ -200,13 +200,15 @@ export class Stage {
       [...line].forEach((symbol, x) => {
         const index = y * cols + x
         const position = new Vector3((cols - 1) / 2 - x, level.heights[y][x] * STEP, (rows - 1) / 2 - y)
-        const geometry = terrain(x, y, cols, rows, level.heights[y][x], symbol === '#', space)
+        const geometry = terrain(x, y, level, space)
         const body = this.part(geometry, position)
         const bounds = new Box3().setFromObject(body)
         this.cells.push({ index, x, y, body, bounds })
         if (symbol === '*') this.gems.set(index, this.part(crystal(space), position))
-        if (symbol === 'G')
-          for (const active of [false, true]) this.gates.push(this.part(portal(space, active), position))
+        if (symbol === 'G') {
+          const path = portalPath(level, x, y)
+          for (const active of [false, true]) this.gates.push(this.part(portal(space, active, path), position))
+        }
       }),
     )
     this.actor = this.part(robot(skin === 'rainbow'))

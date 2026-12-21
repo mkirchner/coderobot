@@ -16,15 +16,19 @@ npm run dev
 ## Spielen
 
 1. Wähle eine Nummer und drücke **Losspielen**. Die Vorschau zeigt Karte und Kristallzahl.
-2. Ziehe eine Befehlskachel von oben auf einen Platz. Alternativ tippe erst den Befehl, dann den Platz an. Mit Pfeiltasten und Eingabe geht das auch. Im ersten Level reichen drei Kacheln **Vor**.
+2. Tippe oben auf die Befehlskacheln. Jeder Tipp schreibt einen Befehl in das goldumrandete Register. Der Cursor rückt von selbst weiter. Für Level 01 genügt es, dreimal auf **Vor** zu tippen.
 3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
-4. Überquere das Portal bei Bedarf mehrmals. Sobald du mit allen Kristallen auf dem Portal landest, hast du gewonnen. Übrige Befehle werden übersprungen.
+4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zählt nur die ausgeführten Schritte. Übrige Befehle werden übersprungen.
 5. Über den Levelnamen oder Escape erreichst du die Levelauswahl, die Einstellungen und **Level prüfen**. Das Fragezeichen erklärt die Symbole. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her.
+
+**Korrigieren.** Tippe auf ein belegtes Register und dann oben auf den neuen Befehl. **Kachel löschen** entfernt den markierten Befehl. Nach dem letzten Platz leuchtet der Zähler gold. Tippe dann auf den Platz, den du ändern möchtest.
+
+**Tastatur.** Mit den Pfeiltasten bewegst du den Fokus, mit Eingabe oder Leertaste bestätigst du. Umschalt+Eingabe auf einer Befehlskachel fügt sie vor dem Cursor ein. Auf einem Register verschiebst du damit die markierte Kachel dorthin.
 
 <details>
 <summary>Treppenlicht mit einer Funktion lösen</summary>
 
-Lege in Funktion {1} die vier Befehle Links, Sprung, Rechts und Vor ab. Ziehe die gemeinsame Kachel {} dreimal ins Hauptprogramm und wähle jeweils {1}. Der Roboter führt zwölf Grundbefehle aus und sammelt zwei Kristalle. Du kannst den Weg auch in Einzelschritten verfolgen.
+Tippe auf Platz 01 der Funktion `{1}` und dann oben auf **Links**, **Sprung**, **Rechts** und **Vor**. Tippe nun auf Platz 01 im Hauptprogramm. Tippe dreimal auf `{}` und wähle jedes Mal `{1}`. Der Roboter führt zwölf Grundbefehle aus und sammelt zwei Kristalle. Du kannst den Weg auch in Einzelschritten verfolgen.
 
 </details>
 

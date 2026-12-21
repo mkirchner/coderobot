@@ -4,8 +4,7 @@ import { BASICS, CALLS, validateProgram, type ExpandedCommand, type Level, type 
 import { Frame, Key, Rail, Well } from './Artwork'
 import { FunctionPicker } from './FunctionPicker'
 import { Glyph, names } from './Glyph'
-import { at, complete, groupName, planDrop, removeTile, rowsOf, type Drop, type Slot, type Tile } from './edit'
-import { readSlot, useDrag } from './useDrag'
+import { at, complete, groupName, planEdit, removeTile, rowsOf, selectSlot, type Edit, type Slot, type Source } from './edit'
 import './pult.css'
 
 type Props = {
@@ -22,6 +21,7 @@ type Props = {
   onReset: () => void
 }
 
+type Snapshot = { program: Program; cursor: Slot }
 type Tip = { text: string; rect: DOMRect }
 const slotId = ({group,index}: Slot) => `${group}:${index}`
 
@@ -44,15 +44,18 @@ export default function Pult({ level, program, onChange, active, running, error,
   const panel = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const [unit, setUnit] = useState(1)
-  const [selected, select] = useState<Tile>()
-  const [pending, setPending] = useState<Drop>()
+  const [cursor, setCursor] = useState<Slot>(() => ({group:0,index:program.main.length}))
+  const [pending, setPending] = useState<Edit>()
+  const callButton = useRef<HTMLButtonElement>(null)
   const [tip, setTip] = useState<Tip>()
   const [notice, setNotice] = useState('')
-  const [history, setHistory] = useState<{past: Program[]; future: Program[]}>({past:[],future:[]})
+  const [history, setHistory] = useState<{past: Snapshot[]; future: Snapshot[]}>({past:[],future:[]})
   const { past, future } = history
   const rows = rowsOf(program)
   const limits = [level.mainSlots, ...level.functionSlots]
-  const sources: Tile['code'][] = level.functionSlots.length ? [...BASICS,'call'] : [...BASICS]
+  const sources: Source[] = level.functionSlots.length ? [...BASICS,'call'] : [...BASICS]
+  const full = cursor.index === limits[cursor.group]
+  const deleteIndex = Math.min(cursor.index,rows[cursor.group].length-1)
   const invalid = validateProgram(level,program,challenge)[0]
   const scale = Math.round(3*unit)
   const buttonFor = (slot: Slot) => list.current?.querySelector<HTMLButtonElement>(`[data-slot="${slotId(slot)}"]`)
@@ -90,75 +93,78 @@ export default function Pult({ level, program, onChange, active, running, error,
     show(buttonFor(slot))
   }, [active, unit])
 
-  function clearSelection() {
-    select(undefined)
+  useLayoutEffect(() => {
+    if (!active) show(buttonFor(full ? {...cursor,index:cursor.index-1} : cursor))
+  }, [cursor, active, unit])
+
+  function dismiss() {
     setTip(undefined)
     setNotice('')
   }
 
-  function commit(value: Program) {
-    clearSelection()
+  function commit(value: Program, next: Slot) {
+    dismiss()
+    setCursor(next)
     if (JSON.stringify(value) === JSON.stringify(program)) return
-    setHistory({past:[...past.slice(-99),program], future:[]})
+    setHistory({past:[...past.slice(-99),{program,cursor}], future:[]})
     onChange(value)
   }
 
   function travel(forward: boolean) {
-    if (running) return
     const next = forward ? future[0] : past.at(-1)
     if (!next) return
-    clearSelection()
-    setHistory(forward ? {past:[...past,program],future:future.slice(1)}
-      : {past:past.slice(0,-1),future:[program,...future]})
-    onChange(next)
+    dismiss()
+    const current = {program,cursor}
+    setHistory(forward ? {past:[...past,current],future:future.slice(1)}
+      : {past:past.slice(0,-1),future:[current,...future]})
+    setCursor(next.cursor)
+    onChange(next.program)
   }
 
-  function plan(tile: Tile, target: Slot) {
-    return planDrop(program,limits,tile,target,!tile.from && at(selected?.from,target))
+  function write(edit: Edit, choice?: (typeof CALLS)[number]) {
+    const {group,index} = edit.slot
+    commit(complete(edit,choice), {group,index:index+1})
   }
 
-  function drop(tile: Tile, target?: Slot) {
-    if (running || !target) return
-    const result = plan(tile,target)
-    clearSelection()
-    if (typeof result === 'string') return setNotice(result)
-    show(buttonFor(result.slot), true)
-    if (tile.code === 'call') setPending(result)
-    else commit(complete(result))
-  }
-
-  const { drag, handlers, cancel } = useDrag(list, () => {
-    setTip(undefined)
-    setNotice('')
-  }, drop)
-  const preview = drag?.target && plan(drag.tile,drag.target)
-  const draft = typeof preview === 'object' ? preview : undefined
-  const target = draft?.slot ?? pending?.slot
-  const blocked = typeof preview === 'string'
-
-  function tap(tile?: Tile, slot?: Slot) {
+  function enter(source: Source, insert: boolean) {
     if (running || pending) return
-    if (slot && selected && !at(selected.from,slot)) return drop(selected,slot)
-    if (!slot && tile && selected?.from) return drop(tile,selected.from)
-    clearSelection()
-    if (!tile || at(selected?.from,slot) || (!slot && selected?.code === tile.code)) return
-    select(tile)
-    if (slot) setNotice('Wähle einen neuen Platz oder oben einen Ersatz.')
+    dismiss()
+    const edit = planEdit(program,limits,cursor,source,insert)
+    if (typeof edit === 'string') return setNotice(edit)
+    if (source === 'call') {
+      show(buttonFor(cursor))
+      setPending(edit)
+    } else write(edit)
+  }
+
+  function select(slot: Slot, move: boolean) {
+    if (running || pending) return
+    dismiss()
+    const target = selectSlot(program,slot)
+    show(buttonFor(target))
+    if (!move) return setCursor(target)
+    const edit = planEdit(program,limits,target,cursor)
+    if (typeof edit === 'string') return setNotice(edit)
+    commit(complete(edit), edit.slot)
+  }
+
+  function remove(index: number) {
+    const slot = {group:cursor.group,index}
+    commit(removeTile(program,slot),slot)
   }
 
   useEffect(() => {
     function shortcuts(e: globalThis.KeyboardEvent) {
       if (pending || document.querySelector('dialog[open], [aria-modal="true"]') ||
         (e.target as HTMLElement)?.closest?.('input,textarea,[contenteditable]')) return
-      if (e.key === 'Escape' && (drag || selected || tip || notice)) {
-        cancel()
-        clearSelection()
-      } else if (!running && !drag && (e.ctrlKey || e.metaKey) && ['z','y'].includes(e.key.toLowerCase())) {
+      if (e.key === 'Escape' && (tip || notice)) {
+        dismiss()
+      } else if (!running && (e.ctrlKey || e.metaKey) && ['z','y'].includes(e.key.toLowerCase())) {
         travel(e.shiftKey || e.key.toLowerCase() === 'y')
-      } else if (!running && !drag && (e.key === 'Delete' || e.key === 'Backspace')) {
-        const slot = selected?.from ?? readSlot(document.activeElement as HTMLElement)
-        if (!slot || !rows[slot.group][slot.index]) return
-        commit(removeTile(program,slot))
+      } else if (!running && (e.key === 'Delete' || e.key === 'Backspace')) {
+        const index = e.key === 'Backspace' ? cursor.index-1 : deleteIndex
+        if (index < 0) return
+        remove(index)
       } else return
       e.preventDefault()
       e.stopPropagation()
@@ -171,8 +177,8 @@ export default function Pult({ level, program, onChange, active, running, error,
   const edits = [
     {code:'undo', blocked:!past.length, action:() => travel(false)},
     {code:'redo', blocked:!future.length, action:() => travel(true)},
-    {code:'remove', blocked:!selected?.from, action:() => commit(removeTile(program,selected!.from!))},
-    {code:'clear', blocked:!enabled, action:() => commit({main:[],functions:level.functionSlots.map(() => [])})},
+    {code:'remove', blocked:deleteIndex < 0, action:() => remove(deleteIndex)},
+    {code:'clear', blocked:!enabled, action:() => commit({main:[],functions:level.functionSlots.map(() => [])},{group:0,index:0})},
   ] as const
   const controls = [
     {code:'play', blocked:running || !!invalid, action:onStart},
@@ -184,7 +190,7 @@ export default function Pult({ level, program, onChange, active, running, error,
 
   function tooltip(button: HTMLElement) {
     const text = button.dataset.tip
-    if (text && !drag && !pending) setTip({text, rect:button.getBoundingClientRect()})
+    if (text && !pending) setTip({text, rect:button.getBoundingClientRect()})
   }
 
   let rowNumber = 1
@@ -207,8 +213,8 @@ export default function Pult({ level, program, onChange, active, running, error,
       <Rail/>
       {sources.map(code => <button key={code} type="button" className="p-key" data-row="0"
         aria-label={names[code]} data-tip={names[code]} aria-disabled={running}
-        aria-pressed={!selected?.from && selected?.code === code}
-        {...handlers(running ? undefined : {code},() => tap({code}))}>
+        ref={code === 'call' ? callButton : undefined}
+        onClick={e => enter(code,e.shiftKey)}>
         <Key code={code} wide={sources.length === 5} scale={scale}/>
       </button>)}
     </div>
@@ -235,26 +241,24 @@ export default function Pult({ level, program, onChange, active, running, error,
                   <Glyph code={code} scale={2}/>
                 </button>)}
             </div> : null}
-          <span className="p-counter" aria-live="polite">{row.length} / {limit}</span>
+          <span className="p-counter" aria-live="polite" data-full={!running && cursor.group === group && full}>{row.length} / {limit}</span>
           {Array.from({length:limit},(_,index) => {
             const slot = {group,index}
             const code = row[index]
             const number = String(index+1).padStart(2,'0')
-            const tile = code ? {code,from:slot} : undefined
             const current = group === 0 ? active?.mainIndex === index
               : active?.functionIndex === group-1 && active.slotIndex === index
             const missing = group === 0 && CALLS.some((call,i) => call === code && !rows[i+1]?.length)
-            const mark = at(target,slot)
-            const shown = draft ? draft.rows[group][index] : code
+            const mark = !running && at(cursor,slot)
             return <button key={index} type="button" className="p-tile" data-slot={slotId(slot)}
               data-row={firstRow+Math.floor(index/4)} data-filled={!!code} data-tip={code && names[code]}
-              data-target={mark} data-warning={missing} data-invalid={blocked && at(drag?.target,slot)}
+              data-cursor={mark} data-warning={missing}
               aria-label={`${groupName(group)} ${number}, ${code ? names[code] : 'leer'}`}
-              aria-pressed={at(selected?.from,slot)} aria-disabled={running}
+              aria-pressed={mark} aria-disabled={running}
               aria-current={current ? 'step' : undefined} data-error={current && error}
-              {...handlers(running ? undefined : tile,() => tap(tile,slot))}>
-              <Well code={shown} scale={scale} target={mark}/>
-              {(!shown || mark) && <span>{number}</span>}
+              onClick={e => select(slot,e.shiftKey)}>
+              <Well code={code} scale={scale} cursor={mark}/>
+              {!code && <span>{number}</span>}
             </button>
           })}
         </div>
@@ -268,7 +272,7 @@ export default function Pult({ level, program, onChange, active, running, error,
         return <button key={code} type="button" className="p-key" data-row={rowNumber}
           aria-label={names[code]} aria-disabled={blocked} data-tip={names[code]}
           onClick={() => {
-            clearSelection()
+            dismiss()
             if (reason) setNotice(reason)
             if (!blocked) action()
           }}>
@@ -276,20 +280,19 @@ export default function Pult({ level, program, onChange, active, running, error,
         </button>
       })}
     </div>
-    <div className="p-notice" role="status">{blocked ? '⊘ ' + preview : notice}</div>
-    {tip && !drag && !notice && !pending && createPortal(
+    <div className="p-notice" role="status">{notice}</div>
+    {tip && !notice && !pending && createPortal(
       <div className="p-tip" role="tooltip" style={{
         left:Math.max(102,Math.min(window.innerWidth-102,tip.rect.left+tip.rect.width/2)),
         ...(tip.rect.top > 62 ? {bottom:window.innerHeight-tip.rect.top+9} : {top:tip.rect.bottom+10}),
       }}>{tip.text}</div>,document.body)}
-    {drag && createPortal(<div className="p-ghost" style={{left:drag.x,top:drag.y,width:82*unit,height:66*unit}}>
-      {drag.tile.from ? <Well code={drag.tile.code} scale={scale}/> : <Key code={drag.tile.code} scale={scale} wide/>}
-    </div>,document.body)}
     {pending && anchor && <FunctionPicker anchor={anchor} count={level.functionSlots.length} unit={unit}
       choose={code => {
         setPending(undefined)
-        if (code) commit(complete(pending,code))
-        show(anchor,true)
+        if (code) {
+          write(pending,code)
+          callButton.current?.focus({preventScroll:true})
+        } else show(anchor,true)
       }}/>}
   </div>
 }

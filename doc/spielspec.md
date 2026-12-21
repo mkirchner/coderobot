@@ -4,7 +4,7 @@
 
 ## 01 · Spielidee und Entscheidungen
 
-Ein Kind zieht Befehlskacheln in die Register seines Programms, startet seinen Roboter und sieht, wie er das Programm Feld für Feld über die Stufen einer dreidimensionalen Blockwelt ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
+Ein Kind tippt auf Befehlskacheln. Der goldene Cursor zeigt, in welches Register der nächste Befehl kommt. Das Kind startet seinen Roboter und sieht, wie er das Programm Feld für Feld über die Stufen einer dreidimensionalen Blockwelt ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
 
 Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein Gehäuse lässt sich unabhängig von der Welt gestalten. In einer späteren Ausbaustufe können Spielende eine Karte malen oder sich eine erzeugen lassen. Der Editor soll die Lösbarkeit vor der Freigabe prüfen.
 
@@ -22,7 +22,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein G
 | R6 ✓ | Lokale Spielstände, Export als Datei, kein Konto. | Funktioniert offline. Gerätewechsel erfolgt von Hand. |
 | R7 ✓ | Eine Stufe hinauf mit „Sprung“. Mit „Vor“ fällt der Roboter gefahrlos auf tiefer gelegene Felder. | Tiefe Absätze können den direkten Rückweg versperren. |
 | R8 ✓ | Isometrische Ansicht mit fester Neigung. Seitliches Ziehen dreht die Welt, der Kompass unten rechts stellt die Standardansicht wieder her. | Gleich große Felder erleichtern das Zählen und Planen. |
-| R9 ✓ | Links zieht man die Kacheln von der oberen Befehlsleiste nach unten in die Register. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion `{1}` mit vier Plätzen. |
+| R9 ✓ | Ein Tipp auf eine Kachel schreibt den Befehl ins goldumrandete Register. Der Cursor rückt automatisch weiter. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion `{1}` mit vier Plätzen. |
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
@@ -41,7 +41,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald oder auf der Raumstation. Sein G
 | L · Links | Linksdrehung | Auf dem Feld um 90° gegen den Uhrzeigersinn drehen. |
 | R · Rechts | Rechtsdrehung | Auf dem Feld um 90° im Uhrzeigersinn drehen. |
 | U · Wende | Auf der Stelle wenden | Um 180° drehen. Die Figur blickt danach in die entgegengesetzte Richtung. |
-| `{}` · Funktion | Aufrufen | Beim Ablegen die Funktion wählen. Beim Ausführen die gewählte Funktion durchlaufen und im nächsten Hauptregister fortfahren. |
+| `{}` · Funktion | Aufrufen | Auf `{}` tippen und die Nummer wählen. Beim Ausführen die gewählte Funktion durchlaufen und im nächsten Hauptregister fortfahren. |
 
 **Wende.** Der U-förmige Pfeil steht für einen Grundbefehl. Er belegt ein Register und dauert einen Einzelschritt, auch innerhalb einer Funktion. Norden wird zu Süden, Osten zu Westen und umgekehrt. Position, Höhe, Sammelstand und Kamera bleiben gleich. Die Wende ist auch vor einer Wand oder am Kartenrand möglich. „Schritt“ zeigt die vollständige Wende. „Stop“ hält erst danach an. `LL` und `RR` bleiben zulässig und kosten jeweils zwei Register und zwei Schritte.
 
@@ -66,19 +66,22 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 
 ## 03 · Programmieren und Ausführen
 
-**P01 · Programm zusammenziehen.** Im obersten Kasten des linken Pults liegen die wiederverwendbaren Kacheln für Vor, Sprung, Links, Rechts und Wende in dieser Reihenfolge. Sobald das Level Funktionen anbietet, kommt rechts genau eine Kachel `{}` hinzu. Das Kind zieht sie nach unten. Die Quelle bleibt dabei gefüllt. Im zweiten Kasten stehen standardmäßig zwölf Hauptregister in drei Zeilen zu vier Feldern. Die Ausführung läuft von links nach rechts und dann in der nächsten Zeile weiter. Darunter folgt je ein eigener Kasten pro Funktion, im Standardfall einer mit vier Registern.
+**P01 · Befehle eintippen.** Oben im Pult stehen Vor, Sprung, Links, Rechts und Wende in dieser Reihenfolge. Sobald das Level Funktionen anbietet, kommt rechts genau eine Kachel `{}` hinzu. Darunter liegen standardmäßig zwölf Hauptregister in drei Zeilen zu vier Feldern. Jede Funktion hat einen eigenen Kasten, im Standardfall ist es einer mit vier Registern.
 
-- **Einfügen.** Eine Kachel mit Finger oder Maus auf ein Register ziehen. Eine Vorschau markiert die Einfügestelle und zeigt, welche Karten nach rechts oder in die nächste Zeile rücken. Auf einem belegten Register wird vor der vorhandenen Karte eingefügt. Ein freies Feld hängt die Karte an den belegten Teil an. So bleiben keine Lücken.
-- **Umordnen.** Eine bereits platzierte Karte lässt sich innerhalb des Programms oder zwischen Hauptprogramm und Funktionen verschieben. Die übrigen Karten rücken auf. Das Loslassen außerhalb eines gültigen Ziels bricht ab und bewahrt den bisherigen Stand.
-- **Korrigieren.** Eine angewählte Karte lässt sich ersetzen oder löschen. Auch bei voller Reihe kann man noch umordnen und ersetzen. Ein zusätzlicher Befehl wird abgewiesen, ohne eine Karte zu verdrängen. Ungültige Ziele zeigen ein Sperrsymbol mit Begründung.
-- **Alternativen.** Antippen einer Kachel und danach des Ziels führt dieselbe Aktion aus. Per Tastatur wählt man mit den Pfeiltasten, bestätigt mit Eingabe und bricht mit Escape ab. Verschieben oder Einfügen zählt als eine Änderung. Rückgängig und Wiederholen umfassen mindestens 50 Änderungen pro Aufgabe. „Alles löschen“ ist rückgängig zu machen.
+- **Schreiben.** Der goldene Cursor umrandet anfangs Hauptregister 01, bei einem gespeicherten Programm das erste freie Hauptregister. Ein Tipp oder Klick auf eine Befehlskachel trägt den Befehl dort ein. Der Cursor geht einen Platz weiter, von links nach rechts und dann in die nächste Zeile. Dreimal „Vor“ ergibt `FFF`.
+- **Platz wählen.** Ein Tipp auf ein Register setzt den Cursor dorthin. Tippt man hinter eine Lücke, springt er zum ersten freien Platz im selben Kasten. Auf einem belegten Platz ersetzt der nächste Befehl die vorhandene Kachel. Alle anderen Kacheln bleiben an ihrem Platz.
+- **Am Ende.** Nach dem letzten Platz wechselt die goldene Markierung auf den Zähler des vollen Kastens. Ein weiterer Befehl fordert zur Platzwahl auf. Der Cursor wechselt nur auf Wunsch in einen anderen Kasten.
+- **Löschen.** „Kachel löschen“ entfernt die markierte Kachel, am Ende der Folge die letzte. Die folgenden Kacheln rücken auf. Die Rücktaste löscht den Befehl vor dem Cursor. „Alles löschen“ leert alle Kästen.
+- **Tastatur.** Mit den Pfeiltasten wandert der Fokus. Eingabe oder Leertaste aktiviert den fokussierten Befehl oder setzt den Cursor ins gewählte Register.
+- **Einfügen und Verschieben.** Umschalt beim Klicken oder Bestätigen mit Eingabe gedrückt halten. Auf einer Befehlskachel fügt man so vor dem Cursor ein, sofern Platz ist. Auf einem Register verschiebt man die markierte Kachel dorthin. Dabei gelten die Platzgrenzen und die Regeln für Funktionsaufrufe.
+- **Rückgängig.** Ein Wechsel des Cursors allein ändert den Entwurf nicht. Rückgängig und Wiederholen stellen Programm und Cursor für mindestens 50 Änderungen pro Aufgabe wieder her. Auch Verschieben und „Alles löschen“ zählen jeweils als eine Änderung.
 
-**P02 · Funktionen.** Die Leiste und die von dort gezogene Kachel zeigen immer `{}` ohne Nummer. Die Funktionskästen und die Aufrufe im Hauptprogramm tragen dagegen die Kennungen `{1}`, `{2}` und `{3}`. Die erste Funktion heißt auch dann `{1}`, wenn sie die einzige ist.
+**P02 · Funktionen.** Die Leiste zeigt immer `{}` ohne Nummer. Die Funktionskästen und die Aufrufe im Hauptprogramm tragen die Kennungen `{1}`, `{2}` und `{3}`. Die erste Funktion heißt auch dann `{1}`, wenn sie die einzige ist.
 
-1. **Ablegen.** Erst beim Ablegen von `{}` auf einem gültigen Hauptregister öffnet sich am markierten Ziel ein kleines Popup. Es zeigt ausschließlich die nummerierten Kacheln, ohne sichtbaren Titel und ohne Schließkreuz. „Funktion wählen“ ist sein zugänglicher Name für Screenreader. Es bleibt vollständig sichtbar und verdeckt das Ziel nicht. Es bietet genau die eingerichteten Funktionen in numerischer Reihenfolge an, auch bei nur einer Funktion. Für ein ungültiges Ziel öffnet sich keine Auswahl.
-2. **Auswählen.** Antippen, Anklicken oder Pfeiltasten und Eingabe bestätigen die Nummer. Erst jetzt wird die nummerierte Kachel eingefügt oder die zuvor zum Ersetzen gewählte Karte ausgetauscht. Die Belegung wird aktualisiert. Der Fokus kehrt zur Kachel zurück. Ablegen und Auswahl bilden gemeinsam eine rückgängig zu machende Änderung.
-3. **Abbrechen.** Ein Tipp oder Klick außerhalb des Popups oder Escape schließt es. Das Spiel fängt die auslösende Eingabe vollständig ab, auch wenn sie auf „Start“, einem Register oder der Welt landet. Der Fokus kehrt zur Einfügestelle zurück. Programm, Belegung, Rückgängig-Verlauf und ein angehaltener Lauf bleiben unverändert. Solange die Auswahl offen ist, nimmt nur sie Eingaben entgegen.
-4. **Verschieben.** Ein bereits zugewiesener Aufruf behält beim Umordnen seine Nummer. Wer die Nummer ändern möchte, ersetzt den Aufruf durch `{}` und wählt neu. Im gespeicherten Programm stehen ausschließlich zugewiesene Aufrufe.
+1. **Öffnen.** Steht der Cursor auf einem gültigen Hauptregister, öffnet ein Tipp auf `{}` dort ein kleines Popup. Es zeigt ausschließlich die nummerierten Kacheln, ohne sichtbaren Titel und ohne Schließkreuz. „Funktion wählen“ ist sein zugänglicher Name für Screenreader. Es bleibt vollständig sichtbar und verdeckt das Ziel nicht. Es bietet genau die eingerichteten Funktionen in numerischer Reihenfolge an, auch bei nur einer Funktion.
+2. **Auswählen.** Antippen, Anklicken oder Pfeiltasten und Eingabe bestätigen die Nummer. Erst jetzt schreibt das Pult den Aufruf, aktualisiert den Zähler und bewegt den Cursor weiter. Der Fokus kehrt zu `{}` zurück. Die gesamte Eingabe zählt als eine Änderung.
+3. **Abbrechen.** Ein Tipp oder Klick außerhalb des Popups oder Escape schließt es. Das Spiel fängt die auslösende Eingabe vollständig ab, auch wenn sie auf „Start“, einem Register oder der Welt landet. Der Fokus kehrt zum gewählten Register zurück. Cursor, Programm, Belegung, Rückgängig-Verlauf und ein angehaltener Lauf bleiben unverändert. Solange die Auswahl offen ist, nimmt nur sie Eingaben entgegen.
+4. **Ändern.** Für eine andere Nummer den Aufruf antippen, dann auf `{}` tippen und neu wählen. Beim Verschieben behält ein Aufruf seine Nummer. Im gespeicherten Programm stehen ausschließlich zugewiesene Aufrufe.
 
 A, B und C sind die Kurzschreibweise für `{1}`, `{2}` und `{3}` in dieser Spezifikation und in Prüfberichten. Das Beispiel `AAA` erscheint im Spiel als drei aufeinanderfolgende `{1}`-Kacheln.
 
@@ -94,7 +97,7 @@ Leere, unbenutzte Funktionen sind erlaubt. Aufrufe leerer Funktionen und belegte
 | Anzahl der Funktionen | 1 | 0 bis 3 Funktionen, A bis C |
 | Länge je Funktion | 4 | 1 bis 8 Register, je Funktion separat einstellbar |
 
-Freie Register sind nicht zwischen den Bereichen übertragbar. Die Oberfläche zeigt die Belegung jedes Bereichs getrennt. Die Zähler ändern sich erst nach erfolgreichem Ablegen, bei `{}` erst nach der Funktionswahl.
+Freie Register sind nicht zwischen den Bereichen übertragbar. Die Oberfläche zeigt die Belegung jedes Bereichs getrennt. Der Zähler zeigt die belegten Plätze. Beim Ersetzen bleibt er gleich. Bei `{}` zählt ein neuer Aufruf erst nach der Funktionswahl.
 
 Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Jede Funktionsdefinition zählt einmal. Die Summe beschreibt den Platzbedarf des gesamten Entwurfs, auch bei frühem Erfolg. In 0.12 gilt kein zusätzliches Gesamtbudget. Die maximale Zahl ausgeführter Einzelbefehle ist die Länge des Hauptprogramms multipliziert mit der größten Funktionslänge, ohne Funktionen einfach die Länge des Hauptprogramms. Der Standard erlaubt bis zu 48 Einzelbefehle. Ein Aufruf selbst erzeugt keinen weiteren Bewegungsschritt.
 
@@ -152,32 +155,38 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 2. **In der Mitte** teilen sich Hauptregister und sämtliche Funktionskästen einen vertikalen Scrollbereich. Die Reihenfolge ist Hauptprogramm, `{1}`, `{2}`, `{3}`, soweit eingerichtet. Sobald der Inhalt die verfügbare Höhe übersteigt, lässt er sich per Mausrad, Wischen oder Tastatur durchlaufen. Die anderen Bereiche und die Spielwelt bleiben an ihrem Platz.
 3. **Direkt am unteren Bildschirmrand** bleibt die Leiste aus P04 stehen. Es gibt keinen freien Streifen darunter. Auf Geräten mit Systemgesten reicht der Leistenhintergrund bis zum Rand. Die vier aktiven Flächen bleiben im sicheren Bildschirmbereich.
 
-![Treppenlicht mit fünf Grundbefehlen und einer gemeinsamen Aufrufkachel. Die unnummerierte Kachel wird auf Register 03 gezogen.](bilder/programm.png)
+![Spielansicht mit dem goldenen Cursor am aktuellen Register.](bilder/spiel-cursor.png)
 
-**Feste Leisten und verschiebbare Kacheln.** Befehlsleiste und Steuerleiste haben denselben warmen dunkelbraunen Hintergrund und dieselbe goldene Einfassung mit abgesetzten Ecken. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
+*Der [frühere Entwurf](bilder/programm.png) mit gezogener Kachel ist überholt. Die älteren Detailbilder unten veranschaulichen nur noch den Aufbau von Scrollbereich und Funktionswahl.*
 
-- Oben tragen alle Befehle dasselbe Creme und dieselbe dunkle Symbolfarbe wie „Reset“. Die erhabenen Kacheln haben eine markante Unterkante mit drei Griffpunkten.
+**Feste Leisten und Register.** Befehlsleiste und Steuerleiste haben denselben warmen dunkelbraunen Hintergrund und dieselbe goldene Einfassung mit abgesetzten Ecken. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
+
+- Oben tragen alle Befehle dasselbe Creme und dieselbe dunkle Symbolfarbe wie „Reset“. Lichtkante und dunkler Absatz heben die Tasten vom Hintergrund ab.
 - Vorwärts-, Links-, Rechts- und U-Pfeil haben gleich breite Schäfte und ausgefüllte, direkt angesetzte Spitzen. Der U-Pfeil beginnt unten links, führt im Bogen über die Mitte und zeigt rechts nach unten. Der offene Bogen unterscheidet ihn vom Kreispfeil für „Reset“ in der unteren Leiste.
-- Im Hauptprogramm und in allen Funktionen sind die abgelegten Kacheln einheitlich lavendelfarben. Sie sitzen flach im Register. Die fünf Grundbefehle behalten ihr Symbol. Bei `{}` kommt die gewählte Nummer hinzu.
-- Die vier Tasten der Steuerleiste behalten die Farben und Symbole aus P04. Sie sind fest eingebaut und lassen sich nicht in die Register ziehen.
+- Im Hauptprogramm und in allen Funktionen sind die eingetragenen Kacheln einheitlich lavendelfarben. Sie sitzen flach im Register. Die fünf Grundbefehle behalten ihr Symbol. Bei `{}` kommt die gewählte Nummer hinzu.
+- Die vier Tasten der Steuerleiste behalten die Farben und Symbole aus P04.
 
-**Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind keine Ablageziele. Ohne Funktionen entfallen Funktionskästen und Aufrufkacheln. Bei mehreren Funktionen hat jeder Kasten einen eigenen Zähler und die passende Nummer aus P02.
+**Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind nicht anwählbar. Ohne Funktionen entfallen Funktionskästen und Aufrufkacheln. Bei mehreren Funktionen hat jeder Kasten einen eigenen Zähler und die passende Nummer aus P02.
 
-**Scrollen mit zwei Funktionen.** Links steht der Scrollbereich am Anfang, rechts am Ende. Die obere und die untere Leiste bleiben an derselben Stelle. Auch ein vollständig gefüllter Funktionskasten bleibt durch den schmalen Rahmen, die flachen Kacheln und die Funktionsnummer von der Befehlsleiste unterscheidbar. Beim Ziehen einer Kachel an den oberen oder unteren Rand der Registerliste scrollt diese automatisch, bis das Ziel erreichbar ist. Die gezogene Kachel bleibt am Zeiger. Bei Tastaturbedienung und beim Ausführen scrollt die Liste so weit, dass das fokussierte oder aktive Register sichtbar ist. Keine feste Leiste verdeckt das Register.
+**Scrollen mit zwei Funktionen.** Links steht der Scrollbereich am Anfang, rechts am Ende. Die obere und die untere Leiste bleiben an derselben Stelle. Auch ein vollständig gefüllter Funktionskasten bleibt durch den schmalen Rahmen, die flachen Kacheln und die Funktionsnummer von der Befehlsleiste unterscheidbar. Die Liste scrollt bei Bedarf zum Cursor, zum Tastaturfokus oder beim Ausführen zum aktiven Befehl. Keine feste Leiste verdeckt das Register.
 
 ![Dasselbe Pult mit zwei Funktionen vor und nach dem Scrollen. Nur die Register zwischen den beiden Leisten haben sich verschoben.](bilder/register-scroll.png)
 
-**Beispiel „Treppenlicht“.** Zwei Aufrufe liegen bereits im Hauptprogramm. Das Kind zieht die cremefarbene Kachel `{}` auf Register 03 und wählt `{1}`. Erst dann erscheint die dritte lavendelfarbene `{1}` und der Zähler wechselt von 2/12 auf 3/12. Die Quelle und die vier Register der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
+**Beispiel „Treppenlicht“.** Zwei Aufrufe liegen bereits im Hauptprogramm. Der Cursor steht auf Register 03. Das Kind tippt auf `{}` und wählt `{1}`. Erst dann erscheint die dritte lavendelfarbene `{1}` und der Zähler wechselt von 2/12 auf 3/12. Die Quelle und die vier Register der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
 
-**Funktionswahl bei zwei Funktionen.** Links sieht man das Popup nach dem Loslassen über Register 03. Der goldene Rahmen markiert den Fokus auf `{2}`. Rechts ist die Auswahl bestätigt. Die obere Leiste bleibt in beiden Fällen gleich.
+**Funktionswahl bei zwei Funktionen.** Links sieht man das Popup nach dem Tipp auf `{}` am Register 03. Der goldene Rahmen markiert den Fokus auf `{2}`. Rechts ist die Auswahl bestätigt. Die obere Leiste bleibt in beiden Fällen gleich.
 
 ![Links die Auswahl zwischen Funktion 1 und 2 am dritten Register. Rechts steht dort der gewählte Aufruf von Funktion 2.](bilder/funktionswahl.png)
 
-**U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Nach einem Erfolg kann man das Level wiederholen oder weiterspielen. Nach dem letzten Level geht es zur Levelauswahl.
+**U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Der goldene Cursor kennzeichnet den Platz für die Eingabe. Während der Ausführung übernimmt ein mintgrüner Pfeil die Markierung des laufenden Befehls. Bei einem Fehler wird die Markierung rot.
 
-**U04 · Hilfe.** Unter den Befehlskacheln stehen keine Beschriftungen. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name als Tooltip, etwa „Sprung“, „Wende um 180°“ oder „Funktion aufrufen“. Bei einem zugewiesenen Aufruf nennt der Tooltip die Nummer, etwa „Funktion 1 aufrufen“. Beim Ziehen, Verlassen oder Drücken von Escape verschwindet er. Das gilt auch für die vier Steuertasten. Die Symbolnamen bleiben für Screenreader verfügbar.
+**Erfolgsbildschirm.** Nach der Landung auf dem aktiven Portal öffnet sich die Tafel „Geschafft!“ im Pixelstil. Sie zeigt Levelnummer, Name und die Zahl der tatsächlich ausgeführten Grundbefehle. „Weiter“ öffnet das nächste Level, „Noch einmal“ setzt den Versuch mit demselben Programm zurück. „Levelauswahl“ führt zur Übersicht und ist im letzten Level die Hauptaktion. Mit Escape oder dem Kreuz lässt sich die Tafel schließen. Der Roboter bleibt am Ziel.
 
-Das Fragezeichen oben rechts öffnet eine Legende mit Symbol, Name und Wirkung aller verfügbaren Befehle und Steuertasten. So sind alle Erklärungen auf Touchgeräten ohne Hover zugänglich. Die Hilfe erklärt die Funktionswahl nach dem Ablegen und zeigt, wie man die Welt dreht und die Ansicht über den Kompass zurücksetzt. Beim Schließen bleiben Programmentwurf und Scrollposition erhalten.
+![Erfolgstafel mit Roboterkopf, Schriftzug „Geschafft!“ und Schrittzahl.](bilder/erfolg.png)
+
+**U04 · Hilfe.** Unter den Befehlskacheln stehen keine Beschriftungen. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name als Tooltip, etwa „Sprung“, „Wende um 180°“ oder „Funktion aufrufen“. Bei einem zugewiesenen Aufruf nennt der Tooltip die Nummer, etwa „Funktion 1 aufrufen“. Beim Verlassen oder Drücken von Escape verschwindet er. Das gilt auch für die vier Steuertasten. Die Symbolnamen bleiben für Screenreader verfügbar.
+
+Das Fragezeichen oben rechts öffnet eine Legende mit Symbol, Name und Wirkung aller verfügbaren Befehle und Steuertasten. So sind alle Erklärungen auf Touchgeräten ohne Hover zugänglich. Die Hilfe erklärt Cursor, Korrekturen und Funktionswahl. Sie zeigt, wie man die Welt dreht und die Ansicht über den Kompass zurücksetzt. Beim Schließen bleiben Programmentwurf und Scrollposition erhalten.
 
 Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter Tipp demonstriert den nächsten Grundbefehl einer geprüften Lösung ab Start in einer getrennten Vorschau. Die Vorschau überschreibt keinen Entwurf. Keine automatische Musterlösung nach einem Fehlversuch.
 
@@ -187,7 +196,7 @@ Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter 
 
 Ein kleiner Kompass unten rechts im Spielfeld zeigt Norden an. Antippen oder Anklicken stellt die Standardansicht aus W07 wieder her. Dabei bleiben Programm und Spielfortschritt erhalten. Der Kompass ist das einzige sichtbare Bedienelement zur Ausrichtung der Kamera. Die Drehpfeile der Befehlsleiste steuern ausschließlich den Roboter. Per Tastatur drehen Q und E außerhalb von Texteingaben die Ansicht um jeweils 90°. Der fokussierte Kompass reagiert auf Eingabe und Leertaste.
 
-Der Ort, an dem die Geste beginnt, bestimmt ihre Wirkung. Wer eine Kachel über das Spielfeld zieht, dreht die Welt nicht. Wer auf der Welt zu ziehen beginnt, verschiebt keine Kacheln. Ein kurzer Hinweis bei der ersten Nutzung erklärt „Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.“
+Nur eine auf der Welt begonnene Geste dreht die Kamera. Wischen in der Registerliste dient dem Scrollen. Ein kurzer Hinweis bei der ersten Nutzung erklärt „Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.“
 
 Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Start“ sie dort fort. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
 
@@ -243,6 +252,8 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestellt. Quadratische Oberseiten verwenden 32 × 32 Bildpunkte als Grundmaß für Pixeltexturen. Jede Höhenstufe ist im Modell etwa eine halbe Feldbreite hoch. Unterschiedlich helle Seitenflächen und klare Kanten machen Höhenwechsel erkennbar. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
 
+**Ausrichtung des Portals.** Der Torbogen steht quer zum Weg. Auf einem Ost-West-Weg stehen die Pfosten nördlich und südlich der Feldmitte, auf einem Nord-Süd-Weg westlich und östlich. Als Zugang zählt jedes begehbare Nachbarfeld, von dem der Roboter mit F oder S ins Portal gelangt. Die Achse mit mehr Zugängen bestimmt die Wegrichtung. Bei Gleichstand entscheidet die längere gerade Strecke auf Portalhöhe, danach die Nord-Süd-Achse. Das Tor bleibt beim Drehen der Kamera und beim Aktivieren fest auf dem Feld ausgerichtet. Die Figur kann das Portal weiterhin aus jeder nach S03 zulässigen Richtung betreten.
+
 **W08 · Hintergrund und Sockel.** Ein dunkler, leicht verpixelter Hintergrund in Blau- und Violetttönen erinnert mit feinen, unbewegten Rasterzeilen und sanft abgedunkelten Rändern an einen Röhrenmonitor. Der Effekt bleibt im Hintergrund. Schrift, Kacheln und Spielfeld behalten klare Konturen. Das Bild flackert nicht. Im Zauberwald bilden ein Sternenhimmel und gestaffelte Waldsilhouetten die Kulisse.
 
 Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 Feldbreiten dick. Die schlankere Basis ist rein dekorativ. Abstände zwischen begehbaren Höhenstufen, Sprungregeln und Kollisionsgrenzen bleiben unverändert.
@@ -271,7 +282,7 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 
 | Ort | Fläche | Symbol | Form |
 |---|---|---|---|
-| Befehlskacheln oben | Creme `#FFEDCB` wie „Reset“ | Dunkelviolett `#302843` | Erhaben mit drei Griffpunkten |
+| Befehlskacheln oben | Creme `#FFEDCB` wie „Reset“ | Dunkelviolett `#302843` | Erhaben mit drei Punkten am unteren Rand |
 | Belegte Register | Lavendel `#BDA9EF` | Indigo `#2F254D` | Flach mit schmaler Fassung |
 | Hintergrund beider festen Leisten | Warmes Dunkelbraun `#5F4756` | Goldene Kante `#DFA96E` | Breiter Rahmen mit abgesetzten Ecken |
 
@@ -477,11 +488,11 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A22 | `>G`, Höhen 1, 1 oder 1, 0 | S stoppt ohne Ortswechsel. F löst. |
 | A23 | `>#G`, Höhen 0, 0, 1 | S kann die Wand auch dann nicht überspringen, wenn das Portal eine Stufe höher liegt. |
 | A24 | `*>G`, Höhen 0, 2, 0 | Kristall und Portal sind jeweils vom Start erreichbar. Nach dem Fall zum Kristall gibt es keinen Rückweg. Der Prüfer findet keine gemeinsame Lösung. |
-| A25 | Bei einer Funktion und zwei Aufrufen `{}` auf Register 03 ziehen | Beim Loslassen erscheint die Auswahl mit `{1}`. Erst nach Bestätigung steigt der Zähler von 2/12 auf 3/12. Quelle und Definition bleiben gleich. |
-| A26 | Einen 13. Hauptbefehl oder eine fünfte Funktionskarte hinzufügen | Die betroffene Reihe bleibt unverändert. Freie Plätze im anderen Bereich ändern daran nichts. |
-| A27 | `{}` auf ein Funktionsregister ziehen, außerhalb loslassen oder in ein volles Hauptprogramm einfügen | Kein Popup und keine Änderung am Programm. |
+| A25 | Bei zwei Aufrufen und Cursor auf Hauptregister 03 auf `{}` tippen | Die Auswahl zeigt nur `{1}`. Erst nach Bestätigung steigt der Zähler von 2/12 auf 3/12 und der Cursor geht auf 04. Die Definition bleibt gleich. |
+| A26 | Nach dem letzten Haupt- oder Funktionsregister erneut „Vor“ antippen | Der goldene Zähler markiert das Ende. Das Programm bleibt unverändert. Nach Wahl eines belegten Registers ist Ersetzen möglich. |
+| A27 | Bei Cursor in einer Funktion oder am Ende des vollen Hauptprogramms auf `{}` tippen | Kein Popup und keine Änderung am Programm. |
 | A28 | Auf Treppenlicht mit A = LS und Hauptprogramm AF drei Einzelschritte ausführen | Nach L und S kehrt die Markierung zum zweiten Hauptregister zurück. Dort folgt F. |
-| A29 | Einen Grundbefehl von Hauptregister 05 nach 02 verschieben und rückgängig machen | Die bisherige Reihenfolge wird durch einmaliges Rückgängig vollständig wiederhergestellt. |
+| A29 | Im Hauptprogramm `FLF` auf 02 tippen, dann „Rechts“ wählen und rückgängig machen | `FRF` mit Cursor auf 03, danach wieder `FLF` mit Cursor auf 02. Der Zähler bleibt bei 3/12. |
 | A30 | Sechs Hauptregister und `[]` | Sechs verfügbare Plätze, keine Funktionsbereiche oder Aufrufkacheln. |
 | A31 | Acht Hauptregister und `[3, 5]` | Ein vierter Befehl passt in B, nicht in A. Nach Export und Import bleiben alle drei Grenzen erhalten. |
 | A32 | Auf `>..G` mit Höhen 0, 0, 1, 1 und `[1, 1]` die zwei Programme aus V03 vergleichen | Beide führen FSF aus. Allein durch das Vertauschen der Namen entsteht keine zweite Lösung. |
@@ -490,19 +501,19 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A35 | Standardpult in Quer- und Hochformat ansehen | Oben liegen die Befehle, darunter die zwölf Hauptregister und der Viererkasten. Eigene Rahmen trennen die Gruppen. Keine sichtbaren Bereichsüberschriften oder Trennlinien. |
 | A36 | Nacheinander eine, zwei und drei Funktionen konfigurieren | Oben bleibt genau eine Kachel `{}`. Nur die Zahl der nummerierten Funktionskästen und der Optionen im Popup ändert sich. |
 | A37 | Auf der Welt nach links oder rechts ziehen, dann den Kompass unten rechts antippen | Die Ansicht dreht sich horizontal und kehrt zur Startausrichtung zurück. Roboter, Programm und Sammelstand bleiben unverändert. |
-| A38 | Eine Kachel über das Spielfeld ziehen und dort loslassen | Die Kamera bleibt stehen. Der ungültige Ablageversuch verändert kein Register. |
+| A38 | Eine Wischbewegung auf einer Befehlskachel beginnen und auf dem Spielfeld beenden | Keine schwebende Kachel. Kamera, Cursor und Programm bleiben unverändert. |
 | A39 | Befehle und Steuertasten mit Maus und Tastatur ansteuern, danach „?“ auf einem Touchgerät öffnen | Keine dauerhaften Textzeilen unter den Symbolen. Tooltip und Legende nennen dieselben Funktionen. |
 | A40 | Die vier Tasten in Quer- und Hochformat vergleichen | Gleiche Abmessungen, unveränderte Reihenfolge, am unteren Bildschirmrand. „Start“ ist grün, „Stop“ zeigt ein Quadrat auf Rot. |
 | A41 | Mit zwei oder drei Funktionen von ganz oben zur letzten Funktion scrollen | Nur der mittlere Bereich verschiebt sich. Befehle, Steuertasten und Spielwelt bleiben fest. Alle Register lassen sich vollständig anzeigen. |
-| A42 | Einen Befehl von ganz oben bis in das letzte Register der untersten Funktion ziehen | Beim Erreichen des Scrollrands bewegt sich die Registerliste. Beim Loslassen landet die Kachel im gültigen Ziel. |
+| A42 | Zur letzten Funktion scrollen, ihren ersten Platz antippen und viermal „Vor“ wählen | Bei vier Registern ergibt das `FFFF` und einen goldenen Zähler 4/4. Die Befehlsleiste bleibt erreichbar. Das Hauptprogramm bleibt unverändert. |
 | A43 | Treppenlicht innerhalb der ersten Funktion mit „Stop“ anhalten, „Schritt“, „Start“ und dann „Reset“ betätigen | Ein Befehl im Einzelschritt, danach Fortsetzung an der richtigen Stelle. „Reset“ stellt die Ausgangslage wieder her und bewahrt alle Kacheln. |
-| A44 | Alle sechs Kacheln von oben ablegen, für `{}` die Funktion `{1}` wählen | Alle Quellen sind cremefarben wie „Reset“. Alle belegten Register sind lavendelfarben. Nur der Aufruf erhält eine Nummer. |
-| A45 | Einen vollen Funktionskasten direkt unter die Befehlsleiste scrollen und in Graustufen prüfen | Die erhabenen Quellkacheln mit Griffpunkten, die flachen Register und der gemeinsame Rahmen der Steuerung bleiben erkennbar. |
+| A44 | Alle sechs Kacheln oben nacheinander antippen, für `{}` die Funktion `{1}` wählen | Alle Quellen sind cremefarben wie „Reset“. Alle belegten Register sind lavendelfarben. Nur der Aufruf erhält eine Nummer. |
+| A45 | Einen vollen Funktionskasten direkt unter die Befehlsleiste scrollen und in Graustufen prüfen | Die erhabenen Tasten mit drei Punkten, die flachen Register und der gemeinsame Rahmen der Steuerung bleiben erkennbar. |
 | A46 | U an einer Kante aus jeder Blickrichtung im Einzelschritt ausführen | Nach einem Schritt blickt der Roboter genau entgegengesetzt. Feld, Höhe, Kristalle und Kamera bleiben gleich. Ein zweites U stellt die Ausgangsrichtung wieder her. |
 | A47 | `<G` mit einem Hauptregister, `[2]` und A = UF, Hauptprogramm A | Nach Schritt eins blickt der Roboter nach Osten, nach Schritt zwei steht er im Portal. Die Lösung kostet drei Register. |
-| A48 | `{}` per Tastatur vor einer belegten Karte einfügen und `{2}` wählen | Erst beim Bestätigen rückt die Karte nach rechts. Einmal Rückgängig stellt die alte Reihenfolge wieder her. |
+| A48 | Bei zwei Funktionen ein belegtes Hauptregister markieren. Mit Umschalt+Eingabe auf `{}` einen Aufruf einfügen und `{2}` wählen | Erst beim Bestätigen rückt die Karte nach rechts. Einmal Rückgängig stellt die alte Reihenfolge wieder her. |
 | A49 | Beim Ersetzen einer Kachel die Funktionswahl mit Escape oder einem Tipp auf „Start“ außerhalb abbrechen | Nur die nummerierten Optionen sind sichtbar. Das Popup schließt. Kein Programmstart. Belegung, Reihenfolge, Laufzustand und Rückgängig-Verlauf bleiben erhalten. |
-| A50 | Eine vorhandene `{2}` innerhalb des Hauptprogramms verschieben | Die Nummer bleibt erhalten. Es öffnet sich kein Popup. |
+| A50 | Bei zwei Funktionen eine vorhandene `{2}` markieren und mit Umschalt+Klick auf ein anderes Hauptregister verschieben | Die Nummer bleibt erhalten. Es öffnet sich kein Popup. |
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
 | A52 | Erster Besuch, dann Level 16 antippen | Zunächst ist 01 gewählt. Die Vorschau wechselt auf Treppenlicht mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
 | A53 | Gelöstes Level wählen, ein anderes öffnen und zum ersten zurückkehren | Lösungsmarkierung und Entwurf bleiben erhalten. Jede Nummer zählt höchstens einmal. |
@@ -512,6 +523,9 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A57 | Startbildschirm, Einstellungen und Spiel bei 360 CSS-Pixel Breite bedienen | Keine horizontale Seitennavigation nötig. Alle Ziele sind mindestens 44 × 44 CSS-Pixel groß. Die Levelauswahl und die Einstellungsgruppen sind vollständig erreichbar. |
 | A58 | Treppenlicht mit `AAA` und `A = LSRF` in allen drei Tempostufen ausführen | Ausgehend von den Zeitwerten aus P04 dauern die zwölf Grundbefehle ohne Verzögerungen 12, 6 und 3 Sekunden. Registerfolge, Sammelstand und Ziel sind gleich. |
 | A59 | Einstellungen beim ersten Besuch und nach dem Wechsel beider Skins prüfen | Es gibt genau vier Gruppen. Die Vorschau zeigt denselben Roboter. Das Tempo bietet ausschließlich „Langsam“, „Mittel“ und „Schnell“. „Mittel“ ist vorausgewählt. |
+| A60 | Leeres Hauptprogramm öffnen, dreimal „Vor“ und dann Hauptregister 09 antippen | Goldener Rand zuerst auf 01, nach jedem Tipp ein Feld weiter bis 04. Auch nach Wahl von 09 bleibt er auf 04. Das Programm lautet `FFF`. |
+| A61 | Treppenlicht und Steilkante in Vorschau und Spiel ansehen, Kamera drehen und Portal aktivieren | Der Torbogen steht in Treppenlicht quer zum Weg von Osten, in Steilkante quer zum Weg von Süden. Die Ausrichtung auf der Karte bleibt in allen vier Ansichten gleich. |
+| A62 | Level 01 mit `FFFL` und Level 16 mit `AAA`, A = `LSRF` lösen, auch bei 360 CSS-Pixeln Breite | „Geschafft!“ erscheint in Pixelschrift mit drei bzw. zwölf Schritten. Die Haupttaste zeigt „Weiter“ bzw. „Levelauswahl“. „Noch einmal“ erhält das Programm. |
 
 **Erster spielbarer Stand.** Alle 16 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 

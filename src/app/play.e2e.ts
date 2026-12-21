@@ -1,10 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-async function fill(page: Page, row: number, names: string[]) {
-  for (const [i, name] of names.entries()) {
+const success = (page: Page) => page.getByRole('dialog', { name: 'Geschafft!' })
+async function fill(page: Page, names: string[]) {
+  for (const name of names) {
     await button(page, name).click()
-    await page.locator('[data-slot="' + row + ':' + i + '"]').click()
     if (name === 'Funktion aufrufen') await button(page, 'Funktion 1').click()
   }
 }
@@ -12,9 +12,11 @@ async function fill(page: Page, row: number, names: string[]) {
 test('Erster Erfolg zählt sofort und bleibt nach Neuladen erhalten', async ({ page }) => {
   await page.goto('/')
   await button(page, 'Losspielen').click()
-  await fill(page, 0, ['Vor', 'Vor', 'Vor', 'Links'])
+  await fill(page, ['Vor', 'Vor', 'Vor', 'Links'])
   await button(page, 'Start').click()
-  await expect(page.getByRole('dialog')).toContainText('Geschafft!')
+  await expect(success(page)).toContainText('In 3 Schritten am Ziel.')
+  await expect(success(page).getByRole('heading', { name: 'Geschafft!' })).toBeVisible()
+  await expect(button(page, 'Weiter')).toBeFocused()
   await button(page, 'Levelauswahl').click()
   await page.reload()
   await expect(button(page, 'Level 01, Geradeaus, gelöst')).toBeVisible()
@@ -31,15 +33,19 @@ test('Treppenlicht mit drei Aufrufen, Stop, Schritt, Fortsetzen und Reset', asyn
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: /Level 16,/ }).click()
   await button(page, 'Losspielen').click()
-  await fill(page, 1, ['Links', 'Sprung', 'Rechts', 'Vor'])
-  await fill(page, 0, Array(3).fill('Funktion aufrufen'))
+  await button(page, 'Funktion 1 01, leer').click()
+  await fill(page, ['Links', 'Sprung', 'Rechts', 'Vor'])
+  await button(page, 'Hauptprogramm 01, leer').click()
+  await fill(page, Array(3).fill('Funktion aufrufen'))
   await button(page, 'Start').click()
   await button(page, 'Stop').click()
   await expect(button(page, 'Schritt')).toBeEnabled()
   await button(page, 'Schritt').click()
   await expect(button(page, 'Start')).toBeEnabled()
   await button(page, 'Start').click()
-  await expect(page.getByRole('dialog')).toContainText('Geschafft!')
+  await expect(success(page)).toContainText('In 12 Schritten am Ziel.')
+  await expect(button(page, 'Weiter')).toHaveCount(0)
+  await expect(button(page, 'Levelauswahl')).toBeFocused()
   await button(page, 'Noch einmal').click()
   await button(page, 'Reset').click()
   await expect(page.getByRole('status', {name:'0 von 2 Kristallen'})).toBeVisible()
@@ -47,4 +53,27 @@ test('Treppenlicht mit drei Aufrufen, Stop, Schritt, Fortsetzen und Reset', asyn
   await button(page, 'Einstellungen').click()
   await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', 'false')
   await expect(button(page, 'Schnell')).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('Fehler auf dem Handy verbessern, Erfolg schließen und weiterspielen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('/')
+  await button(page, 'Losspielen').click()
+  await fill(page, ['Sprung', 'Vor', 'Vor'])
+  await button(page, 'Start').click()
+  await button(page, 'Prüfe Schritt 1.').click()
+  const wrong = button(page, 'Hauptprogramm 01, Sprung')
+  await expect(wrong).toBeFocused()
+  await expect(wrong).toHaveAttribute('aria-pressed', 'true')
+  await button(page, 'Vor').click()
+  await button(page, 'Start').click()
+  await expect(success(page)).toBeVisible()
+  await expect(button(page, 'Levelauswahl')).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Escape')
+  await expect(success(page)).toHaveCount(0)
+  await expect(button(page, 'Start')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(button(page, 'Weiter')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(button(page, '02 Erster Kristall')).toBeVisible()
 })

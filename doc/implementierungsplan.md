@@ -38,16 +38,16 @@
 
 ## M2 · Erste spielbare Fassung
 
-- Treppenlicht aus der Levelauswahl öffnen. Three.js zeichnet die isometrische Blockwelt mit Zauberwald, silbernem Roboter, zwei Kristallen und Portal. Die Kamera lässt sich horizontal drehen. Kompass, Verdeckung und feste Neigung nach U06 und W07 umsetzen.
-- Das Pult als zugängliche HTML-Bedienelemente neben der Welt aufbauen. Zunächst zwölf Hauptregister und eine Viererfunktion aus der Leveldatei verwenden. Kacheln ziehen oder antippen, einfügen, löschen und umordnen. Beim Ablegen von `{}` die [kompakte Funktionswahl](bilder/funktionswahl.png) öffnen.
-- Start, Schritt, Stop und Reset an denselben Interpreter anbinden. Bewegung und Markierung folgen den Ereignissen aus M1. Die Bildrate darf weder Schritte verschlucken noch zusätzliche Grundbefehle auslösen. Kollision und Erfolg sichtbar erklären.
-- Playwright für den vollständigen Weg vom leeren Pult bis zum Erfolg einrichten. Auf einem Touchgerät prüfen, dass das Ziehen einer Kachel die Welt nie dreht.
+- Treppenlicht aus der Levelauswahl öffnen. Three.js zeichnet die isometrische Blockwelt mit Zauberwald, silbernem Roboter, zwei Kristallen und Portal. Das Portal steht nach W02 quer zum Weg. Seine Ausrichtung auf der Karte bleibt bei horizontaler Kameradrehung gleich. Kompass, Verdeckung und feste Neigung nach U06 und W07 umsetzen.
+- Das Pult als zugängliche HTML-Bedienelemente neben der Welt aufbauen. Zunächst zwölf Hauptregister und eine Viererfunktion aus der Leveldatei verwenden. Den Cursor mit einem goldenen Rand anzeigen. Pro Tipp einen Befehl schreiben und ein Feld weiterrücken. Ersetzen, Löschen, Einfügen und Verschieben nach P01 umsetzen. Bei `{}` die Funktionswahl nach P02 öffnen.
+- Start, Schritt, Stop und Reset an denselben Interpreter anbinden. Bewegung und Markierung folgen den Ereignissen aus M1. Die Bildrate darf weder Schritte verschlucken noch zusätzliche Grundbefehle auslösen. Bei Kollision die Ursache erklären. Bei Erfolg die [Tafel im Pixelstil](bilder/erfolg.png) mit der tatsächlichen Schrittzahl zeigen.
+- Playwright für den vollständigen Weg vom leeren Pult bis zum Erfolg einrichten. Auf einem Touchgerät prüfen, dass Wischen im Pult weder Befehle schreibt noch die Kamera dreht.
 
-**Review im Browser** · Die erste Funktion anlegen und dreimal aufrufen. Nach Schritt fünf anhalten, die Welt drehen, einen Schritt ausführen und fortsetzen. Nach dem Erfolg zurücksetzen, eine falsche Karte einsetzen, die Rückmeldung lesen und die Lösung wiederherstellen. Mit der [Standardansicht](bilder/programm.png) vergleichen.
+**Review im Browser** · Die erste Funktion anlegen und dreimal aufrufen. Nach Schritt fünf anhalten, die Welt drehen, einen Schritt ausführen und fortsetzen. Nach dem Erfolg zurücksetzen, eine falsche Karte einsetzen, die Rückmeldung lesen und die Lösung wiederherstellen. Mit der [Spielansicht mit Cursor](bilder/spiel-cursor.png) vergleichen.
 
 ## M3 · Bedienung, Menüs und Spielstände
 
-- Alle Registerkonfigurationen aus D03, mehrere Funktionen, die [scrollende Mitte](bilder/register-scroll.png), automatisches Scrollen beim Ziehen, Abbrechen ohne Änderung und mindestens 50 Änderungen für Rückgängig und Wiederholen abdecken. Tastatur, Fokus, Hilfe und Touch von 360 CSS-Pixeln an prüfen.
+- Alle Registerkonfigurationen aus D03, mehrere Funktionen, die scrollende Registerliste mit sichtbarem Cursor, Abbruch der Funktionswahl ohne Änderung und mindestens 50 Änderungen für Rückgängig und Wiederholen abdecken. Tastatur, Fokus, Hilfe und Touch von 360 CSS-Pixeln an prüfen.
 - [Levelauswahl](bilder/start.png) mit vier Kapiteln zu je vier frei wählbaren Aufgaben aufbauen. Die im älteren Entwurf gezeigten Modustasten und Zugänge zu Sammlung, Generator und Werkstatt entfallen. Einen Fortschrittszähler, Vorschau, Lösungsstatus, Entwurf je Level und letzte Auswahl führen.
 - Die vier Gruppen der [Einstellungen](bilder/einstellungen.png) umsetzen. Zauberwald und Raumstation mit Silber und Regenbogen kombinieren. Die drei Tempostufen mit einer kontrollierbaren Testuhr prüfen. Ton und Lauf beim Tabwechsel pausieren.
 - IndexedDB mit getrennten Bereichen für Einstellungen, Programme und Fortschritt integrieren. Speicherfehler, Wiederherstellung und Wechsel der Regelfassung testen. Lokale Daten beim Aktualisieren der App schützen.
@@ -109,14 +109,14 @@ Die vier Kapitel mit je vier Aufgaben nach L01 bis L04 mit Kindern erproben. Bei
 
 **Freigabe** · Die Abnahmefälle aus Abschnitt 14, die Kampagnenberichte, die Generatorstichprobe und die manuellen Geräteprüfungen mit Ergebnis und getesteter Version festhalten. Offene Punkte als solche ausweisen.
 
-## Zuordnung der 59 Abnahmefälle
+## Zuordnung der 62 Abnahmefälle
 
 Jede Kennung hat eine federführende Etappe. Frühere Teilprüfungen bleiben als Regressionstests erhalten. Die Tabelle trennt den ersten spielbaren Stand von späteren Vorhaben. Sie enthält keine Testergebnisse.
 
 | Etappe | Fälle aus [Abschnitt 14](spielspec.md#14--abnahmebeispiele-und-review) |
 |---|---|
 | M1 · Regeln | A06, A07, A09, A15, A20–A23, A28, A46, A47 |
-| M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51 |
+| M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51, A60–A62 |
 | M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59 |
 | M4 · Einfacher Prüfer | A04, A10, A24, A33 |
 | Später · Formale Prüfung und Budgets | A01–A03, A05, A08, A32 |

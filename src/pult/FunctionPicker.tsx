@@ -11,6 +11,12 @@ type Props = {
 
 export function FunctionPicker({ anchor, count, unit, choose }: Props) {
   const modal = useRef<HTMLDialogElement>(null)
+  function finish(choice?: (typeof CALLS)[number]) {
+    // Close first so the register and the command button can receive focus.
+    modal.current?.close()
+    choose(choice)
+  }
+
   useLayoutEffect(() => {
     const node = modal.current!
     node.showModal()
@@ -29,17 +35,17 @@ export function FunctionPicker({ anchor, count, unit, choose }: Props) {
 
   return <dialog ref={modal} className="p-picker" aria-label="Funktion wählen"
     style={{ width, height, left, top, gap: 18*u }}
-    onCancel={e => { e.preventDefault(); choose() }}
+    onCancel={e => { e.preventDefault(); finish() }}
     onClick={e => {
       e.stopPropagation()
       if (e.target === e.currentTarget &&
-        (e.clientX < left || e.clientX > left + width || e.clientY < top || e.clientY > top + height)) choose()
+        (e.clientX < left || e.clientX > left + width || e.clientY < top || e.clientY > top + height)) finish()
     }}
     onKeyDown={e => {
       e.stopPropagation()
       if (e.key === 'Escape') {
         e.preventDefault()
-        choose()
+        finish()
       } else if (e.key === 'Tab' || e.key.startsWith('Arrow')) {
         e.preventDefault()
         const buttons = Array.from(e.currentTarget.querySelectorAll('button'))
@@ -51,7 +57,7 @@ export function FunctionPicker({ anchor, count, unit, choose }: Props) {
     <PopupFrame count={count} tip={(center-left)/u} above={above}/>
     {CALLS.slice(0,count).map((code, index) =>
       <button key={code} type="button" className="p-tile" aria-label={`Funktion ${index+1}`}
-        style={{width:98*u,height:80*u}} onClick={() => choose(code)}>
+        style={{width:98*u,height:80*u}} onClick={() => finish(code)}>
         <Well code={code} scale={Math.round(3*u)} />
       </button>)}
   </dialog>

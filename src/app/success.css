@@ -1,0 +1,96 @@
+.victory {
+  width: min(94vw, 580px);
+  max-width: none;
+  max-height: 96dvh;
+  background: transparent;
+  border: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  image-rendering: pixelated;
+  scrollbar-color: #827bb2 #19182e;
+}
+.victory::backdrop { background: #080721b3 }
+.victory-content {
+  position: relative;
+  isolation: isolate;
+  padding: 32px clamp(32px, 8vw, 52px) 50px;
+  border-image: url('/menus/rail.png') 28 fill / 28px;
+}
+.victory-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 21px 21px 24px;
+  background: radial-gradient(ellipse at 50% 20%, #5e4d95, #332e59 44%, #252441 76%);
+  border: 4px solid #17142d;
+  box-shadow: inset 0 4px #746695;
+}
+.victory-art { position: relative; margin-inline: auto; max-width: 420px }
+.victory-art svg { display: block; width: 100% }
+.victory-art img {
+  position: absolute;
+  top: 0;
+  left: 34%;
+  width: 32%;
+}
+.victory h2 { margin: 20px auto; max-width: 440px }
+.victory h2 span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.victory h2 img { display: block; width: 100% }
+.victory p { margin: 0; color: #cdc6ed; font-size: 1.125rem }
+.victory .victory-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  color: #fff4d8;
+  font-size: clamp(1.25rem, 5vw, 1.625rem);
+  margin-bottom: 5px;
+}
+.victory-level img { width: 1.2em }
+.victory-level strong { color: #ffd45a; margin-right: .25em }
+.victory button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-height: 60px;
+  padding: 10px 12px 14px;
+  font-size: 1.15rem;
+  color: #302843;
+  background: transparent;
+  border: none;
+  border-image: url('/menus/cream.png') 17 fill / 17px / 0 0 4px;
+}
+.victory button svg { flex: none }
+.victory button:hover { filter: brightness(1.1) }
+.victory button:active { transform: translateY(3px) }
+.victory-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px }
+.victory-actions button { flex: 1 1 12rem }
+.victory-actions button:first-child {
+  flex-basis: 100%;
+  border-image-source: url('/menus/green.png');
+  min-height: 72px;
+  font-size: 1.5rem;
+}
+.victory .victory-close {
+  position: absolute;
+  top: 34px; right: 34px;
+  width: 46px; min-height: 46px;
+  padding: 0 0 4px;
+  border-image-source: url('/menus/plum.png');
+  color: #fff4d8;
+}
+@media (max-width: 540px), (max-height: 540px) {
+  .victory-content { padding: 30px 36px 40px }
+  .victory-art { max-width: 280px }
+  .victory-art svg { clip-path: inset(0 16%) }
+  .victory h2 { margin-block: 10px; max-width: 352px }
+  .victory-actions { margin-top: 16px; gap: 12px }
+  .victory-actions button { min-height: 48px; font-size: 1.05rem }
+  .victory-actions button:first-child { min-height: 56px; font-size: 1.25rem }
+}
+@media (max-height: 450px) {
+  .victory-art { display: none }
+  .victory h2 { width: min(66%, 264px); margin-block: 6px 12px }
+}

@@ -1,25 +1,30 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Glyph, names, type GlyphCode } from '../pult/Glyph'
 
-interface DialogProps {
+interface ModalProps {
   title: string
-  full?: boolean
   children: ReactNode
   onClose: () => void
 }
 
-export function Dialog({ title, full, children, onClose }: DialogProps) {
+export function Modal({ title, className, children, onClose }: ModalProps & { className: string }) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const element = ref.current!
     element.showModal()
     return () => element.close()
   }, [])
-  return <dialog ref={ref} className={full ? 'game-full' : 'game-dialog'} aria-label={title}
+  return <dialog ref={ref} className={className} aria-label={title}
     onCancel={event => { event.preventDefault(); onClose() }}>
-    {!full && <header><h2>{title}</h2><button className="game-action" aria-label="Schließen" onClick={onClose}>×</button></header>}
     {children}
   </dialog>
+}
+
+export function Dialog({ title, full, children, onClose }: ModalProps & { full?: boolean }) {
+  return <Modal title={title} className={full ? 'game-full' : 'game-dialog'} onClose={onClose}>
+    {!full && <header><h2>{title}</h2><button className="game-action" aria-label="Schließen" onClick={onClose}>×</button></header>}
+    {children}
+  </Modal>
 }
 
 const legend: [GlyphCode, string][] = [
@@ -28,7 +33,7 @@ const legend: [GlyphCode, string][] = [
   ['L', 'Drehe dich nach links.'],
   ['R', 'Drehe dich nach rechts.'],
   ['U', 'Schau in die entgegengesetzte Richtung.'],
-  ['call', 'Lege die Kachel ab und wähle die Nummer. Der Roboter führt alle Befehle dieser Funktion aus.'],
+  ['call', 'Wähle die Nummer. Der Roboter führt alle Befehle dieser Funktion aus.'],
   ['play', 'Starte dein Programm oder setze es fort.'],
   ['step', 'Führe genau einen Befehl aus.'],
   ['stop', 'Halte nach diesem Befehl an.'],
@@ -46,13 +51,16 @@ export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
   return <Dialog title="Hilfe" onClose={onClose}>
     {section === 'game' ? <>
       <p>Sammle alle Kristalle und erreiche das Portal. Sobald du dort bist, ist das Level geschafft.</p>
-      <p>Ziehe eine Kachel auf einen Platz oder tippe erst die Kachel und dann den Platz an. Mit Pfeiltasten und Eingabe geht das auch. Escape bricht ab.</p>
-      <p>Zum Ersetzen tippe zuerst eine belegte Kachel und dann einen Befehl oben an. Die Löschtaste im Rahmen entfernt die Auswahl. Der Papierkorb leert alle Plätze. Mit den kleinen Pfeilen kannst du Änderungen rückgängig machen und wiederholen.</p>
+      <p>Tippe oben auf einen Befehl. Er kommt auf den Platz mit dem goldenen Rahmen. Der Rahmen springt von selbst weiter.</p>
+      <p>Zum Ersetzen tippe auf eine Kachel im Programm und dann oben auf den neuen Befehl.</p>
+      {hasFunctions && <p>Tippe auf einen Platz in der Funktion und gib ihre Befehle ein. Tippe dann auf einen Platz im Hauptprogramm, auf <b>{'{}'}</b> und auf die Nummer der Funktion. Escape bricht die Auswahl ab.</p>}
+      <p>Die Löschtaste entfernt die gewählte Kachel oder am Ende die letzte. Der Papierkorb leert alle Plätze. Die kleinen Pfeile machen Änderungen rückgängig oder wiederholen sie.</p>
       <button className="game-action" onClick={onHint}>Blickrichtung zeigen</button>
       <ul className="game-legend">
         {legend.map(([code, description]) => code === 'call' && !hasFunctions ? null :
           <li key={code}><Glyph code={code} scale={2}/><span><b>{names[code]}</b> · {description}</span></li>)}
       </ul>
+      <p>Mit den Pfeiltasten und Eingabe kannst du Plätze und Befehle auswählen. Halte die Umschalttaste gedrückt, um einen Befehl einzufügen oder die gewählte Kachel auf einen anderen Platz zu verschieben.</p>
       <p>Ziehe die Welt zur Seite oder drücke Q oder E, um sie zu drehen. Der Kompass bringt dich zur Startansicht.</p>
       <p>Tippe auf den Levelnamen oder drücke Escape für die Levelauswahl und Einstellungen.</p>
     </> : section === 'home' ? <>

@@ -1,4 +1,5 @@
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
+import type { Level } from '../core'
 
 // Coordinates are measured in tile widths, with +Y up, +Z north and +X west.
 export const STEP = 0.52
@@ -99,7 +100,36 @@ export function crystal(space: boolean) {
   return model.finish()
 }
 
-export function portal(space: boolean, active: boolean) {
+type PathAxis = 'east-west' | 'north-south'
+
+export function portalPath({ grid, heights }: Pick<Level, 'grid' | 'heights'>, x: number, y: number): PathAxis {
+  const height = heights[y][x]
+  function approaches(dx: number, dy: number) {
+    let sides = 0,
+      flat = 0
+    for (const sign of [-1, 1]) {
+      let col = x + sign * dx,
+        row = y + sign * dy
+      // Entering the goal allows a jump of one step or a drop of any height.
+      if (!grid[row]?.[col] || grid[row][col] === '#' || height - heights[row][col] > 1) continue
+      sides++
+      while (heights[row]?.[col] === height && grid[row][col] !== '#') {
+        flat++
+        col += sign * dx
+        row += sign * dy
+      }
+    }
+    return { sides, flat }
+  }
+  // Prefer a through path, then the longer level stretch. A symmetric
+  // junction keeps the model's default north-south opening.
+  const ew = approaches(1, 0),
+    ns = approaches(0, 1)
+  const alongX = ew.sides === ns.sides ? ew.flat > ns.flat : ew.sides > ns.sides
+  return alongX ? 'east-west' : 'north-south'
+}
+
+export function portal(space: boolean, active: boolean, path: PathAxis) {
   const model = new Model()
   const p = model.box
   p(0, 0, 0, 1, 0.1, 0.76, '625075')
@@ -138,7 +168,9 @@ export function portal(space: boolean, active: boolean) {
         for (const b of [-1, 1])
           p(a * (0.015 + 0.05 * i), 0.66 + b * (0.15 - 0.05 * i), 0, 0.072, 0.077, 0.216, '9b97ba')
   }
-  return model.finish()
+  const gate = model.finish()
+  if (path === 'east-west') gate.rotateY(pi / 2)
+  return gate
 }
 
 export function robot(rainbow: boolean) {
@@ -190,15 +222,11 @@ export function robot(rainbow: boolean) {
   return model.finish()
 }
 
-export function terrain(
-  col: number,
-  row: number,
-  width: number,
-  height: number,
-  level: number,
-  wall: boolean,
-  space: boolean,
-) {
+export function terrain(col: number, row: number, { grid, heights }: Level, space: boolean) {
+  const width = grid[0].length,
+    height = grid.length,
+    level = heights[row][col],
+    wall = grid[row][col] === '#'
   let seed = 6789 + row * width + col
   const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
   const pick = (a: string[]) => a[Math.floor(rnd() * a.length)]
@@ -337,7 +365,10 @@ export function terrain(
   if (wall) {
     for (let k = 0; k < 8; k++) tuft(x + rnd() * 0.84 - 0.42, y, z + rnd() * 0.84 - 0.42)
     if ((!col && row > 0) || (height > 3 && !row && col === 1) || (row === height - 1 && col === 1)) {
-      tree(x, y, z, !col && row === height - 1 ? 1.24 : 0.62 + 0.28 * rnd())
+      // The large corner tree would overhang an adjacent arch.
+      const corner = !col && row === height - 1
+      const cornerSize = grid[row][col + 1] === 'G' || grid[row - 1]?.[col] === 'G' ? 0.88 : 1.24
+      tree(x, y, z, corner ? cornerSize : 0.62 + 0.28 * rnd())
     } else
       for (let k = 0; k < 4; k++) {
         const u = x + rnd() * 0.54 - 0.27,

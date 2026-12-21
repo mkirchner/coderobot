@@ -1,4 +1,5 @@
 import Check from './Check'
+import Success from './Success'
 import { useEffect, useMemo, useState } from 'react'
 import { crystalCount, type Level, type Program } from '../core'
 import { levels, type Preferences } from '../menus'
@@ -96,7 +97,9 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
           {player.collision && <button className="game-action" onClick={() => {
             const active = player.active
             const target = ((active.functionIndex ?? -1) + 1) + ':' + (active.slotIndex ?? active.mainIndex)
-            document.querySelector<HTMLElement>('[data-slot="' + target + '"]')?.focus()
+            const slot = document.querySelector<HTMLElement>('[data-slot="' + target + '"]')
+            slot?.click()
+            slot?.focus()
           }}>Prüfe Schritt {player.index + 1}.</button>}
         </div>
         : firstView && <div className="game-message" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
@@ -112,13 +115,8 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
     {panel === 'check' && <Check level={level} onClose={close} />}
     {panel === 'help' && <Help section="game" hasFunctions={level.functionSlots.length > 0}
       onClose={close} onHint={() => { setHint(true); close() }} />}
-    {panel === 'success' && <Dialog title="Geschafft!" onClose={close}>
-      <p>{level.title} ist gelöst. Du hast das Portal in {player.index + 1} Schritten erreicht.</p>
-      <div className="game-options">
-        {levels[number] && <button className="game-action green" onClick={() => onNext(levels[number])}>Weiter</button>}
-        <button className="game-action" onClick={() => { player.reset(); close() }}>Noch einmal</button>
-        <button className="game-action" onClick={onHome}>Levelauswahl</button>
-      </div>
-    </Dialog>}
+    {panel === 'success' && <Success number={number} title={level.title} steps={player.index + 1}
+      onNext={levels[number] ? () => onNext(levels[number]) : undefined}
+      onReplay={() => { player.reset(); close() }} onHome={onHome} onClose={close} />}
   </main>
 }
