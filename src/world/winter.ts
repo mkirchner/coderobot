@@ -13,6 +13,11 @@ export function santaCostume(model: Model) {
   p(-.46, 1.23, 0, .11, .13, .15, 'b81f42')
   p(-.51, 1.095, 0, .18, .23, .18, 'fffaf0')
   p(-.51, 1.13, 0, .245, .145, .24, 'fff9ed')
+  // Holly tucked into one side of the brim.
+  p(.036, 1.115, .366, .135, .068, .089, '237562')
+  p(.084, 1.183, .346, .09, .065, .082, '60b95d')
+  p(-.102, 1.145, .368, .11, .073, .086, '389347')
+  p(-.034, 1.089, .41, .095, .096, .075, 'ff454e')
   // An arrow on the front lip remains visible from behind.
   model.triangle([.28, 1.14, -.18], [.28, 1.14, .18], [.59, 1.14, 0], '271f43')
   model.triangle([.32, 1.145, -.1], [.32, 1.145, .1], [.51, 1.145, 0], 'ffda52')
@@ -135,6 +140,60 @@ function fir(box: Model['box'], scale: number) {
   p(0, 1.32, 0, .119, .133, .119, 'fffaff')
 }
 
+function holly(box: Model['box'], rnd: () => number) {
+  // Work in 32nds of a tile. Turn the drift before painting the faces so
+  // highlights stay on the same side of the board.
+  const across = rnd() < .5
+  const sx = rnd() < .5 ? 1 : -1, sz = rnd() < .5 ? 1 : -1
+  const p: Model['box'] = (x, y, z, w, h, d, c) => {
+    if (across) box(sx * z / 32, y / 32, sz * x / 32, d / 32, h / 32, w / 32, c)
+    else box(sx * x / 32, y / 32, sz * z / 32, w / 32, h / 32, d / 32, c)
+  }
+  const height = 8 + Math.floor(rnd() * 4)
+  const depth = 2 + Math.floor(rnd() * 4)
+  p(0, 0, 0, 23, height - 2, 23, '195564')
+  p(0, 4, 0, 27, height - 4, 19, '217568')
+  p(1, 3, 0, 19, height - 4, 27, '278375')
+
+  // A cool underside with an overhanging lip on one edge.
+  p(-1, height, 0, 26, 2, 20, 'c6ecff')
+  p(0, height - 1, -12, 18, 3, 4, 'c6ecff')
+  p(-1, height - 1, 12, 14, 2, 4, 'c6ecff')
+  p(-13, height - 3, Math.round(rnd() * 10) - 5, 4, 4, 6, 'c6ecff')
+  if (rnd() < .5) p(1, height - 3, -13, 5, 4, 4, 'd4f1ff')
+
+  // Offset, adjoining bands form a single bank tapering towards the edges.
+  const y = height + 2
+  const offset = Math.floor(rnd() * 6) - 3
+  p(offset, y, -11, 12, 1, 4, 'e2f6ff')
+  p(1, y, -6.5, 14 + Math.floor(rnd() * 6), Math.ceil(depth / 2), 5, 'f0fbff')
+  p(-1, y, 0, 23, depth, 8, 'f4fcff')
+  p(-3, y, 6.5, 13 + Math.floor(rnd() * 5), depth, 5, 'f4fcff')
+  p(-2, y - 1, 11, 10, 2, 4, 'e2f6ff')
+  const crest = y + depth
+  const shape = rnd()
+  if (shape < .45) {
+    p(offset - 3, crest, 2, 8, 2, 9, 'ffffff')
+    p(offset + 3, crest, 0, 4, 2, 6, 'ffffff')
+  } else if (shape < .8) {
+    p(offset, crest, 0, 13, 1, 5, 'ffffff')
+    p(offset - 3, crest, 4, 6, 1, 3, 'ffffff')
+  }
+
+  // Leaves and a cluster of berries peeking out of the shallow end.
+  if (rnd() < .65) {
+    p(-11, height - 4, -11, 7, 6.5, 7, '237562')
+    p(-12, y + .5, -11, 4, 2, 4, '399968')
+  }
+  p(12, height - 4, 9, 5, 5, 8, '206b60')
+  p(12, height + 1, 7, 6, 4, 5, '399968')
+  p(8, height + 1, 12, 6, 3, 4, '52b577')
+  if (rnd() < .55) {
+    p(12, height + 1, 12, 3, 4, 3, 'e92e47')
+    p(9, height + 4, 10, 3, 3, 3, 'ff5364')
+  }
+}
+
 export function snow(col: number, row: number, { grid, heights }: Level) {
   const model = new Model()
   const p = model.box
@@ -164,16 +223,7 @@ export function snow(col: number, row: number, { grid, heights }: Level) {
     if (!nearDoor && (col === 0 || (row === 0 && col % 2))) {
       fir(p, .85 + rnd() * .17)
     } else {
-      // Low snow-covered holly hedges leave the path easy to read.
-      p(0, 0, 0, .79, .24, .79, '195564')
-      for (const x of [-.2, .2]) for (const z of [-.2, .2]) {
-        const h = .232 + rnd() * .13
-        p(x, .12, z, .43, h - .08, .43, '278375')
-        p(x, h + .04, z, .41, .099, .41, 'c6ecff')
-        p(x, h + .139, z, .316, .063, .316, 'f4fcff')
-        p(x * 2.07, h - .05, z, .085, .08, .08, 'ff5364')
-        p(x, h - .074, z * 2.07, .08, .08, .085, 'ff7361')
-      }
+      holly(p, rnd)
     }
   }
   return model.finish()

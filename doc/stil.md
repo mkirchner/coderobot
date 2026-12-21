@@ -14,9 +14,11 @@ Die Welt erinnert an die farbenfrohen koreanischen Online-Rollenspiele der früh
 - **Kanten.** Für Texturen und Symbole ganzzahlige Vergrößerung mit Nächster-Nachbar-Filterung. Kleine Ecken in zwei bis drei Pixelstufen abschneiden. Oben sitzt eine helle Lichtkante, unten ein dunkler Absatz. Tasten wirken greifbar. Eingelegte Kacheln sind flach und sitzen innerhalb der Registerfassung.
 - **Welten.** Gelände, Dekoration und Kulisse dürfen wechseln. Steuerung, Pultfarben, Zielpfeil, Größenverhältnisse und Kamerawinkel bleiben erhalten. Die gemeinsame Objektpalette und die Rollen für Zauberwald, Raumstation und Robo-Santa stehen in W01 bis W08 der [Spielspezifikation](spielspec.md).
 
-**Robo-Santa.** Vor dem verschneiten Dorf hebt sich der rote Stoff der Mütze vom weißen Saum ab. Die Spitze über dem Visier zeigt die Blickrichtung. Am Rücken sitzt ein zugebundener Sack. Über der Holztür hängt auf beiden Seiten ein grüner Mistelzweig mit weißen Beeren und roter Schleife. Helle Scheiben und ein Pfeil zeigen, wann die Tür aktiv ist.
+**Robo-Santa.** Am weißen Saum der roten Mütze steckt ein kleiner Stechpalmenzweig. Die Spitze über dem Visier zeigt die Blickrichtung. Am Rücken sitzt ein zugebundener Sack. Über der Holztür hängt auf beiden Seiten ein grüner Mistelzweig mit weißen Beeren und roter Schleife. Helle Scheiben und ein Pfeil zeigen, wann die Tür aktiv ist.
 
-![Robo-Santa auf dem Weg zur Haustür mit Mistelzweig.](bilder/robo-santa.png)
+Auf den Hecken liegt der Schnee in unterschiedlich hohen, seitlich versetzten Wehen. Die hellen Kanten werfen eisblaue Schatten. Hier und da schauen grüne Blätter und rote Beeren hervor. Der hellblaue Weg bleibt frei.
+
+![Robo-Santa in Level 33. Eine Reihe verschneiter Stechpalmen säumt den Weg zur Zugbrücke und zur Haustür.](bilder/robo-santa.png)
 
 **Zugbrücken und Hebel.** Hölzerne Planken liegen quer zur Laufrichtung. Beim Hochklappen öffnet sich unter der Brücke eine Lücke. Ein roter Griff auf einem Metallsockel kennzeichnet jedes Hebelfeld. Der Griff kippt beim Betreten zur anderen Seite. Jede Brücke hat dieselben Planken mit einer gelb-schwarzen Kante, jeder Hebel denselben Griff. Keine Nummern, Farbpaare oder Verbindungslinien verraten, was zusammengehört.
 
