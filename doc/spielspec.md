@@ -120,7 +120,7 @@ Die Skizze illustriert die Anordnung. Sie zeigt keine fertige Lösung. Pfeil, Ra
 
 ## 07 · Pixelwelten und Darstellung
 
-**W01 · Zwei Skins zum Start.** Die gleiche Spielposition muss in beiden Welten sofort lesbar sein. Das Einhorn ist eine eigene Roboterfigur mit mechanischen Gelenken. Das sichtbare Motiv kann sich ändern, die Bedeutung eines Feldes bleibt erhalten.
+**W01 · Eine Bildsprache für viele Welten.** Zauberwald und Raumstation sind die ersten beiden Beispiele. Jede weitere Welt besetzt dieselben Rollen und lässt sich mit allen Leveln kombinieren. Die gleiche Spielposition muss in jeder Welt sofort lesbar sein. Das Einhorn ist eine eigene Roboterfigur mit mechanischen Gelenken. Das sichtbare Motiv kann sich ändern, die Bedeutung eines Feldes bleibt erhalten.
 
 | Rolle | Raumstation | Zauberwald |
 |---|---|---|
@@ -131,13 +131,29 @@ Die Skizze illustriert die Anordnung. Sie zeigt keine fertige Lösung. Pfeil, Ra
 | Inaktives Portal | Offener Ring mit dunklem Kern | Steinbogen mit leerer Fassung |
 | Aktives Portal | Geschlossener Ring mit Pfeil | Leuchtender Bogen mit Pfeil |
 
-**W02 · Grafische Regeln.** Orthogonale Draufsicht, quadratische Kacheln mit 32 × 32 Bildpunkten als Grundmaß und scharfe Pixelkanten. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
+**W02 · Grafische Regeln.** Vorbild ist die verspielte Pixelkunst koreanischer 2D-Online-Rollenspiele der frühen 2000er. Kleine Figuren mit großen Köpfen und erkennbarer Blickrichtung, abgerundete Formen, farbige Konturen und warmes Licht von links oben prägen alle Welten. Details wie Pilze, Blüten, Kabel und Antennen sitzen vor allem am Bildrand. Die Lauffläche bleibt ruhig.
 
-**W03 · Schnittstelle.** Ein Skin liefert eine stabile Kennung, Anzeigenamen, Farbpalette, Bildatlas mit Ausschnitten je Rolle und Richtung sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
+Orthogonale Draufsicht auf das Raster, leicht von vorn gezeichnete Figuren und Objekte, quadratische Kacheln mit 32 × 32 Bildpunkten als Grundmaß und scharfe Pixelkanten. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
+
+**W03 · Schnittstelle.** Die Auswahl liest alle mitgelieferten Welten aus einem gemeinsamen Verzeichnis. Ein Skin liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Bildatlas mit Ausschnitten je Rolle und Richtung sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
 
 **W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Die zuletzt verwendete Welt wird lokal gespeichert.
 
 **W05 · Ton.** Ton ist abschaltbar. Alle nötigen Informationen stehen auch visuell und als Text zur Verfügung. Beim Wechsel in einen anderen Browser-Tab pausieren Ausführung und Ton. Die Rückkehr erfordert ein bewusstes Fortsetzen.
+
+**W06 · Gemeinsame Palette zum Review.** Die folgenden fünf Grundfarben behalten in allen Welten ihre Rolle. Helligkeitsstufen für Licht und Schatten sind erlaubt. Auf dem Spielfeld bleiben die leuchtendsten Gold- und Türkistöne für Kristall und aktives Ziel reserviert.
+
+| Rolle | Grundfarbe | Wiedererkennbares Merkmal |
+|---|---|---|
+| Konturen und tiefste Schatten | Indigo `#27233F` | Einheitliche Umrisse |
+| Spitzlichter | Elfenbein `#FFF2CF` | Lichtkante oben links |
+| Spielfigur | Koralle `#F57779` | Mähne, Schal oder anderes sichtbares Detail |
+| Sammelobjekt | Gold `#FFD45A` | Funkelnde Raute |
+| Aktives Portal | Türkis `#54E3D0` | Leuchtende Öffnung mit Pfeil |
+
+Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den Zauberwald schlagen wir `#205564`, `#429472`, `#A5D96E` vor, für die Raumstation `#514873`, `#9186C2`, `#D8CEF1`. Ein späterer Wüstenhafen könnte rostrote Dächer und sandfarbene Wege bekommen. Der Kristall behält dort seine goldene Raute und hebt sich durch einen dunklen Rand vom Sand ab.
+
+**Sichtprüfung einer neuen Welt.** Dieselbe Karte in jeder Welt in Originalgröße und in Graustufen prüfen. Blickrichtung, Kristall, Hindernis und beide Portalzustände müssen anhand der Form erkennbar bleiben.
 
 ## 08 · Austauschformat für Level
 
@@ -270,7 +286,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
-**T07 · Offline und Datenschutz.** Nach erfolgreichem vollständigem Erstladen über HTTPS hält ein [Service Worker](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation) die App, beide Welten und die Kampagne lokal bereit. Offline funktionieren auch Generator, Editor, Import und Export. Updates werden erst nach dem Sichern der Entwürfe aktiviert. Keine Konten, Werbung, Analyse-Tracker, externen Schriften oder automatischen Uploads von Kinder- oder Spieldaten.
+**T07 · Offline und Datenschutz.** Nach erfolgreichem vollständigem Erstladen über HTTPS hält ein [Service Worker](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation) die App, alle mitgelieferten Welten und die Kampagne lokal bereit. Offline funktionieren auch Generator, Editor, Import und Export. Updates werden erst nach dem Sichern der Entwürfe aktiviert. Keine Konten, Werbung, Analyse-Tracker, externen Schriften oder automatischen Uploads von Kinder- oder Spieldaten.
 
 **T08 · Zielgeräte.** Aktuelle und jeweils vorige Hauptversion von Chrome, Edge, Firefox und Safari einschließlich iPadOS und Android Chrome. Smartphone im Hochformat ab 360 CSS-Pixel Breite, Tablet und Desktop. Bei großen Karten darf das Raster scrollen, nie die ganze Seite horizontal. Abbruch eines laufenden Prüfvorgangs bestätigt die Oberfläche innerhalb einer Sekunde.
 
