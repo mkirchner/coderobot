@@ -2,13 +2,16 @@
 
 Ein geplantes Browser-Rätselspiel mit programmierbarem Roboter in einer isometrischen, drehbaren 3D-Blockwelt, wechselbaren Pixelwelten und einer Werkstatt für eigene und automatisch erzeugte Aufgaben.
 
-**[Spielspezifikation 0.9 zum gemeinsamen Review](doc/spielspec.md)**
+**[Spielspezifikation 0.10 zum gemeinsamen Review](doc/spielspec.md)**
 
-Der Entwurf beginnt mit neun Entscheidungen und endet mit konkreten Abnahmebeispielen. R7 bis R9 sind entschieden. Links stehen standardmäßig zwölf Hauptregister und vier Register für Funktion `{1}`. Pro Level sind Programmlänge, Anzahl der Funktionen und ihre jeweilige Länge einstellbar. Der Roboter springt eine Stufe hinauf, fällt ohne Schaden und kann mit einem U-Pfeil in einem Schritt um 180° wenden. Dieses Repository enthält derzeit nur Dokumentation.
+Der Entwurf beginnt mit neun Entscheidungen und endet mit konkreten Abnahmebeispielen. R7 bis R9 und die Standard-Spieloberfläche sind festgelegt. Startbildschirm und Einstellungen stehen zur Diskussion. Links stehen standardmäßig zwölf Hauptregister und vier Register für Funktion `{1}`. Pro Level sind Programmlänge, Anzahl der Funktionen und ihre jeweilige Länge einstellbar. Der Roboter springt eine Stufe hinauf, fällt ohne Schaden und kann mit einem U-Pfeil in einem Schritt um 180° wenden. Dieses Repository enthält derzeit nur Dokumentation.
 
 | Dokument | Inhalt |
 |---|---|
 | [Spiel-Spec](doc/spielspec.md) | Spielablauf, Bedienung, Level, Skins, Editor, Generator, formale Prüfung, Architektur und Abnahme |
+| [Stilreferenz](doc/stil.md) | Standard-Spieloberfläche, Maße, Farben, Zustände und Layout auf kleinen Bildschirmen |
+| [Startbildschirm](doc/bilder/start.png) | Levelauswahl mit Vorschau und Fortschritt pro Modus |
+| [Einstellungen](doc/bilder/einstellungen.png) | Welt, Figur, Tempo, Ton, Bewegung und Textansicht |
 | [Spielansicht](doc/bilder/programm.png) | Die gemeinsame `{}`-Kachel wird von oben ins dritte Register gezogen |
 | [Funktionswahl](doc/bilder/funktionswahl.png) | Auswahl beim Ablegen und Register 03 nach Bestätigung von `{2}` |
 | [Zwei Funktionen](doc/bilder/register-scroll.png) | Braune Leisten und lavendelfarbene Register vor und nach dem Scrollen |

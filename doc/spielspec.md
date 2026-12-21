@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.9 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.10 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
@@ -10,7 +10,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 
 **Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält eigene Figuren, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
-**Stand des Reviews.** R7 bis R9 sind entschieden. Die übrigen Detailregeln sind Entwürfe. Die Kennungen helfen uns, einzelne Entscheidungen zu ändern, bevor wir mit der Umsetzung beginnen.
+**Stand des Reviews.** R7 bis R9 und die [Standard-Spieloberfläche](stil.md) sind festgelegt. Startbildschirm und Einstellungen in U01, U07 und U08 sind Vorschläge für das nächste Review. Die übrigen Detailregeln sind Entwürfe. Die Kennungen helfen uns, einzelne Entscheidungen zu ändern, bevor wir mit der Umsetzung beginnen.
 
 | ID | Regel | Begründung |
 |---|---|---|
@@ -75,9 +75,9 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 
 **P02 · Funktionen.** Die Leiste und die von dort gezogene Kachel zeigen immer `{}` ohne Nummer. Die Funktionskästen und die Aufrufe im Hauptprogramm tragen dagegen die Kennungen `{1}`, `{2}` und `{3}`. Die erste Funktion heißt auch dann `{1}`, wenn sie die einzige ist.
 
-1. **Ablegen.** Erst beim Ablegen von `{}` auf einem gültigen Hauptregister öffnet sich das Popup „Funktion wählen“ am markierten Ziel. Es bleibt vollständig sichtbar und verdeckt das Ziel nicht. Es bietet genau die eingerichteten Funktionen in numerischer Reihenfolge an, auch bei nur einer Funktion. Für ein ungültiges Ziel öffnet sich keine Auswahl.
+1. **Ablegen.** Erst beim Ablegen von `{}` auf einem gültigen Hauptregister öffnet sich am markierten Ziel ein kleines Popup. Es zeigt ausschließlich die nummerierten Kacheln, ohne sichtbaren Titel und ohne Schließkreuz. „Funktion wählen“ ist sein zugänglicher Name für Screenreader. Es bleibt vollständig sichtbar und verdeckt das Ziel nicht. Es bietet genau die eingerichteten Funktionen in numerischer Reihenfolge an, auch bei nur einer Funktion. Für ein ungültiges Ziel öffnet sich keine Auswahl.
 2. **Auswählen.** Antippen, Anklicken oder Pfeiltasten und Eingabe bestätigen die Nummer. Erst jetzt wird die nummerierte Kachel eingefügt oder die zuvor zum Ersetzen gewählte Karte ausgetauscht. Die Belegung wird aktualisiert. Der Fokus kehrt zur Kachel zurück. Ablegen und Auswahl bilden gemeinsam eine rückgängig zu machende Änderung.
-3. **Abbrechen.** Das Schließkreuz, Escape oder ein Tipp außerhalb schließen das Popup. Programm, Belegung, Rückgängig-Verlauf und ein angehaltener Lauf bleiben unverändert. Solange die Auswahl offen ist, nimmt nur sie Eingaben entgegen.
+3. **Abbrechen.** Ein Tipp oder Klick außerhalb des Popups oder Escape schließt es. Das Spiel fängt die auslösende Eingabe vollständig ab, auch wenn sie auf „Start“, einem Register oder der Welt landet. Der Fokus kehrt zur Einfügestelle zurück. Programm, Belegung, Rückgängig-Verlauf und ein angehaltener Lauf bleiben unverändert. Solange die Auswahl offen ist, nimmt nur sie Eingaben entgegen.
 4. **Verschieben.** Ein bereits zugewiesener Aufruf behält beim Umordnen seine Nummer. Wer die Nummer ändern möchte, ersetzt den Aufruf durch `{}` und wählt neu. Im gespeicherten Programm stehen ausschließlich zugewiesene Aufrufe.
 
 A, B und C sind die Kurzschreibweise für `{1}`, `{2}` und `{3}` in dieser Spezifikation und in Prüfberichten. Das Beispiel `AAA` erscheint im Spiel als drei aufeinanderfolgende `{1}`-Kacheln.
@@ -117,9 +117,34 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ## 04 · Was die Spielenden sehen
 
-**U01 · Einstieg.** Die Startseite bietet „Weiterspielen“, „Level wählen“, „Rätsel erzeugen“ und „Werkstatt“. Ohne Spielstand öffnet „Losspielen“ direkt die erste Aufgabe. Die Welt lässt sich jederzeit wählen. Eine Hilfe erklärt die Symbole anhand eines einzelnen Schritts und einer Drehung.
+**U01 · Startbildschirm mit Levelauswahl.** Links stehen die Kapitel, rechts die gewählte Karte. Die Auswahl ist die Startseite. Oben rechts öffnen Zahnrad und „Einstellungen“ die persönlichen Optionen. Das Fragezeichen daneben erklärt die aktuelle Ansicht.
 
-**U02 · Spielansicht.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Im Pult gibt es drei Bereiche ohne sichtbare Überschriften. Geschlossene Rahmen gruppieren die Kacheln. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
+![Startbildschirm mit 16 frei wählbaren Übungsleveln, einer Vorschau von Treppenlicht und dem Zugang zu den Einstellungen.](bilder/start.png)
+
+- **Erster Besuch.** „Üben“ und Level 01 sind ausgewählt. „Losspielen“ öffnet die erste Aufgabe. Jede andere Nummer lässt sich direkt wählen. Ein Tipp aktualisiert die Vorschau mit Levelnummer, Name, Kristallzahl und Karte in der gewählten Welt. Die grüne Taste öffnet die Aufgabe. Die Ausführung beginnt erst im Spiel mit „Start“ oder „Schritt“.
+- **Rückkehr.** Die letzte Auswahl aus Level und Modus bleibt erhalten. Bei einem vorhandenen Entwurf heißt die grüne Taste „Weiterspielen“. Sie öffnet das zugehörige Programm nach T05. Gibt es keinen Entwurf, steht dort „Losspielen“. Ein Blick auf ein anderes Level verwirft den bisherigen Entwurf nicht.
+- **Weitere Wege.** „Sammlung“ öffnet eigene, importierte und erzeugte Aufgaben. „Rätsel erzeugen“ öffnet G01, „Werkstatt“ den Editor. Im Spiel öffnet ein Tipp auf die Tafel mit Nummer und Levelname die Navigation zu Levelauswahl und Einstellungen. Ihr Tooltip lautet „Levelauswahl und Einstellungen“. Ein laufender Versuch pausiert an der nächsten Befehlsgrenze. Escape öffnet dieselbe Navigation, wenn kein Popup oder anderer Dialog aktiv ist.
+
+**U07 · Fortschritt in der Levelauswahl.** Beide Modustasten zeigen gelöste und angebotene Aufgaben nach L04. Das Bild zeigt einen Beispielspielstand mit 11 von 16 Übungen und 3 von 8 Knobelaufgaben. Die Taste des gewählten Modus zeigt einen Haken auf Creme. Ein grünes Häkchen an einer Nummer bedeutet „in diesem Modus gelöst“. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
+
+„Knobeln“ behält die Nummern und Kapitelplätze aus L01. Wo keine Variante existiert, steht ein Strich anstelle der Taste. Die Hilfe erklärt „Für dieses Level gibt es keine Knobelaufgabe.“ Der Wechsel behält das Level bei, wenn es im Zielmodus verfügbar ist. Sonst wählt das Spiel die letzte gültige Nummer dieses Modus oder die erste verfügbare. Beim Knobeln nennt die Vorschau zusätzlich das Platzbudget. Pfeiltasten wechseln zwischen verfügbaren Nummern, Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Titel, Modus, Auswahl und Lösungsstatus.
+
+**U08 · Persönliche Einstellungen.** Die linke Seite zeigt die Welt und die Spielfigur, die rechte Seite Tempo, Ton und Anzeige. Das Bild zeigt den vorgeschlagenen Ausgangszustand auf einem Gerät ohne Vorgabe für reduzierte Bewegung.
+
+![Einstellungen mit den Welten Zauberwald und Raumstation, zwei Figuren, Schritttempo und drei Schaltern.](bilder/einstellungen.png)
+
+| Auswahl | Vorgabe | Verhalten |
+|---|---|---|
+| Spielwelt | Zauberwald | Eine Karte pro mitgelieferter Welt. Der ganze Bildbereich samt Name ist auswählbar. Weitere Welten ergänzen die Liste nach W03. |
+| Figur | Roboter | Roboter oder mechanisches Einhorn. Unabhängig von der Welt wählbar. Alle Blickrichtungen und Aktionen bleiben gleich gut erkennbar. |
+| Schritte pro Sekunde | 2 | Genau eine Wahl aus 1, 2 und 4. Gilt für den automatischen Lauf. „Schritt“ führt immer einen einzelnen Grundbefehl aus. |
+| Ton | An | Schaltet sämtliche Spielgeräusche um. Ausschalten beendet laufende Klänge sofort. |
+| Bewegung reduzieren | Systemvorgabe beim ersten Öffnen | An überspringt Kamerafahrten, Übergänge und Partikeleffekte. Die Figur wechselt pro Befehl direkt in die Endlage. Das eingestellte Tempo bleibt erhalten. |
+| Textansicht | Aus | An ergänzt das Spielfeld um die laufend aktualisierte Beschreibung aus U05. Sie bleibt auch bei stummem Ton nutzbar. |
+
+Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und Escape führen zur vorherigen Ansicht mit derselben Auswahl, Scrollposition und demselben Fokus. Ein pausierter Versuch wartet auf „Start“ oder „Schritt“. Die Einstellungen verändern weder Levelgrenzen noch Prüfberichte. Programmlänge, Funktionen und Budgets gehören in die Werkstatt. Über „?“ sind die Wirkungen der Optionen erklärt. Die [Stilreferenz](stil.md) beschreibt die Anordnung auf kleinen Bildschirmen.
+
+**U02 · Standard-Spieloberfläche.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Im Pult gibt es drei Bereiche ohne sichtbare Überschriften. Geschlossene Rahmen gruppieren die Kacheln. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
 
 1. **Oben fest** bleibt die Befehlsleiste. Die Kacheln zeigen ausschließlich ihre Symbole. Auch bei mehreren Funktionen bleiben alle verfügbaren Befehle erreichbar. Bei geringer Breite darf die Leiste auf zwei Zeilen umbrechen.
 2. **In der Mitte** teilen sich Hauptregister und sämtliche Funktionskästen einen vertikalen Scrollbereich. Die Reihenfolge ist Hauptprogramm, `{1}`, `{2}`, `{3}`, soweit eingerichtet. Sobald der Inhalt die verfügbare Höhe übersteigt, lässt er sich per Mausrad, Wischen oder Tastatur durchlaufen. Die anderen Bereiche und die Spielwelt bleiben an ihrem Platz.
@@ -199,11 +224,11 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 ## 07 · Pixelwelten und Darstellung
 
-**W01 · Eine Bildsprache für viele Welten.** Zauberwald und Raumstation sind die ersten beiden Beispiele. Jede weitere Welt besetzt dieselben Rollen und lässt sich mit allen Leveln kombinieren. Die gleiche Spielposition muss in jeder Welt sofort lesbar sein. Das Einhorn ist eine eigene Roboterfigur mit mechanischen Gelenken. Das sichtbare Motiv kann sich ändern, die Bedeutung eines Feldes bleibt erhalten.
+**W01 · Eine Bildsprache für viele Welten.** Zauberwald und Raumstation sind die ersten beiden Beispiele. Jede weitere Welt besetzt dieselben Rollen und lässt sich mit allen Leveln kombinieren. Die gleiche Spielposition muss in jeder Welt sofort lesbar sein. Als Standard dient der Roboter im Zauberwald aus U02. Das Einhorn ist eine eigene Roboterfigur mit mechanischen Gelenken. Für U08 schlagen wir vor, beide Figuren in jeder Welt anzubieten. Das sichtbare Motiv kann sich ändern, die Bedeutung eines Feldes bleibt erhalten.
 
 | Rolle | Raumstation | Zauberwald |
 |---|---|---|
-| Figur | Kleiner Erkundungsroboter mit Visier | Roboter-Einhorn mit leuchtendem Horn |
+| Figur nach U08 | Roboter mit Visier oder mechanisches Einhorn | Roboter mit Visier oder mechanisches Einhorn |
 | Boden | Stahlplatten mit Fugen | Gepflasterter Waldweg |
 | Hindernis | Geschlossene Frachtkiste | Dichte Dornenhecke |
 | Kristall | Leuchtender Energiekristall | Funkelnder Mondstein |
@@ -222,13 +247,13 @@ Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 F
 
 Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausgewählt. Die rechte Ansicht bleibt als Entwurfsalternative dokumentiert. Im Spiel gibt es keinen Perspektivwechsel.
 
-**W03 · Schnittstelle.** Die Auswahl liest alle mitgelieferten Welten aus einem gemeinsamen Verzeichnis. Ein Skin liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte und die Figur sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
+**W03 · Schnittstelle.** Die Auswahl liest alle mitgelieferten Welten aus einem gemeinsamen Verzeichnis. Ein Skin liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte und gemeinsame Standpunkte für beide Figuren sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
 
-**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Die zuletzt verwendete Welt wird lokal gespeichert.
+**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Die zuletzt verwendete Welt und Figur werden getrennt lokal gespeichert. Beim Wechsel der Welt bleibt die Figur erhalten und umgekehrt.
 
 **W05 · Ton.** Ton ist abschaltbar. Alle nötigen Informationen stehen auch visuell und als Text zur Verfügung. Beim Wechsel in einen anderen Browser-Tab pausieren Ausführung und Ton. Die Rückkehr erfordert ein bewusstes Fortsetzen.
 
-**W06 · Gemeinsame Palette zum Review.** Die folgenden fünf Grundfarben behalten in allen Welten ihre Rolle. Helligkeitsstufen für Licht und Schatten sind erlaubt. Auf dem Spielfeld bleiben die leuchtendsten Gold- und Türkistöne für Kristall und aktives Ziel reserviert.
+**W06 · Gemeinsame Palette.** Die [Stilreferenz](stil.md) legt die Standardoberfläche und die Anwendung der Farben fest. Die folgenden fünf Grundfarben behalten in allen Welten ihre Rolle. Helligkeitsstufen für Licht und Schatten sind erlaubt. Auf dem Spielfeld bleiben die leuchtendsten Gold- und Türkistöne für Kristall und aktives Ziel reserviert.
 
 | Rolle | Grundfarbe | Wiedererkennbares Merkmal |
 |---|---|---|
@@ -466,10 +491,16 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A46 | U an einer Kante aus jeder Blickrichtung im Einzelschritt ausführen | Nach einem Schritt blickt der Roboter genau entgegengesetzt. Feld, Höhe, Kristalle und Kamera bleiben gleich. Ein zweites U stellt die Ausgangsrichtung wieder her. |
 | A47 | `<G` mit einem Hauptregister, `[2]` und A = UF, Hauptprogramm A | Nach Schritt eins blickt der Roboter nach Osten, nach Schritt zwei steht er im Portal. Die Lösung kostet drei Register. |
 | A48 | `{}` per Tastatur vor einer belegten Karte einfügen und `{2}` wählen | Erst beim Bestätigen rückt die Karte nach rechts. Einmal Rückgängig stellt die alte Reihenfolge wieder her. |
-| A49 | Beim Ersetzen einer Kachel die Funktionswahl mit Escape, Schließkreuz oder Tipp außerhalb abbrechen | Belegung, Reihenfolge, Laufzustand und Rückgängig-Verlauf bleiben erhalten. |
+| A49 | Beim Ersetzen einer Kachel die Funktionswahl mit Escape oder einem Tipp auf „Start“ außerhalb abbrechen | Nur die nummerierten Optionen sind sichtbar. Das Popup schließt. Kein Programmstart. Belegung, Reihenfolge, Laufzustand und Rückgängig-Verlauf bleiben erhalten. |
 | A50 | Eine vorhandene `{2}` innerhalb des Hauptprogramms verschieben | Die Nummer bleibt erhalten. Es öffnet sich kein Popup. |
 | A51 | Vor, Links, Rechts und Wende oben und in den Registern vergleichen | Bei allen vier Pfeilen schließen Spitze und Schaft ohne Lücke aneinander an. Der U-Pfeil unterscheidet sich sichtbar vom Kreispfeil für „Reset“. |
+| A52 | Erster Besuch, dann Level 16 antippen | Zunächst sind Üben und 01 gewählt. Die Vorschau wechselt auf Treppenlicht mit zwei Kristallen. „Losspielen“ öffnet das gewählte Level ohne automatischen Lauf. |
+| A53 | Gelöstes Level wählen, auf Knobeln und wieder zurück wechseln | Nummern bleiben an ihrem Platz. Beide Zähler, Markierungen und Entwürfe bleiben getrennt. Bei fehlender Variante greift U07. |
+| A54 | Aus einem laufenden Versuch über die Leveltafel zu den Einstellungen, Welt und Figur ändern und zurückkehren | Welt und Figur ändern sich unabhängig. Programm und Zustand bleiben erhalten. Der Lauf wartet auf bewusste Fortsetzung. |
+| A55 | Tempo 4, Ton aus, reduzierte Bewegung und Textansicht an wählen, dann neu laden | Alle Werte bleiben lokal erhalten. „Schritt“ bewegt genau einen Befehl weiter, ohne Ton oder Kamerafahrt. Die Beschreibung aktualisiert sich. |
+| A56 | Funktionswahl mit Tastatur und Screenreader bei drei Funktionen öffnen | Der zugängliche Name wird vorgelesen. Sichtbar sind nur `{1}`, `{2}` und `{3}`. Escape schließt nur das Popup und stellt den Fokus wieder her. |
+| A57 | Startbildschirm, Einstellungen und Spiel bei 360 CSS-Pixel Breite bedienen | Keine horizontale Seitennavigation nötig. Alle Ziele sind mindestens 44 × 44 CSS-Pixel groß. Die Levelauswahl und die Einstellungsgruppen sind vollständig erreichbar. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A51 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A57 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
 
 **Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.
