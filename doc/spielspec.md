@@ -1,14 +1,14 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.1 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.2 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
-Ein Kind legt Befehle in eine Reihe, startet seinen Roboter und sieht, wie er das Programm Feld für Feld ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
+Ein Kind legt Befehle in eine Reihe, startet seinen Roboter und sieht, wie er das Programm Feld für Feld über die Stufen einer dreidimensionalen Blockwelt ausführt. Er sammelt Kristalle und erreicht ein Portal. Biegt er zu früh ab, zeigt das Spiel den entscheidenden Befehl. Das Kind ändert ihn und versucht es erneut. Später lernt es, wiederkehrende Wege als Funktion zu speichern.
 
 Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhorn im Zauberwald spielen. Wer neue Rätsel möchte, kann selbst eine Karte malen oder sich eine erzeugen lassen. Der Editor prüft vor der Freigabe, ob die Aufgabe unter den vorgegebenen Regeln lösbar ist.
 
-**Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält eigene Figuren, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
+**Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, begehbare Höhenstufen, horizontal drehbare Ansicht bei fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält eigene Figuren, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
 **Vorschläge für unser Review.** Alle nachfolgenden Detailregeln sind Entwürfe. Die Kennungen helfen uns, einzelne Entscheidungen zu ändern, bevor wir mit der Umsetzung beginnen.
 
@@ -20,25 +20,29 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 | R4 | Eine Funktion A, keine Schleifen oder Bedingungen in Version 1. | Ermöglicht Wiederholung bei überschaubarer Bedienung. |
 | R5 | Eindeutigkeit bezieht sich standardmäßig auf das kürzeste Programm. | Zwei verschiedene Programme können dieselbe Bewegung auslösen. |
 | R6 | Lokale Spielstände, Export als Datei, kein Konto. | Funktioniert offline. Gerätewechsel erfolgt von Hand. |
+| R7 | Ein Feld pro Schritt, dabei automatisch bis zu eine Stufe hinauf oder hinunter. | So beeinflusst die Höhe den Weg, ohne die erste Befehlsleiste zu verlängern. |
+| R8 | Isometrische Startansicht, perspektivische Alternative und eine horizontal drehbare Kamera. | Die Projektion lässt sich unabhängig von den Bewegungsregeln wählen. |
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
-**Stand.** Diese Spezifikation beschreibt den geplanten ersten spielbaren Release. Vor der Implementierung prüfen wir gemeinsam insbesondere R1 bis R6.
+**Stand.** Diese Spezifikation beschreibt den geplanten ersten spielbaren Release. Vor der Implementierung prüfen wir gemeinsam insbesondere R1 bis R8.
 
 ## 02 · Spielfeld und Regeln
 
-**S01 · Karte.** Wir sehen ein rechteckiges Raster von oben. Jede Zelle ist Boden oder ein undurchquerbares Hindernis. Auf Boden können ein Start, ein Kristall oder ein Portal liegen. Es gibt genau einen Start mit Blickrichtung, genau ein Portal und null bis zwölf Kristalle. Eine Zelle enthält höchstens eines dieser Elemente. Der Start bleibt nach dem Verlassen begehbar.
+**S01 · Karte.** Die Karte besteht aus einem rechteckigen Raster von Blocksäulen. Jede Säule hat eine ganzzahlige Höhe z von 0 bis 7. Ihre Oberseite ist begehbarer Boden oder ein gesperrtes Feld. Die Position der Figur wird als (x, y, z) beschrieben. Jede Grundposition (x, y) besitzt in Version 1 eine einzige Oberfläche. Damit sind Terrassen, Täler und Treppen möglich. Überhängende Wege, Tunnel unter anderen Wegen und freies Fliegen bleiben für später. Auf Boden können ein Start, ein Kristall oder ein Portal liegen. Es gibt genau einen Start mit Blickrichtung, genau ein Portal und null bis zwölf Kristalle. Eine Zelle enthält höchstens eines dieser Elemente. Der Start bleibt nach dem Verlassen begehbar.
 
-**S02 · Richtungen.** Norden ist oben. Der Roboter blickt nach Norden, Osten, Süden oder Westen. Ein Schritt geht in seine aktuelle Blickrichtung. Links und rechts beziehen sich immer auf den Roboter. Die Kamera dreht sich nie mit. Der Roboter zeigt seine Blickrichtung auch im Stillstand durch eine gut sichtbare Spitze.
+**S02 · Richtungen.** Norden bedeutet abnehmendes y, Osten zunehmendes x. Der Kompass zeigt die Lage von Norden im Bild. Der Roboter blickt nach Norden, Osten, Süden oder Westen. Ein Schritt geht in seine aktuelle Blickrichtung. Links und rechts beziehen sich immer auf den Roboter. Nur die Spielenden drehen die Kamera. Weder ein Richtungswechsel der Figur noch ein Funktionsaufruf dreht das Bild automatisch. Der Roboter zeigt seine Blickrichtung auch im Stillstand durch eine gut sichtbare Spitze.
 
 | Symbol im Programm | Aktion | Wirkung eines ausgeführten Befehls |
 |---|---|---|
-| F · Vor | Vorwärts | Ein Feld geradeaus gehen. |
+| F · Vor | Vorwärts | Ein Nachbarfeld voraus betreten, sofern der Höhenunterschied höchstens eine Stufe beträgt. |
 | L · Links | Linksdrehung | Auf dem Feld um 90° gegen den Uhrzeigersinn drehen. |
 | R · Rechts | Rechtsdrehung | Auf dem Feld um 90° im Uhrzeigersinn drehen. |
 | A · Funktion | Aufrufen | Die Befehle in A ausführen und danach im Hauptprogramm fortfahren. |
 
-**S03 · Kollision.** Ein Schritt über den Kartenrand oder in ein Hindernis stoppt den Versuch vor der Bewegung. Die Figur bleibt stehen. Der fehlerhafte Befehl und die blockierte Kante werden markiert. Drehen ist immer erlaubt.
+**S03 · Kollision.** Für F wird das waagerecht benachbarte Feld in Blickrichtung bestimmt. Liegt es gleich hoch oder genau eine Stufe höher oder tiefer, betritt die Figur in einem Schritt dessen Oberfläche. Die Animation zeigt Aufstieg oder Abstieg. Die Kosten bleiben ein Platz und ein Einzelbefehl. Es gibt keinen freien Fall und keinen separaten Sprungbefehl.
+
+Ein Schritt über den Kartenrand, auf ein gesperrtes Feld oder über eine Kante von mindestens zwei Höhenstufen stoppt den Versuch vor der Bewegung. Die Figur bleibt stehen. Der fehlerhafte Befehl und die blockierte Kante werden markiert. Bei einer zu hohen Stufe erscheint „Hier geht es zu weit hinauf“, bei einem Abgrund „Hier geht es zu weit hinunter“. Drehen ist immer erlaubt und verändert z nicht.
 
 **S04 · Sammeln.** Beim Betreten eines Kristallfelds wird dieser einmal automatisch eingesammelt. Die Anzeige nennt gesammelte und benötigte Anzahl. Alle Kristalle dürfen in beliebiger Reihenfolge besucht werden. Der letzte Kristall aktiviert das Portal. Bei null Kristallen ist es von Beginn an aktiv.
 
@@ -64,7 +68,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 
 **U01 · Einstieg.** Die Startseite bietet „Weiterspielen“, „Level wählen“, „Rätsel erzeugen“ und „Werkstatt“. Ohne Spielstand öffnet „Losspielen“ direkt die erste Aufgabe. Die Welt lässt sich jederzeit wählen. Eine Hilfe erklärt die Symbole anhand eines einzelnen Schritts und einer Drehung.
 
-**U02 · Spielansicht.** Im Querformat stehen Spielfeld und Programm nebeneinander. Im Hochformat folgt das Programm unter dem Feld. Der Aufbau bleibt in beiden Pixelwelten gleich.
+**U02 · Spielansicht.** Im Querformat stehen Spielfeld und Programm nebeneinander. Im Hochformat folgt das Programm unter dem Feld. Der Aufbau bleibt in allen Pixelwelten gleich. Neben dem Spielfeld liegen zwei eindeutig als Kameraaktionen gekennzeichnete Drehpfeile und ein Kompass. Die Befehlskarten für die Figur bleiben räumlich getrennt.
 
 ```text
 ‹ Level       03  Um die Ecke        Welt · Hilfe
@@ -77,13 +81,17 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
   Hinweis zur Aufgabe       Start   Schritt   Neu
 ```
 
-Die Skizze illustriert die Anordnung. Sie zeigt keine fertige Lösung. Pfeil, Raute, Ring und Block stehen für Figur, Kristall, Portal und Hindernis.
+Die Skizze zeigt schematisch die Anordnung der Bedienflächen. Die räumliche Ansicht ist in Abschnitt 07 dargestellt. Sie zeigt keine fertige Lösung. Pfeil, Raute, Ring und Block stehen für Figur, Kristall, Portal und Hindernis.
 
 **U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Erfolg bietet „Noch einmal“, „Knobelaufgabe“ sofern vorhanden und „Weiter“. Nach dem letzten Level geht es zur Werkstatt oder zum Generator.
 
 **U04 · Hilfe.** Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter Tipp demonstriert den nächsten Grundbefehl einer geprüften Lösung ab Start in einer getrennten Vorschau. Die Vorschau überschreibt keinen Entwurf. Keine automatische Musterlösung nach einem Fehlversuch.
 
-**U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar. Eine Textansicht beschreibt Position, Richtung, Nachbarfelder und Sammelstand. Reduzierte Bewegung deaktiviert Übergänge und Partikeleffekte.
+**U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar. Eine Textansicht beschreibt Position, Höhe, Richtung, Nachbarfelder und Sammelstand. Für das Feld voraus nennt sie beispielsweise „eine Stufe hoch“ oder „zwei Stufen tief, gesperrt“. Reduzierte Bewegung deaktiviert Übergänge und Partikeleffekte.
+
+**U06 · Welt drehen.** In Spieler und Werkstatt lässt sich die Kamera durch horizontales Ziehen mit Maus oder Finger um volle 360° um die senkrechte Weltachse bewegen. Beim Loslassen rastet die Ansicht in der nächsten der vier Eckansichten ein. Die beiden Kameratasten sowie Q und E außerhalb von Texteingaben drehen jeweils um 90°. Der Kompass stellt die Startausrichtung wieder her. Vertikales Ziehen verändert die Neigung nie. Zoomen verändert den Bildausschnitt bei gleicher Neigung.
+
+Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Weiter“ sie dort fort. Bei reduzierter Bewegung erfolgt der Ansichtswechsel ohne Kamerafahrt. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
 
 ## 05 · Level und Lernkurve
 
@@ -92,7 +100,7 @@ Die Skizze illustriert die Anordnung. Sie zeigt keine fertige Lösung. Pfeil, Ra
 | Kapitel | Vier Aufgaben in Reihenfolge | Lernziel |
 |---|---|---|
 | 1 · Erste Schritte | Geradeaus, erster Kristall, Linkskurve, Rechtskurve | Programmieren und Beobachten unterscheiden. |
-| 2 · Orientierung | Start nach Süden, um eine Wand, Sackgasse, zwei Kristalle | Aus Sicht der Figur planen und Fehler finden. |
+| 2 · Orientierung | Start nach Süden, eine Stufe hinauf, eine Stufe hinunter, Umweg um die Steilkante | Die Blickrichtung der Figur und die Höhe des nächsten Felds gemeinsam beachten. |
 | 3 · Umwege | Portal überqueren, Reihenfolge wählen, Kreuzung erneut besuchen, knapper Weg | Verstehen, dass der kürzeste Weg zum Portal nicht immer genügt. |
 | 4 · Muster | Treppe ausschreiben, eine Stufe als A, A versetzt wiederholen, Treppe mit engem Budget | Ein Muster erkennen und als Funktion nutzen. |
 
@@ -108,7 +116,7 @@ Die Skizze illustriert die Anordnung. Sie zeigt keine fertige Lösung. Pfeil, Ra
 
 **E01 · Einstieg.** „Neu“ öffnet ein leeres 6 × 5-Raster. Daneben gibt es „Öffnen“, „Kopie bearbeiten“ und „Datei importieren“. Mitgelieferte Aufgaben bleiben erhalten. Ein erzeugtes Rätsel lässt sich als Entwurf übernehmen.
 
-**E02 · Zeichnen.** Werkzeuge sind Boden, Wand, Start mit Blickrichtung, Kristall, Portal und Radierer. Antippen oder Streichen setzt Zellen. Pfeiltasten bewegen den Rastercursor, Eingabe wendet das Werkzeug an. Ein neuer Start oder ein neues Portal versetzt das bisherige. Radieren ergibt Boden. Ein Strich zählt als eine rückgängig zu machende Änderung. Vor dem Abschneiden belegter Felder beim Verkleinern zeigt die Werkstatt die betroffenen Zellen und verlangt Bestätigung.
+**E02 · Zeichnen.** Werkzeuge sind Boden, Wand, Höhe +1, Höhe −1, Start mit Blickrichtung, Kristall, Portal und Radierer. Neue Felder starten auf Höhe 0. Höhenwerkzeuge heben oder senken eine Säule samt Inhalt innerhalb der Grenzen 0 bis 7. Eine einblendbare Höhenzahl und markierte unpassierbare Kanten zeigen die Wirkung. Die Auswahl trifft die sichtbare Oberfläche auch nach Kameradrehung. Zum Drehen per Ziehen gibt es in der Werkstatt einen eigenen Kameramodus, damit dabei kein Feld bemalt wird. Antippen oder Streichen setzt Zellen. Pfeiltasten bewegen den Rastercursor, Eingabe wendet das Werkzeug an. Ein neuer Start oder ein neues Portal versetzt das bisherige. Radieren ergibt Boden auf der bisherigen Höhe. Ein Strich zählt als eine rückgängig zu machende Änderung. Vor dem Abschneiden belegter Felder beim Verkleinern zeigt die Werkstatt die betroffenen Zellen und verlangt Bestätigung.
 
 **E03 · Konfiguration.** Einstellbar sind Titel, Rastergröße, Übungsbudget, optionales Knobelbudget, Größe von A, Eindeutigkeitsziel und die Vorgabe „Funktion erforderlich“. Ein Weltwechsel verändert nur die Vorschau. Die Werkstatt zeigt strukturelle Fehler sofort mit anklickbarer Position.
 
@@ -133,9 +141,16 @@ Die Skizze illustriert die Anordnung. Sie zeigt keine fertige Lösung. Pfeil, Ra
 
 **W02 · Grafische Regeln.** Vorbild ist die verspielte Pixelkunst koreanischer 2D-Online-Rollenspiele der frühen 2000er. Kleine Figuren mit großen Köpfen und erkennbarer Blickrichtung, abgerundete Formen, farbige Konturen und warmes Licht von links oben prägen alle Welten. Details wie Pilze, Blüten, Kabel und Antennen sitzen vor allem am Bildrand. Die Lauffläche bleibt ruhig.
 
-Orthogonale Draufsicht auf das Raster, leicht von vorn gezeichnete Figuren und Objekte, quadratische Kacheln mit 32 × 32 Bildpunkten als Grundmaß und scharfe Pixelkanten. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
+Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestellt. Quadratische Oberseiten verwenden 32 × 32 Bildpunkte als Grundmaß für Pixeltexturen. Jede Höhenstufe ist im Modell etwa eine halbe Feldbreite hoch. Unterschiedlich helle Seitenflächen und klare Kanten machen Höhenwechsel erkennbar. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
 
-**W03 · Schnittstelle.** Die Auswahl liest alle mitgelieferten Welten aus einem gemeinsamen Verzeichnis. Ein Skin liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Bildatlas mit Ausschnitten je Rolle und Richtung sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
+**W07 · Kameravergleich.** Beide Bilder zeigen dasselbe 5 × 5-Modell mit vier Höhenlagen, gleicher Kameraneigung und gleicher Blickrichtung. Es handelt sich um statische Entwurfsbilder. Das leuchtende Portal demonstriert die Darstellung des aktiven Zustands unabhängig vom Sammelstand.
+
+![Dieselbe terrassierte Blockinsel links isometrisch und rechts perspektivisch](bilder/blockwelt.png)
+
+- **Isometrisch als Vorschlag für die Startansicht.** Die Kamera blickt diagonal auf das Raster, im Grundriss um 45° versetzt und um rund 35,264° zur Horizontalen geneigt. Die Parallelprojektion erhält die Größe gleicher Felder in der Ferne. Das erleichtert das Zählen und den Vergleich von Höhen. Während der freien Drehung bleibt die Projektion parallel. An den vier Rastpositionen ist sie exakt isometrisch.
+- **Perspektivisch als wählbare Alternative.** Bei gleicher Neigung werden entfernte Felder kleiner. Verlängerungen paralleler Rasterkanten laufen je nach Richtung auf verschiedene Fluchtpunkte zu. Das verstärkt den räumlichen Eindruck. Für beide Ansichten gelten dieselben Drehregeln aus U06.
+
+**W03 · Schnittstelle.** Die Auswahl liest alle mitgelieferten Welten aus einem gemeinsamen Verzeichnis. Ein Skin liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte und die Figur sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
 
 **W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Budget, Laufindex und Prüfergebnis bleiben erhalten. Die zuletzt verwendete Welt wird lokal gespeichert.
 
@@ -165,6 +180,13 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
   "id": "treppenlicht",
   "title": "Treppenlicht",
   "grid": ["##.###", "#....<", "####..", "##.*..", "##G*.."],
+  "heights": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 1],
+    [0, 0, 0, 2, 2, 2],
+    [0, 0, 3, 3, 3, 3]
+  ],
   "practiceBudget": 16,
   "challengeBudget": 7,
   "functionSlots": 4,
@@ -173,7 +195,7 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
 }
 ```
 
-**Treppenlicht am Tisch durchspielen.** Die Figur startet rechts oben auf dem Pfeil und blickt nach Westen. Für eine Stufe dreht sie sich nach links, geht vor, dreht sich nach rechts und geht wieder vor. So kommt sie jeweils ein Feld nach unten und eines nach links.
+**Treppenlicht am Tisch durchspielen.** Die Figur startet rechts oben auf dem Pfeil und blickt nach Westen. Für eine Stufe dreht sie sich nach links, geht vor, dreht sich nach rechts und geht wieder vor. So kommt sie pro Aufruf in der Kartenskizze eine Zeile nach Süden und ein Feld nach Westen. Der erste Schritt jeder Stufe führt zugleich eine Höhenlage hinauf.
 
 ```text
         x   0  1  2  3  4  5
@@ -185,16 +207,18 @@ Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Für den
     4       #  #  G  *  .  .
 ```
 
-| Zeitpunkt | Durchlaufene Felder (x, y) | Blick | Kristalle |
+| Zeitpunkt | Durchlaufene Felder (x, y, z) | Blick | Kristalle |
 |---|---|---|---|
-| Start | (5, 1) | West | 0 von 2 |
-| Nach dem ersten A | (5, 2) → (4, 2) | West | 0 von 2 |
-| Nach dem zweiten A | (4, 3) → (3, 3) | West | 1 von 2 |
-| Nach dem dritten A | (3, 4) → (2, 4) | West | 2 von 2, im Portal |
+| Start | (5, 1, 0) | West | 0 von 2 |
+| Nach dem ersten A | (5, 2, 1) → (4, 2, 1) | West | 0 von 2 |
+| Nach dem zweiten A | (4, 3, 2) → (3, 3, 2) | West | 1 von 2 |
+| Nach dem dritten A | (3, 4, 3) → (2, 4, 3) | West | 2 von 2, im Portal |
 
 Im Übungsmodus passt die ausgeschriebene Folge `LFRF LFRF LFRF` in 16 Plätze. Beim Knobeln passt `AAA` mit `A = LFRF` in sieben Plätze. Diese Vorführung zeigt eine Lösung. Die Eindeutigkeit muss der Prüfer gesondert nachweisen.
 
 **D02 · Raster.** Die erste Zeichenkette ist die oberste Zeile. Ursprung links oben, x nach rechts, y nach unten, Zählung ab null. Ein Zeichen pro Feld, gleiche Zeilenlängen, jeweils 1 bis 16 Spalten und Zeilen. Punkt bedeutet Boden, `#` Wand, `*` Kristall, `G` Portal. Genau eines von `^`, `>`, `v`, `<` markiert Start und Blickrichtung. Weitere Zeichen sind unzulässig.
+
+**D06 · Höhenmatrix.** `heights` enthält genau eine Zeile pro Rasterzeile und genauso viele Ganzzahlen je Zeile wie Felder in der Karte. `heights[y][x]` ist die Höhe z der Oberfläche und muss zwischen 0 und 7 liegen. Auch gesperrte Felder erhalten einen Wert für die Darstellung. Eine flache Karte verwendet ausschließlich Nullen. Kameraausrichtung und Projektion sind lokale Einstellungen und fehlen in der Leveldatei.
 
 **D03 · Grenzen.** `id` enthält 1 bis 64 Kleinbuchstaben a–z, Ziffern oder Bindestriche. Titel sind reiner Text mit 1 bis 80 Zeichen nach Entfernen äußerer Leerzeichen. Budgets sind ganzzahlig. Üben erlaubt 1 bis 64 Plätze. Knobeln erlaubt 1 bis 24 Plätze, höchstens so viele wie Üben, oder `null` für keinen Knobelmodus. `functionSlots` von 0 bis 6 gilt in beiden Modi. Null deaktiviert A.
 
@@ -204,7 +228,7 @@ Im Übungsmodus passt die ausgeschriebene Folge `LFRF LFRF LFRF` in 16 Plätze. 
 
 ## 09 · Was der Prüfer nachweisen muss
 
-**V01 · Formale Spielbarkeit.** Eine Karte ist strukturell gültig, wenn sie D01 bis D04 und S01 erfüllt. Vom Start müssen Portal und alle Kristalle auf begehbaren, horizontal oder vertikal benachbarten Feldern erreichbar sein. Eine Flutfüllung prüft das unabhängig vom Befehlsbudget. Abgetrennte leere Bodenflächen sind eine Warnung. Unerreichbare Ziele sind ein Fehler.
+**V01 · Formale Spielbarkeit.** Eine Karte ist strukturell gültig, wenn sie D01 bis D04 und S01 erfüllt. Vom Start müssen Portal und alle Kristalle über in Nord-, Ost-, Süd- oder Westrichtung benachbarte Bodenfelder erreichbar sein. Eine Kante ist genau dann begehbar, wenn der absolute Höhenunterschied höchstens eins ist. Die Flutfüllung, der Spieler und der Löser verwenden dieselbe Kantenregel aus S03. Eine Flutfüllung prüft das unabhängig vom Befehlsbudget. Abgetrennte leere Bodenflächen sind eine Warnung. Unerreichbare Ziele sind ein Fehler.
 
 **V02 · Lösbarkeit.** Eine Lösung besteht aus dem geordneten Paar Hauptreihe und Definition A. Fehlt A, ist ihre Definition leer. Das Programm erfüllt P01 bis P03 und erreicht genau nach seiner letzten Aktion den Erfolg S05. Der Prüfer muss eine konkrete Lösung liefern, die sich mit den Regeln des Spielers nachspielen lässt. Für den Übungsmodus muss er zusätzlich eine Lösung nur aus Grundbefehlen innerhalb des Übungsbudgets finden.
 
@@ -214,7 +238,7 @@ Im Übungsmodus passt die ausgeschriebene Folge `LFRF LFRF LFRF` in 16 Plätze. 
 |---|---|---|
 | Programm | Beide Reihen sind Zeichen für Zeichen identisch. | Maßgeblich für die Freigabe. |
 | Aktionen | Nach Ausschreiben aller A-Aufrufe steht dieselbe Folge aus F, L und R. | Zeigt unterschiedliche Schreibweisen derselben Bewegung. |
-| Weg | Dieselben besuchten Koordinaten in derselben Reihenfolge, inklusive Start und Wiederbesuchen, ohne Drehungen. | Zeigt alternative Routen. |
+| Weg | Dieselben besuchten Koordinaten (x, y, z) in derselben Reihenfolge, inklusive Start und Wiederbesuchen, ohne Drehungen. | Zeigt alternative Routen. |
 
 Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuchte Programmmenge. Ein optimales Programm minimiert belegte Plätze. Es muss weder den kürzesten Weg noch die wenigsten ausgeführten Schritte haben.
 
@@ -228,7 +252,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 10 · Suche, Nachweis und Grenzen
 
-**V06 · Grundbefehle.** Ohne A sucht der Prüfer in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Ein erfolgreicher Zustand hat keine Nachfolger. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
+**V06 · Grundbefehle.** Ohne A sucht der Prüfer in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine Nachfolger. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
 
 **V07 · Mit A.** Die Referenzsuche prüft steigende Gesamtkosten. Für jede erlaubte Länge von A betrachtet sie alle Wörter aus F, L und R und alle dazu passenden Hauptreihen aus F, L, R und A. Die leere Definition schließt Aufrufe aus. Nichtleere Definitionen müssen aufgerufen werden. Ein Aufruf wird mit denselben Einzelschritten wie im Spieler ausgewertet. Kollisionen und vorzeitige Zielankünfte mit Restbefehlen beenden den jeweiligen Zweig. Kein Teilprogramm darf sich selbst aufrufen. Damit ist der Suchraum endlich.
 
@@ -239,13 +263,13 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 - Eindeutigkeit im Budget oder Unlösbarkeit erfordert eine vollständige Suche im jeweiligen Bereich oder einen gleichwertigen mathematischen Nachweis.
 - Ein abgebrochener oder erschöpfter Lauf liefert für offene Fragen **ungeklärt**. Bereits bewiesene Teilergebnisse bleiben sichtbar. Ein ungeklärtes Pflichtkriterium verhindert die Freigabe.
 
-**V09 · Bericht.** Pro Modus stehen Regelversion, Prüferkennung, Fingerabdruck der geprüften Leveldaten, untersuchte Grenzen, Suchaufwand, Abschlussgrund, minimale Kosten soweit bekannt und bis zu zwei verschiedene Zeugen je Vergleich zur Verfügung. Beim Vergleich von Wegen werden die dazugehörigen Programme mitgeführt. Ein gespeicherter Bericht dient der Wiederholung und Diagnose. Ein Import vertraut ihm nicht.
+**V09 · Bericht.** Die Höhenmatrix geht in den Fingerabdruck ein. Höhenänderungen entwerten frühere Prüfergebnisse. Pro Modus stehen Regelversion, Prüferkennung, Fingerabdruck der geprüften Leveldaten, untersuchte Grenzen, Suchaufwand, Abschlussgrund, minimale Kosten soweit bekannt und bis zu zwei verschiedene Zeugen je Vergleich zur Verfügung. Beim Vergleich von Wegen werden die dazugehörigen Programme mitgeführt. Ein gespeicherter Bericht dient der Wiederholung und Diagnose. Ein Import vertraut ihm nicht.
 
 **V10 · Suchgrenze.** Vorgeschlagen sind zunächst eine Million untersuchte Suchknoten pro Auftrag und ein sichtbarer Abbruchknopf. Die Werkstatt kann die Grenze ausdrücklich erhöhen. Ein Lauf im Hintergrund darf Eingaben nicht blockieren. Für die Freigabe zählt die Vollständigkeit des Nachweises, unabhängig von der Rechenzeit.
 
 ## 11 · Rätselgenerator
 
-**G01 · Bedienelemente.** Schnellstart über „Einfach“, „Umwege“ oder „Muster“. Unter „Anpassen“ stehen Größe, Anzahl Kristalle, gewünschte Mindestzahl an Drehungen, Knobelbudget, Funktionsgröße, Eindeutigkeit und ein optionaler Startwert bereit. Der Startwert ist eine ganze Zahl von 0 bis 4294967295. Ohne Vorgabe erzeugt die App einen und zeigt ihn zum Teilen an.
+**G01 · Bedienelemente.** Schnellstart über „Einfach“, „Umwege“ oder „Muster“. Unter „Anpassen“ stehen Größe, Anzahl Kristalle, höchste erlaubte Höhenlage (0 bis 7), Mindestzahl der Höhenwechsel, gewünschte Mindestzahl an Drehungen, Knobelbudget, Funktionsgröße, Eindeutigkeit und ein optionaler Startwert bereit. Der Startwert ist eine ganze Zahl von 0 bis 4294967295. Ohne Vorgabe erzeugt die App einen und zeigt ihn zum Teilen an.
 
 | Vorgabe | Karte | Kristalle | Knobelplätze | Ziel |
 |---|---|---|---|---|
@@ -253,9 +277,9 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 | Umwege | 6 × 5 | 2 | 7–12 | Mindestens drei Drehungen, A aus, optimal eindeutig |
 | Muster | 6 × 5 | 2 | 6–8 | A mit vier Plätzen nötig, im Budget eindeutig |
 
-**G02 · Erzeugen.** Der Generator wählt zunächst eine lösbare Route oder ein wiederholtes Befehlsmuster, platziert die Figur, Kristalle und das Portal und ergänzt Hindernisse sowie alternative Wege. Die Zielroute ist nur ein Vorschlag. Der unabhängige Prüfer sucht auch nach Abkürzungen und alternativen Programmen. Die gewählte Schwierigkeit bezieht sich auf nachgewiesene Lösungen.
+**G02 · Erzeugen.** Der Generator wählt zunächst eine lösbare Route oder ein wiederholtes Befehlsmuster, platziert die Figur, Kristalle und das Portal und ergänzt Hindernisse sowie alternative Wege. Auf der Zielroute wird jeder Höhenwechsel auf eine Stufe begrenzt. Außerhalb dürfen steile Kanten Abkürzungen verhindern. „Einfach“ startet ebenerdig, „Umwege“ und „Muster“ verwenden standardmäßig die Höhen 0 bis 3 und mindestens einen Höhenwechsel. Die Zielroute ist nur ein Vorschlag. Der unabhängige Prüfer sucht auch nach Abkürzungen und alternativen Programmen. Die gewählte Schwierigkeit bezieht sich auf nachgewiesene Lösungen.
 
-**G03 · Auswählen.** Akzeptiert werden nur Kandidaten mit bestandenen Pflichtprüfungen, zusammenhängendem Boden, mindestens einer Richtungsänderung und mindestens drei verschiedenen betretenen Feldern. Im Profil „Muster“ muss die optimale Lösung A mindestens zweimal verwenden und Plätze sparen. Die Drehvorgabe gilt für jede kürzeste Programmlösung. Für die Profile gelten die angegebenen Kostenbereiche für das kürzeste Programm. Das Knobelbudget entspricht dort diesen Mindestkosten. Im Übungsmodus gibt es bis zu acht zusätzliche Plätze über der kürzesten Lösung ohne A, maximal 64. Von mehreren Kandidaten bevorzugt die Auswahl neue Wege und verschiedene Sammelreihenfolgen. Rotierte oder gespiegelte Duplikate der letzten 20 erzeugten Karten werden verworfen. Ein Prüfergebnis ersetzt keine pädagogische Erprobung.
+**G03 · Auswählen.** Akzeptiert werden nur Kandidaten mit bestandenen Pflichtprüfungen, zusammenhängendem Boden, mindestens einer Richtungsänderung und mindestens drei verschiedenen betretenen Feldern. Im Profil „Muster“ muss die optimale Lösung A mindestens zweimal verwenden und Plätze sparen. Die Mindestzahlen für Drehungen und Höhenwechsel müssen für jede kürzeste Programmlösung gelten. Als Höhenwechsel zählt ein Schritt mit Änderung von z. Beim Prüfen auf Duplikate wird die Höhenmatrix zusammen mit den Feldern gedreht oder gespiegelt. Für die Profile gelten die angegebenen Kostenbereiche für das kürzeste Programm. Das Knobelbudget entspricht dort diesen Mindestkosten. Im Übungsmodus gibt es bis zu acht zusätzliche Plätze über der kürzesten Lösung ohne A, maximal 64. Von mehreren Kandidaten bevorzugt die Auswahl neue Wege und verschiedene Sammelreihenfolgen. Rotierte oder gespiegelte Duplikate der letzten 20 erzeugten Karten werden verworfen. Ein Prüfergebnis ersetzt keine pädagogische Erprobung.
 
 **G04 · Wiederholbarkeit.** Gleiche Generatorversion, Parameter, Startwert und Ausschlussliste ergeben dasselbe Ergebnis. Die Ausschlussliste ist in einem expliziten Wiederholungsmodus leer. Zur exakten Weitergabe dient die Leveldatei. Pro Auftrag höchstens 500 Kandidaten. Vorschläge mit widersprüchlichen Parametern, etwa mehr Kristallen als freien Feldern, werden vor der Suche mit Begründung abgewiesen. Bei Abbruch oder ausbleibendem Treffer folgt eine Meldung mit konkreten Optionen wie „Mehr Plätze erlauben“. Kein stilles Lockern der Regeln.
 
@@ -263,7 +287,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 12 · Browser-Architektur und Betrieb
 
-**T01 · Stack-Vorschlag.** Eine statisch auslieferbare Browser-App mit TypeScript, [Vite](https://vite.dev/guide/) und [React](https://react.dev/learn/extracting-state-logic-into-a-reducer). React verwaltet Menüs, Programmreihen und Editorwerkzeuge. Canvas 2D zeichnet das Raster mit [scharfen Pixelkanten](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look). Programm und Werkzeuge bleiben zugängliche HTML-Bedienelemente. Die kleinen Raster und die rundenweise Darstellung kommen ohne Physiksystem aus.
+**T01 · Stack-Vorschlag.** Eine statisch auslieferbare Browser-App mit TypeScript, [Vite](https://vite.dev/guide/) und [React](https://react.dev/learn/extracting-state-logic-into-a-reducer). React verwaltet Menüs, Programmreihen und Editorwerkzeuge. [Three.js](https://threejs.org/) zeichnet die Blockwelt mit WebGL 2, einer orthografischen und einer perspektivischen Kamera. Beide nutzen dieselbe Szene und denselben Drehpunkt in der Kartenmitte. Pixeltexturen behalten durch Nächster-Nachbar-Filterung scharfe Kanten. Für die Feldwahl in der Werkstatt wird der Blickstrahl mit den Blockoberseiten geschnitten. Programm und Werkzeuge bleiben zugängliche HTML-Bedienelemente. Die kleinen Raster und die rundenweise Darstellung kommen ohne Physiksystem aus.
 
 | Baustein | Verantwortung | Darf nicht entscheiden über |
 |---|---|---|
@@ -282,7 +306,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
-**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen oder Skinwechsel lässt ihn bestehen. Änderungen an Raster oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
+**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) hält lokale Karten, Entwürfe, Einstellungen und Fortschritt. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung, spielrelevanten Karteninhalt und Modus. Umbenennen oder Skinwechsel lässt ihn bestehen. Änderungen an Raster, Höhen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
@@ -296,7 +320,7 @@ Die Auswertung von Aktionen und Wegen bezieht sich jeweils auf dieselbe untersuc
 
 ## 14 · Abnahmebeispiele und Review
 
-Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht angegeben, ist A deaktiviert. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld.
+Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht angegeben, ist A deaktiviert. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
 
 | ID | Eingabe oder Handlung | Erwartung |
 |---|---|---|
@@ -314,7 +338,12 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A12 | Treppenlicht nach Schritt fünf auf Einhorn umstellen | Position, Richtung, Aufrufstelle und Sammelstand bleiben bestehen. Weiter führt zum identischen Ziel. |
 | A13 | Exportieren, neu importieren, erneut prüfen | Gleiche Karte und Regeln, gleiche Lösungsmengen. |
 | A14 | Offline neu laden und ein Rätsel erzeugen | Spielen, Prüfen, Speichern und Wiederöffnen ohne Netzwerk möglich. |
+| A15 | `>.*G`, Höhen 0, 1, 2, 1 | FFF sammelt oben den Kristall und endet nach dem Abstieg im Portal. |
+| A16 | `>G`, Höhen 0, 2 oder 2, 0 | In beiden Richtungen gesperrt. Editor, Spieler und Prüfer erkennen dieselbe Kante. |
+| A17 | Treppenlicht jeweils viermal um 90° drehen, in beiden Projektionen | Ursprünglicher Bildwinkel kehrt zurück. Die Neigung bleibt gleich. AAA besucht dieselben Raumkoordinaten wie in D01. |
+| A18 | Während eines Laufs die Welt horizontal drehen, danach vertikal ziehen | Pause an der Befehlsgrenze, keine Neigungsänderung. Weiter setzt ohne verlorenen oder doppelten Schritt fort. |
+| A19 | Eine Säule im gedrehten Editor anheben, bis sie einen Weg sperrt | Die richtige Zelle ändert sich. Der alte Bericht verfällt. Export und Import erhalten die Höhen. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A14 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A19 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
 
-**Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.
+**Gemeinsames Review.** Zuerst klären wir R1 bis R8, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.

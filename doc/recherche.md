@@ -8,6 +8,8 @@ In der offiziellen iOS-Beschreibung nennt der WDR das Minispiel **Maus-Roboter-S
 
 Die nützlichsten Details zur Spielpraxis kommen aus datierten Rezensionen. Sie dokumentieren Erfahrungen mit einzelnen Versionen. Eine vollständige Anleitung und ein aktueller, selbst durchgespielter Stand liegen hier nicht vor.
 
+**Beobachtung aus dem Review.** Der Auftraggeber beschreibt eine dreidimensionale Blockwelt. Ob die App dafür eine isometrische oder eine perspektivische Kamera verwendet, bleibt offen. Der [Kameravergleich](bilder/blockwelt.png) zeigt eigene Entwürfe. Die Höhenregeln und die drehbare Ansicht sind Vorschläge für unser Spiel.
+
 ## Was lässt sich über die Mechanik sagen?
 
 | Frage | Befund | Belegstärke |
