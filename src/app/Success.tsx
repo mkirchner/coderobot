@@ -1,3 +1,4 @@
+import { controlKey } from '../pult/Artwork'
 import { Diamond, Footprints, LevelGrid, NextArrow } from './Icons'
 import PixelNumber from './PixelNumber'
 import { Glyph } from '../pult/Glyph'
@@ -42,7 +43,7 @@ function Celebration() {
 
 export default function Success({ crystals, steps, onNext, onReplay, onHome, onClose }: SuccessProps) {
   return <Modal title="Geschafft!" className="victory" closeOnBackdrop onClose={onClose}>
-    <div className="victory-content">
+    <div className="victory-content p-frame">
       <Celebration />
       <h2 tabIndex={-1}><img src={heading} alt="Geschafft!" /></h2>
       <div className="victory-stats">
@@ -54,9 +55,9 @@ export default function Success({ crystals, steps, onNext, onReplay, onHome, onC
         </div>
       </div>
       <div className="victory-actions">
-        <button aria-label="Levelauswahl" onClick={onHome}><LevelGrid /></button>
-        <button aria-label="Noch einmal" onClick={onReplay}><Glyph code="reset" /></button>
-        <button aria-label="Weiter" disabled={!onNext} onClick={onNext}><NextArrow /></button>
+        <button {...controlKey()} aria-label="Levelauswahl" onClick={onHome}><LevelGrid /></button>
+        <button {...controlKey()} aria-label="Noch einmal" onClick={onReplay}><Glyph code="reset" /></button>
+        <button {...controlKey('green')} aria-label="Weiter" disabled={!onNext} onClick={onNext}><NextArrow /></button>
       </div>
     </div>
   </Modal>

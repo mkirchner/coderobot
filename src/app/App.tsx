@@ -1,3 +1,4 @@
+import { controlKey } from '../pult/Artwork'
 import { useState } from 'react'
 import type { Level, Program } from '../core'
 import { Home, levels, Settings } from '../menus'
@@ -44,7 +45,7 @@ export default function App({ initial }: { initial: Profile }) {
     {help && <Help section={settings ? 'prefs' : 'home'} onClose={() => setHelp(false)} />}
     {warning && <Dialog title="Speichern fehlgeschlagen" onClose={() => setWarning(false)}>
       <p>Deine Änderungen bleiben nur bis zum Schließen oder Neuladen erhalten.</p>
-      <a className="game-action" download="roboter-spielstand.json"
+      <a {...controlKey()} download="roboter-spielstand.json"
         href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(profile))}>
         Spielstand sichern
       </a>

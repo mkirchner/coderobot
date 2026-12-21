@@ -159,7 +159,7 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 *Der [frühere Entwurf](bilder/programm.png) mit gezogener Kachel ist überholt. Die älteren Detailbilder unten veranschaulichen nur noch den Aufbau von Scrollbereich und Funktionswahl.*
 
-**Feste Leisten und Register.** Befehlsleiste und Steuerleiste haben denselben warmen dunkelbraunen Hintergrund und dieselbe goldene Einfassung mit abgesetzten Ecken. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
+**Feste Leisten und Register.** Befehlsleiste und Steuerleiste haben denselben warmen dunkelbraunen Hintergrund und dieselbe goldene Einfassung mit abgesetzten Ecken. Unter der Steuerleiste bleibt der Hintergrund der Spielwelt sichtbar. Die scrollenden Register dazwischen sitzen in dünn umrandeten, dunklen Kästen. So sind die Funktionskästen auch dann erkennbar, wenn sie direkt unter die Befehlsleiste scrollen.
 
 - Oben tragen alle Befehle dasselbe Creme und dieselbe dunkle Symbolfarbe wie „Reset“. Lichtkante und dunkler Absatz heben die Tasten vom Hintergrund ab.
 - Vorwärts-, Links-, Rechts- und U-Pfeil haben gleich breite Schäfte und ausgefüllte, direkt angesetzte Spitzen. Der U-Pfeil beginnt unten links, führt im Bogen über die Mitte und zeigt rechts nach unten. Der offene Bogen unterscheidet ihn vom Kreispfeil für „Reset“ in der unteren Leiste.
@@ -178,6 +178,8 @@ Die Auswahl wirkt sofort und wird lokal nach T06 gespeichert. „Zurück“ und 
 
 ![Links die Auswahl zwischen Funktion 1 und 2 am dritten Register. Rechts steht dort der gewählte Aufruf von Funktion 2.](bilder/funktionswahl.png)
 
+**Dialoge und Hinweise im Spielfeld.** Rahmen, Ecken und Nieten entsprechen der Steuerleiste. Die Tasten haben dieselbe Lichtkante und denselben dunklen Absatz wie die Steuertasten. Das gilt auch für die Funktionswahl und die Korrektur bei einem Fehler.
+
 **U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Der goldene Cursor kennzeichnet den Platz für die Eingabe. Während der Ausführung übernimmt ein mintgrüner Pfeil die Markierung des laufenden Befehls. Bei einem Fehler wird die Markierung rot.
 
 **Erfolgsbildschirm.** Nach der Landung auf dem aktiven Portal öffnet sich die Tafel „Geschafft!“ im Pixelstil. Eine Reihe zeigt die Zahl der gesammelten Kristalle mit einem Diamanten dahinter und die Zahl der ausgeführten Grundbefehle mit Fußspuren dahinter. Auch null Kristalle erhalten eine Pixelziffer.
@@ -194,7 +196,7 @@ Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter 
 
 **U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar.
 
-**U06 · Welt drehen.** In der Spielansicht dreht horizontales Ziehen mit Maus oder Finger direkt auf der Grafik die Welt um die senkrechte Achse. Sie folgt der horizontalen Bewegung in beide Richtungen über volle 360°. Beim Loslassen rastet die Ansicht in der nächsten der vier Eckansichten ein. Vertikales Ziehen verändert die Neigung nie. Zoomen verändert den Bildausschnitt bei gleicher Neigung. In der Werkstatt gilt die Geste im Kameramodus aus E02.
+**U06 · Welt drehen.** In der Spielansicht dreht horizontales Ziehen mit Maus oder Finger direkt auf der Grafik die Welt um die senkrechte Achse. Sie folgt der horizontalen Bewegung in beide Richtungen über volle 360°. Beim Loslassen rastet die Ansicht in der nächsten der vier Eckansichten ein. Vertikales Ziehen verändert die Neigung nie. Mausrad, Zweifingergesten sowie die Plus- und Minustaste ändern den Maßstab der Spielwelt nicht. In der Werkstatt gilt die Geste im Kameramodus aus E02.
 
 Ein kleiner Kompass unten rechts im Spielfeld zeigt Norden an. Antippen oder Anklicken stellt die Standardansicht aus W07 wieder her. Dabei bleiben Programm und Spielfortschritt erhalten. Der Kompass ist das einzige sichtbare Bedienelement zur Ausrichtung der Kamera. Die Drehpfeile der Befehlsleiste steuern ausschließlich den Roboter. Per Tastatur drehen Q und E außerhalb von Texteingaben die Ansicht um jeweils 90°. Der fokussierte Kompass reagiert auf Eingabe und Leertaste.
 
@@ -252,7 +254,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 **W02 · Grafische Regeln.** Vorbild ist die verspielte Pixelkunst koreanischer 2D-Online-Rollenspiele der frühen 2000er. Der kleine Roboter mit großem Kopf und klarer Blickrichtung, abgerundete Formen, farbige Konturen und warmes Licht von links oben prägen alle Welten. Details wie Pilze, Blüten, Kabel und Antennen sitzen vor allem am Bildrand. Die Lauffläche bleibt ruhig.
 
-Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestellt. Quadratische Oberseiten verwenden 32 × 32 Bildpunkte als Grundmaß für Pixeltexturen. Jede Höhenstufe ist im Modell etwa eine halbe Feldbreite hoch. Unterschiedlich helle Seitenflächen und klare Kanten machen Höhenwechsel erkennbar. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Eine Karte wird nach Möglichkeit ganz angezeigt. Bei großen Karten sind Zoom, Verschieben und automatische Nachführung vorgesehen.
+Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestellt. Quadratische Oberseiten verwenden 32 × 32 Bildpunkte als Grundmaß für Pixeltexturen. Jede Höhenstufe ist im Modell etwa eine halbe Feldbreite hoch. Unterschiedlich helle Seitenflächen und klare Kanten machen Höhenwechsel erkennbar. Die Figur hat vier eindeutig unterscheidbare Ansichten. Boden, Wand und Sammelobjekt haben verschiedene Silhouetten. Dekoration darf keine Zelle verdecken. Die Kamera passt die gesamte Karte an die verfügbare Fläche an.
 
 **Ausrichtung des Portals.** Der Torbogen steht quer zum Weg. Auf einem Ost-West-Weg stehen die Pfosten nördlich und südlich der Feldmitte, auf einem Nord-Süd-Weg westlich und östlich. Als Zugang zählt jedes begehbare Nachbarfeld, von dem der Roboter mit F oder S ins Portal gelangt. Die Achse mit mehr Zugängen bestimmt die Wegrichtung. Bei Gleichstand entscheidet die längere gerade Strecke auf Portalhöhe, danach die Nord-Süd-Achse. Das Tor bleibt beim Drehen der Kamera und beim Aktivieren fest auf dem Feld ausgerichtet. Die Figur kann das Portal weiterhin aus jeder nach S03 zulässigen Richtung betreten.
 
@@ -260,7 +262,7 @@ Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestel
 
 Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 Feldbreiten dick. Die schlankere Basis ist rein dekorativ. Abstände zwischen begehbaren Höhenstufen, Sprungregeln und Kollisionsgrenzen bleiben unverändert.
 
-**W07 · Isometrische Kamera.** Spieler und Werkstatt verwenden eine orthografische Kamera. Sie blickt diagonal auf das Raster, im Grundriss um 45° versetzt und um rund 35,264° zur Horizontalen geneigt. Die Parallelprojektion erhält die Größe gleicher Felder in der Ferne. Während der horizontalen Drehung bleibt die Projektion parallel. Auch zwischen den Rastpositionen und beim Ausrichten per Kompass bleibt der gewählte Zoom gleich. An den vier Rastpositionen ist sie exakt isometrisch. Die Bedienung beschreibt U06.
+**W07 · Isometrische Kamera.** Spieler und Werkstatt verwenden eine orthografische Kamera. Sie blickt diagonal auf das Raster, im Grundriss um 45° versetzt und um rund 35,264° zur Horizontalen geneigt. Die Parallelprojektion erhält die Größe gleicher Felder in der Ferne. Während der horizontalen Drehung bleibt die Projektion parallel. Auch zwischen den Rastpositionen und beim Ausrichten per Kompass bleibt der Maßstab gleich. An den vier Rastpositionen ist sie exakt isometrisch. Die Bedienung beschreibt U06.
 
 Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausgewählt. Die rechte Ansicht bleibt als Entwurfsalternative dokumentiert. Im Spiel gibt es keinen Perspektivwechsel.
 

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { BASICS, CALLS, validateProgram, type ExpandedCommand, type Level, type Program } from '../core'
-import { Frame, Key, Rail, Well } from './Artwork'
+import { controlKey, Frame, Key, Well } from './Artwork'
 import { FunctionPicker } from './FunctionPicker'
 import { Glyph, names } from './Glyph'
 import { at, complete, groupName, planEdit, removeTile, rowsOf, selectSlot, type Edit, type Slot, type Source } from './edit'
@@ -181,10 +181,10 @@ export default function Pult({ level, program, onChange, active, running, error,
     {code:'clear', blocked:!enabled, action:() => commit({main:[],functions:level.functionSlots.map(() => [])},{group:0,index:0})},
   ] as const
   const controls = [
-    {code:'play', blocked:running || !!invalid, action:onStart},
-    {code:'step', blocked:running || !!invalid, action:onStep},
-    {code:'stop', blocked:!running, action:onStop},
-    {code:'reset', blocked:false, action:onReset},
+    {code:'play', color:'green', blocked:running || !!invalid, action:onStart},
+    {code:'step', color:'blue', blocked:running || !!invalid, action:onStep},
+    {code:'stop', color:'red', blocked:!running, action:onStop},
+    {code:'reset', color:'cream', blocked:false, action:onReset},
   ] as const
   const anchor = pending && buttonFor(pending.slot)
 
@@ -210,7 +210,6 @@ export default function Pult({ level, program, onChange, active, running, error,
     }}
     onBlur={() => setTip(undefined)}>
     <div role="group" aria-label="Befehle" className="p-rail p-sources">
-      <Rail/>
       {sources.map(code => <button key={code} type="button" className="p-key" data-row="0"
         aria-label={names[code]} data-tip={names[code]} aria-disabled={running}
         ref={code === 'call' ? callButton : undefined}
@@ -266,17 +265,16 @@ export default function Pult({ level, program, onChange, active, running, error,
     </div>
 
     <div role="group" aria-label="Steuerung" className="p-rail p-dock">
-      <Rail dock/>
-      {controls.map(({code,blocked,action}) => {
+      {controls.map(({code,color,blocked,action}) => {
         const reason = (code === 'play' || code === 'step') && invalid
-        return <button key={code} type="button" className="p-key" data-row={rowNumber}
+        return <button key={code} type="button" {...controlKey(color)} data-row={rowNumber}
           aria-label={names[code]} aria-disabled={blocked} data-tip={names[code]}
           onClick={() => {
             dismiss()
             if (reason) setNotice(reason)
             if (!blocked) action()
           }}>
-          <Key code={code} scale={Math.round((code === 'step' || code === 'play' ? 4 : 3)*unit)}/>
+          <Glyph code={code} scale={Math.round((code === 'step' || code === 'play' ? 4 : 3)*unit)}/>
         </button>
       })}
     </div>

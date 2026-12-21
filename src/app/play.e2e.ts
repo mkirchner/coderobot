@@ -2,6 +2,28 @@ import { test, expect, type Page } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const success = (page: Page) => page.getByRole('dialog', { name: 'Geschafft!' })
+async function checkControls(page: Page) {
+  const dock = page.locator('.p-dock')
+  const rail = await dock.evaluate(el => getComputedStyle(el).borderImageSource)
+  const controls = await dock.locator('button').evaluateAll(nodes =>
+    nodes.map(node => getComputedStyle(node).borderImageSource))
+  expect(rail).not.toBe('none')
+  expect(controls).toHaveLength(4)
+  expect(controls).not.toContain('none')
+  const panels = page.locator('.game-dialog, .victory-content, .p-picker, [role=alert]')
+  await expect(panels).toHaveCSS('border-image-source', rail)
+  const actions = await panels.locator('button, a').evaluateAll(nodes => nodes.map(node => {
+    const css = getComputedStyle(node)
+    return { image: css.borderImageSource, slice: css.borderImageSlice, size: Math.min(node.clientWidth, node.clientHeight) }
+  }))
+  expect(actions.length).toBeGreaterThan(0)
+  for (const action of actions) {
+    expect(controls).toContain(action.image)
+    expect(action.slice).toContain('fill')
+    expect(action.size).toBeGreaterThanOrEqual(44)
+  }
+}
+
 async function checkResult(page: Page, crystals: string, steps: string) {
   const panel = success(page)
   const heading = panel.getByRole('heading', { name: 'Geschafft!' })
@@ -17,6 +39,7 @@ async function checkResult(page: Page, crystals: string, steps: string) {
 
   const actions = panel.getByRole('button')
   await expect(actions).toHaveCount(3)
+  await checkControls(page)
   for (const [i, name] of ['Levelauswahl', 'Noch einmal', 'Weiter'].entries()) {
     await expect(actions.nth(i)).toHaveAccessibleName(name)
     await expect(actions.nth(i).locator('svg')).toBeInViewport({ ratio: 1 })
@@ -92,6 +115,7 @@ test('Fehler auf dem Handy verbessern, Erfolg schließen und weiterspielen', asy
   await button(page, 'Losspielen').click()
   await fill(page, ['Sprung', 'Vor', 'Vor'])
   await button(page, 'Start').click()
+  await checkControls(page)
   await button(page, 'Prüfe Schritt 1.').click()
   const wrong = button(page, 'Hauptprogramm 01, Sprung')
   await expect(wrong).toBeFocused()
@@ -137,4 +161,22 @@ test.describe('Erfolg auf dem Touchscreen', () => {
     await button(page, 'Weiter').tap()
     await expect(button(page, 'Level 03')).toHaveText('03')
   })
+})
+
+test('Dialoge und Funktionswahl verwenden die Tasten der Steuerleiste', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/')
+  await button(page, 'Level 16, noch offen').click()
+  await button(page, 'Losspielen').click()
+  await button(page, 'Funktion aufrufen').click()
+  await checkControls(page)
+  await page.keyboard.press('Escape')
+  await button(page, 'Hilfe').click()
+  await checkControls(page)
+  await button(page, 'Verstanden').click()
+  await button(page, 'Level 16').click()
+  await checkControls(page)
+  await button(page, 'Level prüfen').click()
+  await expect(button(page, 'Eine Lösung zeigen')).toBeVisible()
+  await checkControls(page)
 })

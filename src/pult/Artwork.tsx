@@ -1,35 +1,23 @@
-import { memo, type ReactNode } from 'react'
+import { memo, type CSSProperties, type ReactNode } from 'react'
 import { Glyph, type GlyphCode } from './Glyph'
 
 // The reference uses two stair steps per corner. The same geometry is reused
 // for bezels, embedded tiles and shadows. Coordinates are in design pixels.
-function box(x: number, y: number, w: number, h: number, fill: string, cut: number) {
+function boxPath(x: number, y: number, w: number, h: number, cut: number) {
   const d = cut / 2
-  return <path fill={fill} d={`M${x+cut} ${y} h${w-2*cut} v${d} h${d} v${d} h${d}
+  return `M${x+cut} ${y} h${w-2*cut} v${d} h${d} v${d} h${d}
     v${h-2*cut} h-${d} v${d} h-${d} v${d} h-${w-2*cut} v-${d} h-${d} v-${d} h-${d}
-    v-${h-2*cut} h${d} v-${d} h${d}z`} />
+    v-${h-2*cut} h${d} v-${d} h${d}z`
+}
+
+function box(x: number, y: number, w: number, h: number, fill: string, cut: number) {
+  return <path fill={fill} d={boxPath(x,y,w,h,cut)} />
 }
 
 function Art({ w, h, children }: { w: number; h: number; children: ReactNode }) {
   return <svg className="p-art" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none"
     shapeRendering="crispEdges" aria-hidden="true" focusable="false">{children}</svg>
 }
-
-export const Rail = memo(function Rail({ dock = false }: { dock?: boolean }) {
-  const w = 494, h = dock ? 102 : 124
-  return <Art w={w} h={h}>
-    {box(-3,-3,w+6,h+8,'#0e1028',16)}
-    {box(0,0,w,h,'#dfa96e',16)}
-    {box(4,4,w-8,h-8,'#382e4c',12)}
-    {box(5,5,w-10,h-16,'#5f4756',10)}
-    <rect x={16} width={w-32} height={3} fill="#ffe6ad"/>
-    {[15,w-15].flatMap(x => [15,h-16].map(y => <g key={x+'-'+y}>
-      {box(x-5,y-5,10,10,'#191931',2)}
-      <rect x={x-3} y={y-3} width={6} height={6} fill="#dfa96e"/>
-      <rect x={x-3} y={y-3} width={6} height={2} fill="#ffe6ad"/>
-    </g>))}
-  </Art>
-})
 
 export const Frame = memo(function Frame({ height: h, fn }: { height: number; fn: boolean }) {
   return <Art w={478} h={h}>
@@ -67,44 +55,52 @@ export const Well = memo(function Well({ code, scale, cursor = false }: {
   </>
 })
 
-const colors: Partial<Record<GlyphCode, string[]>> = {
-  play: ['#6fe2a1','#359f78','#bdffdb'],
-  step: ['#8dd0fc','#577dbb','#daf4ff'],
-  stop: ['#ff817f','#b14662','#ffd2b8'],
-  reset: ['#ffedcb','#c59268','#fffbe1'],
+// Slice the original 107 × 76 control at its flat edges. Long dialog labels
+// can stretch the center without stretching the steps or the five-pixel shadow.
+function controlImage(face: string, shade: string, glint: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="107" height="81" shape-rendering="crispEdges">
+    <path fill="#302843" d="${boxPath(0,5,107,76,10)} ${boxPath(0,0,107,76,10)}"/>
+    <path fill="${shade}" d="${boxPath(4,4,99,68,7)}"/>
+    <path fill="${face}" d="${boxPath(4,4,99,63,7)}"/>
+    <rect x="12" y="4" width="83" height="3" fill="${glint}"/>
+  </svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
+const controls = {
+  green: controlImage('#6fe2a1','#359f78','#bdffdb'),
+  blue: controlImage('#8dd0fc','#577dbb','#daf4ff'),
+  red: controlImage('#ff817f','#b14662','#ffd2b8'),
+  cream: controlImage('#ffedcb','#c59268','#fffbe1'),
+}
+
+export function controlKey(color: keyof typeof controls = 'cream', style?: CSSProperties) {
+  return { className: 'p-key p-control', style: { borderImageSource: controls[color], ...style } }
 }
 
 export const Key = memo(function Key({ code, scale, wide }: {
   code: GlyphCode; scale: number; wide?: boolean
 }) {
-  const control = colors[code]
-  const [face, shade, glint] = control ?? colors.reset!
-  const w = control ? 107 : wide ? 80 : 66, h = control ? 76 : 79
-  const edge = control ? '#302843' : '#10152c'
-  const inset = control ? 4 : 3
+  const w = wide ? 80 : 66, h = 79
   return <>
     <Art w={w} h={h}>
-      {box(0,5,w,h,edge,10)}
-      {box(0,0,w,h,edge,10)}
-      {box(inset,inset,w-2*inset,h-2*inset,shade,control ? 7 : 8)}
-      {box(inset,inset,w-2*inset,h-(control ? 13 : 14),face,control ? 7 : 8)}
-      <rect x={12} y={inset} width={w-24} height={control ? 3 : 4} fill={glint}/>
-      {!control && [-8,0,8].map(x => <rect key={x} x={w/2+x-2} y={h-9} width={4} height={4} fill="#85563d"/>)}
+      {box(0,5,w,h,'#10152c',10)}
+      {box(0,0,w,h,'#10152c',10)}
+      {box(3,3,w-6,h-6,'#c59268',8)}
+      {box(3,3,w-6,h-14,'#ffedcb',8)}
+      <rect x={12} y={3} width={w-24} height={4} fill="#fffbe1"/>
+      {[-8,0,8].map(x => <rect key={x} x={w/2+x-2} y={h-9} width={4} height={4} fill="#85563d"/>)}
     </Art>
     <Glyph code={code} scale={scale}/>
   </>
 })
 
-export function PopupFrame({ count, tip, above }: { count: number; tip: number; above: boolean }) {
+export function PopupTip({ count, tip, above }: { count: number; tip: number; above: boolean }) {
   const w = 40 + 116 * count
   return <Art w={w} h={121}>
-    {box(4,9,w,121,'#0c0926b0',16)}
-    {box(0,0,w,121,'#100e28',16)}
-    {box(3,3,w-6,115,'#e4b07e',14)}
-    {box(7,7,w-14,107,'#302843',10)}
     <g transform={above ? 'translate(0 121) scale(1 -1)' : ''}>
       {Array.from({length: 5},(_,i) => <rect key={i} x={tip-3-4*i} y={-13+4*i}
-        width={6+i*8} height={4} fill="#e4b07e"/>)}
+        width={6+i*8} height={4} fill="#dfa96e"/>)}
     </g>
   </Art>
 }

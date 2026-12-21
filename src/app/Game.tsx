@@ -1,3 +1,4 @@
+import { controlKey } from '../pult/Artwork'
 import Check from './Check'
 import { Diamond, LevelGrid } from './Icons'
 import Success from './Success'
@@ -89,9 +90,9 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
         <button className="game-plate game-help" aria-label="Hilfe" onClick={() => open('help')}>?</button>
       </header>
       {player.error ?
-        <div className="game-message" role="alert">
+        <div className="game-message p-frame" role="alert">
           {player.error}
-          {player.collision && <button className="game-action" onClick={() => {
+          {player.collision && <button {...controlKey()} onClick={() => {
             const active = player.active
             const target = ((active.functionIndex ?? -1) + 1) + ':' + (active.slotIndex ?? active.mainIndex)
             const slot = document.querySelector<HTMLElement>('[data-slot="' + target + '"]')
@@ -99,14 +100,14 @@ export default function Game({ level, prefs, draft, onChange, onSettings, onNext
             slot?.focus()
           }}>Prüfe Schritt {player.index + 1}.</button>}
         </div>
-        : firstView && <div className="game-message" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
+        : firstView && <div className="game-message p-frame" role="status">Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.</div>}
     </div>
     {panel === 'menu' && <Dialog title={'Level ' + label} onClose={close}>
       <div className="game-options">
-        <button className="game-action green" onClick={close}>Zurück zum Spiel</button>
-        <button className="game-action" onClick={onHome}>Levelauswahl</button>
-        <button className="game-action" onClick={() => { close(); onSettings() }}>Einstellungen</button>
-        <button className="game-action" onClick={() => setPanel('check')}>Level prüfen</button>
+        <button {...controlKey('green')} onClick={close}>Zurück zum Spiel</button>
+        <button {...controlKey()} onClick={onHome}>Levelauswahl</button>
+        <button {...controlKey()} onClick={() => { close(); onSettings() }}>Einstellungen</button>
+        <button {...controlKey()} onClick={() => setPanel('check')}>Level prüfen</button>
       </div>
     </Dialog>}
     {panel === 'check' && <Check level={level} onClose={close} />}

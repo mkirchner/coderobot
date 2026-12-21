@@ -18,7 +18,7 @@
   container-type: size;
 }
 
-.pult button, .p-picker button {
+.pult button, .p-control {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -70,17 +70,22 @@
   padding: calc(11 * var(--pu)) calc(21 * var(--pu)) calc(15 * var(--pu));
   gap: calc(8 * var(--pu));
 }
-.p-dock::before {
-  position: absolute;
-  content: '';
-  inset: 50% 4% calc(-1 * env(safe-area-inset-bottom, 0px));
-  background: #5f4756;
-}
 
-.p-dock .p-key svg:not(.p-art) { top: -1px; }
+:is(button, a).p-control {
+  --key-unit: var(--pu, 1px);
+  border-image-slice: 21 fill;
+  border-image-width: calc(21 * var(--key-unit));
+  border-image-outset: 0 0 calc(5 * var(--key-unit));
+  text-align: center;
+  text-decoration: none;
+  line-height: 1;
+}
+.p-control svg { position: relative; top: -1px; }
+.p-control:disabled { filter: grayscale(1); opacity: .5; cursor: default; }
 .pult button[aria-disabled=true] { cursor: default; }
 .p-dock .p-key[aria-disabled=true] { filter: brightness(.91) saturate(.9); }
-.pult .p-key:active:not([aria-disabled=true]) { transform: translateY(3px); }
+.p-key:active:not([aria-disabled=true], :disabled) { transform: translateY(3px); }
+.p-control:active:not([aria-disabled=true], :disabled) { border-image-outset: 0; }
 .pult .p-key:active:not([aria-disabled=true]) .p-art { clip-path: inset(0); }
 .pult .p-list {
   margin: calc(16 * var(--pu)) 0 calc(11 * var(--pu)) calc(12 * var(--pu));
@@ -152,7 +157,7 @@
 .p-edits button[aria-disabled=true] { color: #827bb2; }
 .p-edits button:not([aria-disabled=true]):is(:hover,:focus-visible) { color: #ffd45a; }
 .p-edits button[aria-label="Kachel löschen"]:not([aria-disabled=true]) { color: #ff9a91; }
-.pult .p-tile, .p-picker .p-tile {
+.pult .p-tile {
   color: #2f254d;
   font-size: max(24px, 30 * var(--pu));
 }
@@ -175,7 +180,7 @@
   pointer-events: none;
 }
 
-.pult button:focus-visible, .pult .p-list:focus-visible,
+.pult button:focus-visible, .pult .p-list:focus-visible, .p-control:focus-visible,
 .p-picker button:focus, .p-picker button:hover {
   outline: 3px solid #d5f1ff;
   outline-offset: 2px;
@@ -205,7 +210,7 @@
   transform: translateX(-50%);
 }
 @media (hover: hover) {
-  .pult button:not([aria-disabled=true]):hover, .p-picker button:hover { filter: brightness(1.07); }
+  .pult button:not([aria-disabled=true]):hover, .p-control:not([aria-disabled=true], :disabled):hover { filter: brightness(1.07); }
 }
 
 .p-notice {
@@ -232,7 +237,7 @@ dialog.p-picker {
   overflow: visible;
   max-width: none;
   max-height: none;
-  border: none;
+  border-width: 0;
   outline: none;
   touch-action: none;
 }
@@ -241,4 +246,13 @@ dialog.p-picker::backdrop { background: transparent; }
 @container (height < 500px) {
   .p-sources { margin-top: calc(-20 * var(--pu)); margin-bottom: calc(20 * var(--pu)); }
   .p-list { margin-top: 0 !important; }
+}
+
+/* Preserve the four rivets and stepped corners at any panel size. */
+.p-frame, .p-rail {
+  --rail: var(--rail-unit, var(--pu, 1px));
+  border-image: url('./rail.svg') 27 fill / calc(27 * var(--rail));
+}
+.p-rail, .p-picker {
+  border-image-outset: calc(3 * var(--rail)) calc(3 * var(--rail)) calc(5 * var(--rail));
 }

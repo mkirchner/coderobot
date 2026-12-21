@@ -1,3 +1,4 @@
+import { controlKey } from '../pult/Artwork'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Glyph, names, type GlyphCode } from '../pult/Glyph'
 
@@ -24,8 +25,8 @@ export function Modal({ title, className, children, onClose, closeOnBackdrop }: 
 }
 
 export function Dialog({ title, full, children, onClose }: ModalProps & { full?: boolean }) {
-  return <Modal title={title} className={full ? 'game-full' : 'game-dialog'} onClose={onClose}>
-    {!full && <header><h2>{title}</h2><button className="game-action" aria-label="Schließen" onClick={onClose}>×</button></header>}
+  return <Modal title={title} className={full ? 'game-full' : 'game-dialog p-frame'} onClose={onClose}>
+    {!full && <header><h2>{title}</h2><button {...controlKey()} aria-label="Schließen" onClick={onClose}>×</button></header>}
     {children}
   </Modal>
 }
@@ -58,7 +59,7 @@ export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
       <p>Zum Ersetzen tippe auf eine Kachel im Programm und dann oben auf den neuen Befehl.</p>
       {hasFunctions && <p>Tippe auf einen Platz in der Funktion und gib ihre Befehle ein. Tippe dann auf einen Platz im Hauptprogramm, auf <b>{'{}'}</b> und auf die Nummer der Funktion. Escape bricht die Auswahl ab.</p>}
       <p>Die Löschtaste entfernt die gewählte Kachel oder am Ende die letzte. Der Papierkorb leert alle Plätze. Die kleinen Pfeile machen Änderungen rückgängig oder wiederholen sie.</p>
-      <button className="game-action" onClick={onHint}>Blickrichtung zeigen</button>
+      <button {...controlKey()} onClick={onHint}>Blickrichtung zeigen</button>
       <ul className="game-legend">
         {legend.map(([code, description]) => code === 'call' && !hasFunctions ? null :
           <li key={code}><Glyph code={code} scale={2}/><span><b>{names[code]}</b> · {description}</span></li>)}
@@ -75,6 +76,6 @@ export function Help({ section, onClose, hasFunctions, onHint }: HelpProps) {
       <p>Das Spieltempo bestimmt, wie schnell der Roboter deine Befehle ausführt. Mit Ton kannst du Bewegungen und Erfolge hören.</p>
       <p>Die Änderungen gelten sofort. Mit „Zurück“ oder Escape kommst du wieder zur letzten Ansicht.</p>
     </>}
-    <button className="game-action green" onClick={onClose}>Verstanden</button>
+    <button {...controlKey('green')} onClick={onClose}>Verstanden</button>
   </Dialog>
 }

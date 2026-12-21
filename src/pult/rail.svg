@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="110" shape-rendering="crispEdges">
+  <!-- Original 494 × 102 dock with three pixels of outline and a deeper lower edge. -->
+  <defs>
+    <g id="rivet">
+      <path fill="#191931" d="M-3 -5h6v1h1v1h1v6h-1v1h-1v1h-6v-1h-1v-1h-1v-6h1v-1h1z"/>
+      <rect x="-3" y="-3" width="6" height="6" fill="#dfa96e"/>
+      <rect x="-3" y="-3" width="6" height="2" fill="#ffe6ad"/>
+    </g>
+  </defs>
+  <path fill="#0e1028" d="M16 0h468v8h8v8h8v78h-8v8h-8v8H16v-8H8v-8H0V16h8V8h8z"/>
+  <path fill="#dfa96e" d="M19 3h462v8h8v8h8v70h-8v8h-8v8H19v-8h-8v-8H3V19h8v-8h8z"/>
+  <path fill="#382e4c" d="M19 7h462v6h6v6h6v70h-6v6h-6v6H19v-6h-6v-6H7V19h6v-6h6z"/>
+  <path fill="#5f4756" d="M18 8h464v5h5v5h5v66h-5v5h-5v5H18v-5h-5v-5H8V18h5v-5h5z"/>
+  <rect x="19" y="3" width="462" height="3" fill="#ffe6ad"/>
+  <use href="#rivet" x="18" y="18"/>
+  <use href="#rivet" x="482" y="18"/>
+  <use href="#rivet" x="18" y="89"/>
+  <use href="#rivet" x="482" y="89"/>
+</svg>

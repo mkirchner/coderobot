@@ -39,7 +39,7 @@ Der [Regelkern](../src/core) validiert Level und Programme und führt die fünf 
 
 ## M2 · Spielansicht
 
-Im [Spiel](../src/app/Game.tsx) lassen sich Befehle setzen, ändern und als Funktion aufrufen. Start, Schritt, Stop und Reset steuern denselben Lauf. Die Welt lässt sich drehen und zoomen. Die [Erfolgstafel](bilder/erfolg.png) zeigt Kristalle und Schritte ohne vorausgewählte Aktion.
+Im [Spiel](../src/app/Game.tsx) lassen sich Befehle setzen, ändern und als Funktion aufrufen. Start, Schritt, Stop und Reset steuern denselben Lauf. Die Welt lässt sich bei festem Maßstab drehen. Die [Erfolgstafel](bilder/erfolg.png) zeigt Kristalle und Schritte ohne vorausgewählte Aktion.
 
 **Belegt** · Die [Browserabläufe](../src/app/play.e2e.ts) prüfen unter anderem Level 16 mit Stop, Einzelschritt, Fortsetzung und Reset sowie die Fehlerkorrektur bei 360 CSS-Pixeln. Eigene Tests prüfen [Kamera und Kompass](../src/world/world.e2e.ts) und die [Ausrichtung des Portals](../src/world/portal.test.ts).
 

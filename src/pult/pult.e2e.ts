@@ -96,6 +96,9 @@ test.describe('Touchbedienung', () => {
     for (let i=0; i<3; i++) await button('Vor').tap()
     for (let i=0; i<3; i++) await expect(slot(i)).toHaveAccessibleName(/Vor$/)
     await expect(cursor).toHaveAttribute('data-slot','0:3')
+    const dock = page.locator('.p-dock')
+    await expect(dock).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    expect(await dock.evaluate(el => getComputedStyle(el, '::before').content)).toBe('none')
     const buttons = page.locator('.pult button')
     expect(await buttons.evaluateAll(nodes => nodes.every(node =>
       node.clientWidth >= 44 && node.clientHeight >= 44))).toBe(true)

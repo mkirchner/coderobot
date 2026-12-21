@@ -11,21 +11,7 @@
   scrollbar-color: #827bb2 #19182e;
 }
 .victory::backdrop { background: #080721b3 }
-.victory-content {
-  position: relative;
-  isolation: isolate;
-  padding: 32px clamp(32px, 8vw, 52px) 50px;
-  border-image: url('/menus/rail.png') 28 fill / 28px;
-}
-.victory-content::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 21px 21px 24px;
-  background: radial-gradient(ellipse at 50% 20%, #5e4d95, #332e59 44%, #252441 76%);
-  border: 4px solid #17142d;
-  box-shadow: inset 0 4px #746695;
-}
+.victory-content { padding: 32px clamp(32px, 8vw, 52px) 50px }
 .victory-art { position: relative; margin-inline: auto; max-width: 420px }
 .victory-art svg { display: block; width: 100% }
 .victory-art img {
@@ -71,34 +57,18 @@
   gap: 16px;
   margin-top: 30px;
 }
-.victory-actions button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 80px;
-  padding: 0 0 6px;
-  color: #302843;
-  background: transparent;
-  border: none;
-  border-image: url('/menus/cream.png') 17 fill / 17px / 0 0 4px;
-}
-.victory-actions button:last-child { border-image-source: url('/menus/green.png') }
-.victory-actions button:disabled { filter: grayscale(1); opacity: .5 }
-.victory-actions button:enabled:active { transform: translateY(3px) }
+.victory-actions .p-control { min-height: 80px }
 .victory-actions svg { width: 45px; height: auto }
 .victory-actions button:first-child svg { width: 33px }
-@media (hover: hover) {
-  .victory-actions button:enabled:hover { filter: brightness(1.1) }
-}
 @media (max-width: 540px), (max-height: 540px) {
   .victory { width: min(94vw, 458px) }
-  .victory-content { padding: 30px 36px 40px }
+  .victory-content { --rail-unit: .8px; padding: 30px 36px 40px }
   .victory-art { max-width: 280px }
   .victory h2 { margin-block: 10px; max-width: 352px }
   .victory-stats { --pixel: 3px; gap: 12px }
   .victory-stats > div { padding: 6px 0 }
   .victory-actions { margin-top: 18px; gap: 10px }
-  .victory-actions button { min-height: 58px }
+  .victory-actions .p-control { --key-unit: .75px; min-height: 58px }
   .victory-actions svg { width: 30px }
   .victory-actions button:first-child svg { width: 22px }
 }

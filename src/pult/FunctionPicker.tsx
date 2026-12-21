@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { CALLS } from '../core'
-import { PopupFrame, Well } from './Artwork'
+import { controlKey, PopupTip } from './Artwork'
+import { Glyph } from './Glyph'
 
 type Props = {
   anchor: HTMLButtonElement
@@ -33,8 +34,8 @@ export function FunctionPicker({ anchor, count, unit, choose }: Props) {
   const left = Math.max(8, Math.min(window.innerWidth - width - 8, center - width/2))
   const top = above ? bounds.top - (height + 14*u) : bounds.bottom + 14*u
 
-  return <dialog ref={modal} className="p-picker" aria-label="Funktion wählen"
-    style={{ width, height, left, top, gap: 18*u }}
+  return <dialog ref={modal} className="p-picker p-frame" aria-label="Funktion wählen"
+    style={{ width, height, left, top, gap: 9*u }}
     onCancel={e => { e.preventDefault(); finish() }}
     onClick={e => {
       e.stopPropagation()
@@ -54,11 +55,11 @@ export function FunctionPicker({ anchor, count, unit, choose }: Props) {
         buttons[(index + step + count) % count].focus()
       }
     }}>
-    <PopupFrame count={count} tip={(center-left)/u} above={above}/>
+    <PopupTip count={count} tip={(center-left)/u} above={above}/>
     {CALLS.slice(0,count).map((code, index) =>
-      <button key={code} type="button" className="p-tile" aria-label={`Funktion ${index+1}`}
-        style={{width:98*u,height:80*u}} onClick={() => finish(code)}>
-        <Well code={code} scale={Math.round(3*u)} />
+      <button key={code} type="button" aria-label={`Funktion ${index+1}`}
+        {...controlKey('cream', {width:107*u,height:76*u})} onClick={() => finish(code)}>
+        <Glyph code={code} scale={Math.round(3*u)} />
       </button>)}
   </dialog>
 }

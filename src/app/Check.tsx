@@ -1,3 +1,4 @@
+import { controlKey } from '../pult/Artwork'
 import { useEffect, useState } from 'react'
 import type { Level } from '../core'
 import { Glyph, names } from '../pult/Glyph'
@@ -26,7 +27,7 @@ export default function Check({ level, onClose }: { level: Level; onClose: () =>
       report?.status === 'failed' ? 'Die Aufgabe ist nicht spielbar.' : 'Das Ergebnis ist noch offen.'}</p>
     {report && [...report.errors, ...report.warnings].map(note => <p key={note}>{note}</p>)}
     {program && (!show
-      ? <button className="game-action" onClick={() => setShow(true)}>Eine Lösung zeigen</button>
+      ? <button {...controlKey()} onClick={() => setShow(true)}>Eine Lösung zeigen</button>
       : [program.main, ...program.functions].map((row, i) => row.length > 0 &&
           <section key={i}>
             <h3>{i === 0 ? 'Hauptprogramm' : 'Funktion ' + i}</h3>
@@ -34,6 +35,6 @@ export default function Check({ level, onClose }: { level: Level; onClose: () =>
               <span role="img" aria-label={names[code]} key={index}><Glyph code={code} scale={2}/></span>)}
             </div>
           </section>))}
-    <p><button className="game-action green" onClick={onClose}>{working ? 'Abbrechen' : 'Zurück zum Spiel'}</button></p>
+    <p><button {...controlKey('green')} onClick={onClose}>{working ? 'Abbrechen' : 'Zurück zum Spiel'}</button></p>
   </Dialog>
 }

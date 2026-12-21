@@ -64,9 +64,9 @@ button.game-plate:active { transform: translateY(3px) }
 .game-help { min-width: clamp(44px, 8.3cqw, 76px); font-size: clamp(30px, 5cqw, 46px) }
 .game-message {
   position: absolute; bottom: max(10px, 3%); left: 3%;
-  max-width: min(490px, 73%); padding: .45em .6em;
+  --rail-unit: .85px;
+  max-width: min(500px, 73%); padding: 16px 24px 20px;
   font-size: clamp(20px, 3.4cqw, 28px);
-  background: #1a1b37ee; border: 2px solid #827bb2; box-shadow: 0 4px #100f27;
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   pointer-events: none;
 }
@@ -76,9 +76,11 @@ button.game-plate:active { transform: translateY(3px) }
   width: 100%; height: 100dvh; max-width: none; max-height: none;
 }
 .game-dialog {
-  width: min(520px, 94vw); max-width: none; max-height: 90dvh; padding: clamp(16px, 4vw, 28px);
-  background: #252441; border: 3px solid #b699fb;
-  box-shadow: 0 0 0 5px #100f27, 0 6px 0 5px #100f27;
+  width: min(520px, 94vw); max-width: none; max-height: 90dvh;
+  background: transparent;
+  border-width: 27px; border-style: solid; border-color: transparent;
+  padding: 6px;
+  scrollbar-color: #dfa96e #382e4c;
   overflow-wrap: anywhere;
 }
 .game-dialog::backdrop { background: #080721aa }
@@ -86,27 +88,26 @@ button.game-plate:active { transform: translateY(3px) }
 .game-dialog h2 { margin: 0; font-size: 1.4em; line-height: 1 }
 .game-dialog p { margin-block: .75em }
 .game-options { display: grid; gap: 12px }
-.game-action {
-  min-height: 46px; min-width: 46px; padding: 8px 14px 11px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: #ffedcb; color: #302843; text-decoration: none;
-  border: 3px solid #17142d; box-shadow: inset 0 3px #fffbe1, inset 0 -4px #c59268;
+.game-dialog .p-control, .game-message .p-control {
+  --key-unit: .8px;
+  min-height: 52px;
+  min-width: 52px;
+  padding: 10px 18px 14px;
+  display: inline-grid;
 }
-.game-action.green { background: #6fe2a1; box-shadow: inset 0 3px #bdffdb, inset 0 -4px #359f78 }
-.game-action:hover { filter: brightness(1.1) }
-.game-action:active { transform: translateY(2px) }
+.game-dialog header .p-control { padding-inline: 8px; flex: none }
 .game-legend { list-style: none; padding: 0 }
-.game-legend li { display: grid; grid-template-columns: 44px auto; color: #cdc6ed; font-size: .9em; margin: 14px 0 }
+.game-legend li { display: grid; grid-template-columns: 44px auto; color: #ffedcb; font-size: .9em; margin: 14px 0 }
 .game-legend b, .game-legend svg { color: #fff4d8 }
 @media (max-width: 719px) and (min-height: 500px), (max-aspect-ratio: 4/5) {
   .game { grid-template-columns: 1fr; grid-template-rows: min(46dvh, calc(100dvh - 270px)) 1fr }
   .game-stage { grid-row: 1 }
   .game-deck { width: min(100%, 530px); justify-self: center }
   .game-head { top: max(env(safe-area-inset-top), 4px); right: 2% }
-  .game-message { max-width: 77%; padding: 5px 8px; gap: 3px; bottom: 4px }
+  .game-message { max-width: 79%; gap: 3px; bottom: 4px }
 }
 @media (max-width: 540px), (max-height: 480px) {
-  .game-dialog { font-size: 1.5rem; padding: 16px }
+  .game-dialog { --rail-unit: .75px; font-size: 1.5rem; border-width: 20px }
 }
 @container (max-width: 490px) {
   .game-title { gap: 6px }
@@ -115,8 +116,9 @@ button.game-plate:active { transform: translateY(3px) }
 .game-solution { display: grid; grid-template-columns: repeat(4, minmax(44px, 62px)); gap: 6px }
 .game-solution span { position: relative; display: grid; place-items: center; height: 48px; color: #2f254d; background: #bda9ef }
 @container (max-width: 490px) {
+  .game-message { --rail-unit: .65px; padding: 11px 17px 14px }
   .game-message[role="alert"] { gap: 6px }
-  .game-message button { padding: 3px 6px 6px }
+  .game-message .p-control { --key-unit: .65px; padding: 7px 8px 10px }
 }
 
 @container (min-width: 316px) and (max-width: 490px) {
@@ -124,7 +126,7 @@ button.game-plate:active { transform: translateY(3px) }
   .game-message button { flex: 0 0 95px }
 }
 @container (max-width: 315px) {
-  .game-message { max-width: calc(97% - 60px); padding: 5px 8px; bottom: 4px }
+  .game-message { max-width: calc(97% - 60px); bottom: 4px }
 }
 
 .p-notice, [role="tooltip"], .game-solution span::after, .island-compass::after {

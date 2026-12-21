@@ -34,9 +34,9 @@ function setup(level: WorldProps['level'], width: number, height: number) {
     const tip = new Vector3(0, 1, 0).project(camera)
     return { center: origin.y, pixels: (tip.y - origin.y) * height / 2 }
   }
-  function pointer(type: string, fraction: number) {
+  function pointer(type: string, fraction: number, pointerId = 1) {
     canvas.dispatchEvent(Object.assign(new Event(type), {
-      pointerId: 1, button: 0, clientX: fraction * width, clientY: height / 2,
+      pointerId, button: 0, clientX: fraction * width, clientY: height / 2,
     }))
   }
   const draw = (delay = 0) => frame(performance.now() + delay)
@@ -68,7 +68,7 @@ test.each([
   stage.dispose()
 })
 
-test('Treppenlicht behält den Zoom bei Bewegung, Kristallen, Portal und Kompass', () => {
+test('Treppenlicht behält den Maßstab bei Bewegung, Kristallen, Portal und Kompass', () => {
   const { stage, canvas, props, measure, pointer, draw } = setup(levels[15], 910, 888)
   const start = measure()
   let state = props.state
@@ -81,20 +81,46 @@ test('Treppenlicht behält den Zoom bei Bewegung, Kristallen, Portal und Kompass
     expect(measure().center).toBeCloseTo(start.center, 8)
   }
   expect(state.collected).toHaveLength(2)
-  canvas.dispatchEvent(Object.assign(new Event('wheel'), { deltaY: -120 }))
-  draw()
-  const zoom = measure().pixels
-  expect(zoom).toBeGreaterThan(start.pixels)
   pointer('pointerdown', 0.1)
   pointer('pointermove', 0.34)
   draw()
-  expect(measure().pixels).toBeCloseTo(zoom, 8)
+  expect(measure().pixels).toBeCloseTo(start.pixels, 8)
   pointer('pointerup', 0.34)
   stage.reset()
   draw(120)
-  expect(measure().pixels).toBeCloseTo(zoom, 8)
+  expect(measure().pixels).toBeCloseTo(start.pixels, 8)
   draw(300)
   expect(canvas.dataset.turn).toBe('0')
-  expect(measure().pixels).toBeCloseTo(zoom, 8)
+  expect(measure().pixels).toBeCloseTo(start.pixels, 8)
   stage.dispose()
+})
+
+test('Mausrad, Tasten und zwei Finger lassen die Kamera unverändert', () => {
+  const { stage, canvas, measure, pointer, draw } = setup(levels[0], 360, 294)
+  const start = measure()
+  const wheel = (ctrlKey = false) => canvas.dispatchEvent(Object.assign(
+    new Event('wheel', { cancelable: true }), { deltaY: -120, ctrlKey },
+  ))
+  expect(wheel()).toBe(true)
+  expect(wheel(true)).toBe(false)
+  for (const type of ['gesturestart', 'gesturechange']) {
+    expect(canvas.dispatchEvent(new Event(type, { cancelable: true }))).toBe(false)
+  }
+  for (const key of ['+', '-']) {
+    expect(window.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }), { key }))).toBe(true)
+    draw()
+    expect(measure()).toEqual(start)
+  }
+  pointer('pointerdown', .4)
+  pointer('pointerdown', .6, 2)
+  pointer('pointermove', .1)
+  pointer('pointermove', .9, 2)
+  pointer('pointerup', .9, 2)
+  pointer('pointermove', .3)
+  pointer('pointerup', .3)
+  draw(300)
+  expect(measure()).toEqual(start)
+  expect(canvas.dataset.turn).toBe('0')
+  stage.dispose()
+  expect(wheel(true)).toBe(true)
 })

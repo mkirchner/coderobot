@@ -115,8 +115,6 @@ export class Stage {
   private height = 1
   private framing!: { low: number; high: number; spanX: number }
   private scale = 1
-  private zoom = 1
-  private pan = new Vector2()
   private turn = 0
   private spin?: { from: number; to: number; start: number }
   private frame = 0
@@ -125,7 +123,8 @@ export class Stage {
   private compass: HTMLCanvasElement | null
   private overlay: HTMLCanvasElement
   private viewVector = new Vector3()
-  private pressed = new Map<number, Vector2>()
+  private pressed = new Set<number>()
+  private drag?: Vector2
   private drawing = false
   private moved = false
   private visited = new Set<number>()
@@ -157,6 +156,8 @@ export class Stage {
     if (!props.preview) {
       window.addEventListener('keydown', this.key)
       canvas.addEventListener('wheel', this.wheel, { passive: false })
+      canvas.addEventListener('gesturestart', this.preventGesture, { passive: false })
+      canvas.addEventListener('gesturechange', this.preventGesture, { passive: false })
       canvas.addEventListener('pointerdown', this.down)
       canvas.addEventListener('pointermove', this.move)
       canvas.addEventListener('pointercancel', this.up)
@@ -184,6 +185,8 @@ export class Stage {
     window.removeEventListener('keydown', this.key)
     this.canvas.removeEventListener('webglcontextrestored', this.request)
     this.canvas.removeEventListener('wheel', this.wheel)
+    this.canvas.removeEventListener('gesturestart', this.preventGesture)
+    this.canvas.removeEventListener('gesturechange', this.preventGesture)
     this.canvas.removeEventListener('pointerdown', this.down)
     this.canvas.removeEventListener('pointermove', this.move)
     this.canvas.removeEventListener('pointercancel', this.up)
@@ -295,7 +298,6 @@ export class Stage {
       this.previous = props.previous ?? last.state
       this.duration = props.duration
       this.start = performance.now()
-      if (this.duration > 0) this.pan.set(0, 0)
     } else if (
       props.collision === last.collision &&
       props.hint === last.hint &&
@@ -384,19 +386,12 @@ export class Stage {
     const top = preview || cursor ? h * 0.028 : compact ? Math.min(h * 0.29, 60) : Math.min(h * 0.2, 135)
     const bottom = preview || cursor ? h * 0.028 : compact ? h * 0.055 : Math.min(h * 0.12, 96)
     const maxScale = preview ? Infinity : Math.max(120, w * 0.19)
-    this.scale =
-      this.zoom *
-      Math.min(maxScale, (w * (preview ? 0.96 : 0.92)) / (spanX + 0.055), (h - top - bottom) / (high - low))
-    const focus = this.actor.visible ? this.actor.position : this.cells[0].body.position
-    const track = this.zoom > 1 && !cursor ? 1 - 1 / this.zoom : 0
-    const cx = (focus.x * c - focus.z * s) * track - this.pan.x / this.scale
-    const cy =
-      mix((low + high) * 0.5, (focus.x * s + focus.z * c) * sinPitch - (focus.y + 0.45) * cosPitch, track) -
-      ((top - bottom) / 2 + this.pan.y) / this.scale
+    this.scale = Math.min(maxScale, (w * (preview ? 0.96 : 0.92)) / (spanX + 0.055), (h - top - bottom) / (high - low))
+    const cy = (low + high) / 2 - (top - bottom) / (2 * this.scale)
     camera.position.copy(this.viewVector).multiplyScalar(44)
     camera.lookAt(0, 0, 0)
-    camera.left = cx - (w * 0.5) / this.scale
-    camera.right = cx + (w * 0.5) / this.scale
+    camera.right = (w * 0.5) / this.scale
+    camera.left = -camera.right
     camera.top = -cy + (h * 0.5) / this.scale
     camera.bottom = -cy - (h * 0.5) / this.scale
     camera.updateProjectionMatrix()
@@ -472,11 +467,12 @@ export class Stage {
   }
 
   reset = () => {
-    this.pan.set(0, 0)
     this.rotate(Math.round(this.turn / 4) * 4)
   }
 
   private key = (event: KeyboardEvent) => {
+    const key = event.key.toLowerCase()
+    if (key !== 'q' && key !== 'e') return
     if (
       event.defaultPrevented ||
       event.ctrlKey ||
@@ -487,25 +483,17 @@ export class Stage {
       document.querySelector('dialog[open],[aria-modal=true]')
     )
       return
-    const key = event.key.toLowerCase()
     const base = Math.round(this.spin?.to ?? this.turn)
-    if (key === 'q' || key === 'e') this.rotate(base + (key === 'q' ? -1 : 1))
-    else if (key === '+' || key === '-') this.magnify(key === '+' ? 1.2 : 1 / 1.2)
-    else return
+    this.rotate(base + (key === 'q' ? -1 : 1))
     event.preventDefault()
   }
 
-  private magnify(factor: number) {
-    this.zoom = clamp(this.zoom * factor, 1, 4)
-    if (this.zoom === 1) this.pan.set(0, 0)
-    this.request()
-  }
-
+  // Trackpad pinches arrive as Ctrl+wheel or as gesture events in Safari.
   private wheel = (event: WheelEvent) => {
-    if (event.ctrlKey || event.metaKey) return
-    event.preventDefault()
-    this.magnify(Math.exp(-event.deltaY * 0.0017))
+    if (event.ctrlKey || event.metaKey) event.preventDefault()
   }
+
+  private preventGesture = (event: Event) => event.preventDefault()
 
   private paint(point: Vector2) {
     const bounds = this.canvas.getBoundingClientRect()
@@ -539,40 +527,31 @@ export class Stage {
   private down = (e: PointerEvent) => {
     if (e.button !== 0) return
     this.canvas.setPointerCapture(e.pointerId)
-    const point = new Vector2(e.clientX, e.clientY)
-    this.pressed.set(e.pointerId, point)
-    if (this.pressed.size > 1) return
+    this.pressed.add(e.pointerId)
+    if (this.pressed.size > 1) {
+      // Ignore the rest of a pinch, including the last finger to lift.
+      this.drag = undefined
+      return
+    }
+    this.drag = new Vector2(e.clientX, e.clientY)
     this.moved = false
     this.drawing = !!this.props.onCell && !e.shiftKey
     if (this.drawing) {
       this.visited.clear()
-      this.paint(point)
+      this.paint(this.drag)
     }
   }
 
   private move = (e: PointerEvent) => {
-    const point = this.pressed.get(e.pointerId)
-    if (!point) return
+    const point = this.drag
+    if (!point || !this.pressed.has(e.pointerId)) return
     const next = new Vector2(e.clientX, e.clientY)
-    const dx = next.x - point.x,
-      dy = next.y - point.y
-    const other = [...this.pressed.values()].find((p) => p !== point)
-    if (other || e.shiftKey) {
-      if (other) this.magnify(next.distanceTo(other) / Math.max(1, point.distanceTo(other)))
-      if (this.zoom > 1) {
-        this.pan.x = clamp(
-          this.pan.x + dx / (other ? 2 : 1),
-          (-this.width * this.zoom) / 2,
-          (this.width * this.zoom) / 2,
-        )
-        this.pan.y = clamp(
-          this.pan.y + dy / (other ? 2 : 1),
-          (-this.height * this.zoom) / 2,
-          (this.height * this.zoom) / 2,
-        )
-        this.request()
-      }
-    } else if (this.drawing) {
+    const dx = next.x - point.x
+    if (e.shiftKey) {
+      point.copy(next)
+      return
+    }
+    if (this.drawing) {
       this.paint(next)
     } else if (dx) {
       if (!this.moved) {
@@ -589,6 +568,7 @@ export class Stage {
 
   private up = (e: PointerEvent) => {
     if (!this.pressed.delete(e.pointerId) || this.pressed.size) return
+    this.drag = undefined
     if (this.drawing) this.props.onStrokeEnd?.()
     if (this.moved) {
       this.spin = { from: this.turn, to: Math.round(this.turn), start: performance.now() }
