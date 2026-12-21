@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-**Spielspezifikation 0.5 · Entwurf für unser gemeinsames Review · 21.12.2026**
+**Spielspezifikation 0.6 · Entwurf für unser gemeinsames Review · 21.12.2026**
 
 ## 01 · Spielidee und Entscheidungen
 
@@ -22,7 +22,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 | R6 | Lokale Spielstände, Export als Datei, kein Konto. | Funktioniert offline. Gerätewechsel erfolgt von Hand. |
 | R7 ✓ | Eine Stufe hinauf mit „Sprung“. Mit „Vor“ fällt der Roboter gefahrlos auf tiefer gelegene Felder. | Tiefe Absätze können den direkten Rückweg versperren. |
 | R8 ✓ | Isometrische Ansicht mit fester Neigung. Seitliches Ziehen dreht die Welt, der Kompass unten rechts stellt die Standardansicht wieder her. | Gleich große Felder erleichtern das Zählen und Planen. |
-| R9 ✓ | Links zieht man die Kacheln von der oberen Befehlsleiste nach unten in die Register. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion A mit vier Plätzen. |
+| R9 ✓ | Links zieht man die Kacheln von der oberen Befehlsleiste nach unten in die Register. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion `{1}` mit vier Plätzen. |
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
@@ -40,7 +40,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 | S · Sprung | Eine Stufe hinaufspringen | Auf das genau eine Stufe höhere Feld direkt voraus springen. |
 | L · Links | Linksdrehung | Auf dem Feld um 90° gegen den Uhrzeigersinn drehen. |
 | R · Rechts | Rechtsdrehung | Auf dem Feld um 90° im Uhrzeigersinn drehen. |
-| `{}` · Funktion | Aufrufen | Die gewählte Funktion ausführen und im nächsten Hauptregister fortfahren. |
+| `{1}`, `{2}`, `{3}` · Funktion | Aufrufen | Die gewählte Funktion ausführen und im nächsten Hauptregister fortfahren. |
 
 **S03 · Höhenwechsel und Kollisionen.** Zuerst prüft das Spiel das Feld unmittelbar vor der Figur. Kartenrand und gesperrte Felder stoppen beide Bewegungsbefehle. Der Roboter kann kein Feld überspringen. Für ein begehbares Nachbarfeld entscheidet die Höhe.
 
@@ -51,7 +51,7 @@ Dasselbe Rätsel lässt sich auf einer Raumstation oder mit einem Roboter-Einhor
 | Zwei oder mehr Stufen höher | Stopp, zu hoch | Stopp, zu hoch |
 | Beliebig viele Stufen tiefer | Über die Kante gehen und sicher landen | Stopp, hier genügt „Vor“ |
 
-Ein Sprung führt in einem Bogen vorwärts und aufwärts. Beim Fallen bewegt sich der Roboter über die Kante und landet auf der Oberfläche der Nachbarsäule. Die Fallhöhe spielt keine Rolle. Er nimmt keinen Schaden. Es gibt keinen zusätzlichen Fallbefehl. Gehen, Springen und Fallen kosten jeweils einen Platz und einen Einzelbefehl. Die Blickrichtung bleibt erhalten. Kristalle und Portal werden bei der Landung ausgewertet, bevor der nächste Befehl beginnt. Einzelschritt und Pause halten erst nach der Landung an.
+Ein Sprung führt in einem Bogen vorwärts und aufwärts. Beim Fallen bewegt sich der Roboter über die Kante und landet auf der Oberfläche der Nachbarsäule. Die Fallhöhe spielt keine Rolle. Er nimmt keinen Schaden. Es gibt keinen zusätzlichen Fallbefehl. Gehen, Springen und Fallen kosten jeweils einen Platz und einen Einzelbefehl. Die Blickrichtung bleibt erhalten. Kristalle und Portal werden bei der Landung ausgewertet, bevor der nächste Befehl beginnt. „Schritt“ und „Stop“ halten erst nach der Landung an.
 
 Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur bleibt stehen. Das Spiel markiert die Karte und das betroffene Feld beziehungsweise die Kante. Drehen ist immer erlaubt und verändert z nicht.
 
@@ -70,7 +70,9 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 - **Korrigieren.** Eine angewählte Karte lässt sich ersetzen oder löschen. Auch bei voller Reihe kann man noch umordnen und ersetzen. Ein zusätzlicher Befehl wird abgewiesen, ohne eine Karte zu verdrängen. Ungültige Ziele zeigen ein Sperrsymbol mit Begründung.
 - **Alternativen.** Antippen einer Kachel und danach des Ziels führt dieselbe Aktion aus. Per Tastatur wählt man mit den Pfeiltasten, bestätigt mit Eingabe und bricht mit Escape ab. Verschieben oder Einfügen zählt als eine Änderung. Rückgängig und Wiederholen umfassen mindestens 50 Änderungen pro Aufgabe. „Alles löschen“ ist rückgängig zu machen.
 
-**P02 · Funktionen.** Die violette Kachel `{}` ruft die Funktion auf. Dasselbe Symbol am Rand des Funktionskastens verbindet Aufruf und Definition. Sind mehrere Funktionen verfügbar, tragen Kacheln und Kästen die übereinstimmenden Symbole `{1}`, `{2}` und `{3}`. Die Buchstaben A, B und C dienen nur der Kurzschreibweise in der Spec und in Prüfberichten. Das Beispiel `AAA` entspricht drei `{}`-Kacheln.
+**P02 · Funktionen.** Jede Funktion hat ab der ersten eine feste Nummer in geschweiften Klammern. Die erste heißt `{1}`, auch wenn sie die einzige ist. Die zweite heißt `{2}`, die dritte `{3}`. Die Kennung steht identisch in der Befehlsleiste, auf jeder abgelegten und gezogenen Aufrufkachel und am Rahmen der zugehörigen Definition. Beim Hinzufügen einer zweiten Funktion bleibt die erste unverändert.
+
+A, B und C sind die Kurzschreibweise für `{1}`, `{2}` und `{3}` in dieser Spezifikation und in Prüfberichten. Das Beispiel `AAA` erscheint im Spiel als drei aufeinanderfolgende `{1}`-Kacheln.
 
 Jedes Hauptregister nimmt einen Grundbefehl oder einen der verfügbaren Aufrufe auf. Funktionsregister erlauben nur F, S, L und R. Damit sind weder verschachtelte Aufrufe noch Rekursion möglich. Bei jedem Aufruf führt der Roboter die belegten Register der gewählten Funktion der Reihe nach aus. Position, Höhe, Blickrichtung und Sammelstand bleiben beim Wechsel erhalten. Danach fährt er mit dem nächsten Hauptregister fort.
 
@@ -90,25 +92,48 @@ Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt g
 
 **Beispiel.** Hauptprogramm `AAA`, Funktion `LSRF`. Die Anzeige meldet 3/12 und 4/4. Die Lösung belegt insgesamt sieben Register und führt zwölf Einzelbefehle aus.
 
-**P04 · Steuerung.** Start führt ab der Ausgangslage aus. Pause hält vor dem nächsten Einzelbefehl. Weiter setzt fort. Einzelschritt führt genau einen Grundbefehl aus, auch innerhalb einer Funktion. Dort leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Tempo ist zwischen 1, 2 und 4 Schritten pro Sekunde wählbar. Standard ist 2.
+**P04 · Steuerung.** Am unteren Bildschirmrand des Pults liegen vier gleich große Symboltasten nebeneinander. Breite, Höhe und Trefferfläche sind identisch. Die Reihenfolge von links nach rechts ist fest.
 
-**P05 · Korrigieren.** Neustart stellt Figur und Kristalle zurück und behält das Programm. Bearbeiten während der Ausführung ist gesperrt. Die erste Änderung nach Pause, Fehler oder Erfolg stellt die Ausgangslage wieder her. Ein leerer Entwurf darf gespeichert werden. Start ist erst mit gültigem Programm möglich. Die Oberfläche erklärt jeweils, was fehlt.
+| Name in Hilfe und Tooltip | Symbol und Farbe | Wirkung |
+|---|---|---|
+| Start | Dreieck nach rechts, grün | Beginnt beim ersten Befehl oder setzt einen angehaltenen Lauf beim nächsten Befehl fort. |
+| Schritt | Dreieck mit senkrechtem Balken, blau | Führt genau einen Grundbefehl aus, auch innerhalb einer Funktion, und hält anschließend an. |
+| Stop | Gefülltes Quadrat, rot | Hält nach dem aktuellen Grundbefehl an. Roboter, Kristalle, Aufrufstelle und nächster Befehl bleiben erhalten. |
+| Reset | Kreispfeil, cremefarben | Beendet den Versuch, setzt Roboter und Kristalle auf den Anfang und stellt den Programmzeiger vor den ersten Befehl. Die Kacheln bleiben erhalten. |
+
+Während der automatischen Ausführung sind „Start“ und „Schritt“ inaktiv. Während der Roboter steht, ist „Stop“ inaktiv. Alle vier Tasten behalten auch in inaktivem Zustand ihre Position und Größe. Nach Erfolg oder Fehler beginnt „Start“ einen neuen Versuch. Nach „Stop“ oder „Schritt“ setzt „Start“ den aktuellen Versuch fort. Eine eigene Taste für „Weiter“ entfällt.
+
+In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der Rückkehr wandert die Markierung ins nächste Hauptregister. Das Tempo lässt sich in den Einstellungen auf 1, 2 oder 4 Schritte pro Sekunde setzen. Standard ist 2.
+
+**P05 · Korrigieren.** Bearbeiten während der Ausführung ist gesperrt. Die erste Änderung nach einem Halt, Fehler oder Erfolg stellt die Ausgangslage wieder her. Ein leerer Entwurf darf gespeichert werden. „Start“ und „Schritt“ sind erst mit gültigem Programm möglich. Die Oberfläche erklärt jeweils, was fehlt. Zum Entfernen der Kacheln dient die separate, rückgängig zu machende Aktion „Alles löschen“.
 
 ## 04 · Was die Spielenden sehen
 
 **U01 · Einstieg.** Die Startseite bietet „Weiterspielen“, „Level wählen“, „Rätsel erzeugen“ und „Werkstatt“. Ohne Spielstand öffnet „Losspielen“ direkt die erste Aufgabe. Die Welt lässt sich jederzeit wählen. Eine Hilfe erklärt die Symbole anhand eines einzelnen Schritts und einer Drehung.
 
-**U02 · Spielansicht.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Die Reihenfolge im Pult bleibt gleich. Befehlsleiste, Hauptregister und jede Funktion haben eigene geschlossene Rahmen. Die sichtbaren Bereichsüberschriften und waagerechten Trennlinien entfallen. Die kurzen Namen der einzelnen Befehlskacheln bleiben erhalten. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
+**U02 · Spielansicht.** Im Querformat steht das Programmierpult links und die isometrische Welt rechts. Im schmalen Hochformat steht das Pult unter dem Spielfeld. Im Pult gibt es drei Bereiche ohne sichtbare Überschriften. Geschlossene Rahmen gruppieren die Kacheln. Die Belegungszähler sitzen am Rahmen. Die Bereiche behalten zugängliche Namen für Screenreader.
 
-![Treppenlicht vor dunklem Sternenhimmel. Eine violette Kachel mit geschweiften Klammern wird aus der oberen Leiste nach unten in das dritte Register gezogen. Der Kompass sitzt rechts unten.](bilder/programm.png)
+1. **Oben fest** bleibt die Befehlsleiste. Die Kacheln zeigen ausschließlich ihre Symbole. Auch bei mehreren Funktionen bleiben alle verfügbaren Befehle erreichbar. Bei geringer Breite darf die Leiste auf zwei Zeilen umbrechen.
+2. **In der Mitte** teilen sich Hauptregister und sämtliche Funktionskästen einen vertikalen Scrollbereich. Die Reihenfolge ist Hauptprogramm, `{1}`, `{2}`, `{3}`, soweit eingerichtet. Sobald der Inhalt die verfügbare Höhe übersteigt, lässt er sich per Mausrad, Wischen oder Tastatur durchlaufen. Die anderen Bereiche und die Spielwelt bleiben an ihrem Platz.
+3. **Direkt am unteren Bildschirmrand** bleibt die Leiste aus P04 stehen. Es gibt keinen freien Streifen darunter. Auf Geräten mit Systemgesten reicht der Leistenhintergrund bis zum Rand. Die vier aktiven Flächen bleiben im sicheren Bildschirmbereich.
 
-**Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind keine Ablageziele. Ohne Funktionen entfallen Funktionskästen und Aufrufkacheln. Bei mehreren Funktionen hat jeder Kasten einen eigenen Zähler und das passende Symbol aus P02. Bei Platzmangel scrollt nur die Registerliste innerhalb des Pults, während Befehlsleiste und Laufsteuerung erreichbar bleiben. Beim Ziehen an den Rand scrollt die Liste automatisch. Die aktive Karte bleibt beim Ausführen sichtbar.
+![Treppenlicht mit der Aufrufkachel {1}, Symbolen oben und vier gleich großen Steuertasten unten.](bilder/programm.png)
 
-**Beispiel „Treppenlicht“.** Zwei Aufrufe sind bereits abgelegt. Das Kind zieht die dritte violette `{}`-Kachel von oben nach unten auf Register 03. Beim Loslassen wechselt die Anzeige von 2/12 auf 3/12. Die vier Karten der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
+**Anpassung an das Level.** Das Pult zeigt genau die konfigurierten Register. Nach vier Feldern beginnt eine neue Zeile. Überzählige Plätze in der letzten Zeile bleiben frei und sind keine Ablageziele. Ohne Funktionen entfallen Funktionskästen und Aufrufkacheln. Bei mehreren Funktionen hat jeder Kasten einen eigenen Zähler und die passende Nummer aus P02.
+
+**Scrollen mit zwei Funktionen.** Links steht der Scrollbereich am Anfang, rechts am Ende. Die obere und die untere Leiste bleiben an derselben Stelle. Beim Ziehen einer Kachel an den oberen oder unteren Rand der Registerliste scrollt diese automatisch, bis das Ziel erreichbar ist. Die gezogene Kachel bleibt am Zeiger. Bei Tastaturbedienung und beim Ausführen scrollt die Liste so weit, dass das fokussierte oder aktive Register sichtbar ist. Keine feste Leiste verdeckt das Register.
+
+![Dasselbe Pult mit zwei Funktionen vor und nach dem Scrollen. Nur die Register zwischen den beiden Leisten haben sich verschoben.](bilder/register-scroll.png)
+
+**Beispiel „Treppenlicht“.** Zwei Aufrufe sind bereits abgelegt. Das Kind zieht die dritte violette `{1}`-Kachel von oben nach unten auf Register 03. Beim Loslassen wechselt die Anzeige von 2/12 auf 3/12. Die vier Karten der Funktion bleiben unverändert. „Start“ führt die Stufe dreimal aus. Die Karte und der Weg sind in Abschnitt 08 beschrieben.
 
 **U03 · Rückmeldung.** Während des Laufs bleiben Figur, Blickrichtung, ausgeführte Karte und Sammelstand sichtbar. Bei Kollision erscheint beispielsweise „Hier ist eine Wand. Prüfe Schritt 4.“ Das Kind kann die Stelle direkt auswählen. Erfolg bietet „Noch einmal“, „Knobelaufgabe“ sofern vorhanden und „Weiter“. Nach dem letzten Level geht es zur Werkstatt oder zum Generator.
 
-**U04 · Hilfe.** Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter Tipp demonstriert den nächsten Grundbefehl einer geprüften Lösung ab Start in einer getrennten Vorschau. Die Vorschau überschreibt keinen Entwurf. Keine automatische Musterlösung nach einem Fehlversuch.
+**U04 · Hilfe.** Unter den Befehlskacheln stehen keine Beschriftungen. Beim Überfahren mit dem Mauszeiger oder bei Tastaturfokus erscheint der Name als Tooltip, etwa „Sprung“ oder „Funktion 1 aufrufen“. Beim Ziehen, Verlassen oder Drücken von Escape verschwindet er. Das gilt auch für die vier Steuertasten. Die Symbolnamen bleiben für Screenreader verfügbar.
+
+Das Fragezeichen oben rechts öffnet eine Legende mit Symbol, Name und Wirkung aller verfügbaren Befehle und Steuertasten. So sind alle Erklärungen auf Touchgeräten ohne Hover zugänglich. Die Hilfe zeigt auch, wie man die Welt dreht und die Ansicht über den Kompass zurücksetzt. Beim Schließen bleiben Programmentwurf und Scrollposition erhalten.
+
+Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter Tipp demonstriert den nächsten Grundbefehl einer geprüften Lösung ab Start in einer getrennten Vorschau. Die Vorschau überschreibt keinen Entwurf. Keine automatische Musterlösung nach einem Fehlversuch.
 
 **U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar. Eine Textansicht beschreibt Position, Höhe, Richtung, Nachbarfelder und Sammelstand. Für das Feld voraus nennt sie beispielsweise „eine Stufe hoch, springe“ oder „zwei Stufen tief, du landest sicher“. Reduzierte Bewegung deaktiviert Übergänge und Partikeleffekte.
 
@@ -118,7 +143,7 @@ Ein kleiner Kompass unten rechts im Spielfeld zeigt Norden an. Antippen oder Ank
 
 Der Ort, an dem die Geste beginnt, bestimmt ihre Wirkung. Wer eine Kachel über das Spielfeld zieht, dreht die Welt nicht. Wer auf der Welt zu ziehen beginnt, verschiebt keine Kacheln. Ein kurzer Hinweis bei der ersten Nutzung erklärt „Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.“
 
-Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Weiter“ sie dort fort. Bei reduzierter Bewegung erfolgt der Ansichtswechsel ohne Kamerafahrt. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
+Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Start“ sie dort fort. Bei reduzierter Bewegung erfolgt der Ansichtswechsel ohne Kamerafahrt. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
 
 ## 05 · Level und Lernkurve
 
@@ -383,14 +408,14 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A15 | `>.*G`, Höhen 0, 1, 2, 1 | SSF sammelt oben den Kristall und landet im Portal. |
 | A16 | `>G`, Höhen 0, 2 oder 2, 0 | Von 0 auf 2 scheitern F und S. Von 2 auf 0 genügt F. Der Editor zeigt den Einbahnweg. |
 | A17 | Treppenlicht viermal um 90° drehen | Ursprünglicher Bildwinkel kehrt zurück. Die Neigung bleibt gleich. AAA besucht dieselben Raumkoordinaten wie in D01. |
-| A18 | Während eines Laufs die Welt horizontal drehen, danach vertikal ziehen | Pause an der Befehlsgrenze, keine Neigungsänderung. Weiter setzt ohne verlorenen oder doppelten Schritt fort. |
+| A18 | Während eines Laufs die Welt horizontal drehen, danach vertikal ziehen | Pause an der Befehlsgrenze, keine Neigungsänderung. „Start“ setzt ohne verlorenen oder doppelten Schritt fort. |
 | A19 | Eine Säule im gedrehten Editor anheben, bis sie einen Weg sperrt | Die richtige Zelle ändert sich. Der alte Bericht verfällt. Export und Import erhalten die Höhen. |
 | A20 | `>G`, Höhen 0, 1 | F stoppt mit Sprunghinweis. S allein löst. |
 | A21 | `>*G`, Höhen 7, 0, 0 | FF löst. Der erste Schritt endet nach dem Fall ohne Schaden mit eingesammeltem Kristall. |
 | A22 | `>G`, Höhen 1, 1 oder 1, 0 | S stoppt ohne Ortswechsel. F löst. |
 | A23 | `>#G`, Höhen 0, 0, 1 | S kann die Wand auch dann nicht überspringen, wenn das Portal eine Stufe höher liegt. |
 | A24 | `*>G`, Höhen 0, 2, 0 | Kristall und Portal sind jeweils vom Start erreichbar. Nach dem Fall zum Kristall gibt es keinen Rückweg. Der Prüfer findet keine gemeinsame Lösung. |
-| A25 | Bei zwei Aufrufen eine weitere `{}`-Kachel von oben auf Register 03 ziehen | Erst die Vorschau, dann beim Ablegen 3/12. Die Quelle und A bleiben unverändert. |
+| A25 | Bei zwei Aufrufen eine weitere `{1}`-Kachel von oben auf Register 03 ziehen | Erst die Vorschau, dann beim Ablegen 3/12. Die Quelle und A bleiben unverändert. |
 | A26 | Einen 13. Hauptbefehl oder eine fünfte Funktionskarte hinzufügen | Die betroffene Reihe bleibt unverändert. Freie Plätze im anderen Bereich ändern daran nichts. |
 | A27 | Eine Aufrufkachel auf ein Funktionsregister ziehen oder eine Karte außerhalb loslassen | Kein gültiges Ziel, keine Änderung am Programm. |
 | A28 | Auf Treppenlicht mit A = LS und Hauptprogramm AF drei Einzelschritte ausführen | Nach L und S kehrt die Markierung zum zweiten Hauptregister zurück. Dort folgt F. |
@@ -401,10 +426,15 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Sie sind keine Ergebnisse
 | A33 | Auf `>...G` mit einem Hauptregister und `[2, 4]` | B mit FFFF löst. Eine auf den ersten Aufruf A beschränkte Suche würde die Lösung übersehen. |
 | A34 | Treppenlicht mit derselben Karte von `[4]` auf `[]` umstellen | Der bisherige Nachweis für AAA verfällt. Die Knobelvorgabe „Funktion erforderlich“ ist mit dieser Einstellung unzulässig. |
 | A35 | Standardpult in Quer- und Hochformat ansehen | Oben liegen die Befehle, darunter die zwölf Hauptregister und der Viererkasten. Eigene Rahmen trennen die Gruppen. Keine sichtbaren Bereichsüberschriften oder Trennlinien. |
-| A36 | Erst eine Funktion, dann zwei konfigurieren | Aus `{}` werden `{1}` und `{2}`. Die Symbole stimmen auf Quellkachel, abgelegtem Aufruf und zugehörigem Kasten überein. |
+| A36 | Erst eine Funktion, dann zwei konfigurieren | Die erste Funktion heißt durchgehend `{1}`. Die zweite kommt als `{2}` hinzu. Die Symbole stimmen auf Quellkachel, abgelegtem Aufruf und zugehörigem Kasten überein. |
 | A37 | Auf der Welt nach links oder rechts ziehen, dann den Kompass unten rechts antippen | Die Ansicht dreht sich horizontal und kehrt zur Startausrichtung zurück. Roboter, Programm und Sammelstand bleiben unverändert. |
 | A38 | Eine Kachel über das Spielfeld ziehen und dort loslassen | Die Kamera bleibt stehen. Der ungültige Ablageversuch verändert kein Register. |
+| A39 | Befehle und Steuertasten mit Maus und Tastatur ansteuern, danach „?“ auf einem Touchgerät öffnen | Keine dauerhaften Textzeilen unter den Symbolen. Tooltip und Legende nennen dieselben Funktionen. |
+| A40 | Die vier Tasten in Quer- und Hochformat vergleichen | Gleiche Abmessungen, unveränderte Reihenfolge, am unteren Bildschirmrand. „Start“ ist grün, „Stop“ zeigt ein Quadrat auf Rot. |
+| A41 | Mit zwei oder drei Funktionen von ganz oben zur letzten Funktion scrollen | Nur der mittlere Bereich verschiebt sich. Befehle, Steuertasten und Spielwelt bleiben fest. Alle Register lassen sich vollständig anzeigen. |
+| A42 | Einen Befehl von ganz oben bis in das letzte Register der untersten Funktion ziehen | Beim Erreichen des Scrollrands bewegt sich die Registerliste. Beim Loslassen landet die Kachel im gültigen Ziel. |
+| A43 | Treppenlicht innerhalb der ersten Funktion mit „Stop“ anhalten, „Schritt“, „Start“ und dann „Reset“ betätigen | Ein Befehl im Einzelschritt, danach Fortsetzung an der richtigen Stelle. „Reset“ stellt die Ausgangslage wieder her und bewahrt alle Kacheln. |
 
-**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A38 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
+**Abnahme des ersten Releases.** Alle 16 Kampagnenkarten und mindestens acht Knobelvarianten bestehen ihre Prüfaufträge. Die Fälle A01 bis A43 laufen in den jeweils relevanten Zielbrowsern. Jeder Generatorvorschlag aus einer festen Stichprobe von 100 Startwerten je Profil wird nachgespielt und nachgeprüft. Als vorgeschlagene Mindestquote müssen je Profil 95 der 100 Aufträge mit den Standardparametern eine gültige Aufgabe liefern. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
 
 **Gemeinsames Review.** Zuerst klären wir R1 bis R6, die Regel für übrige Befehle in S05 und das Beispiel Treppenlicht. Danach lassen sich Umfang, Technik und Lizenz festlegen. Erst auf Basis dieses Reviews beginnt die Umsetzung.
