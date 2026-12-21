@@ -22,6 +22,31 @@ test('A24 – einzeln erreichbar, aber keine gemeinsame Route', () => {
   expect(verify(level)).toMatchObject({ status: 'failed', reason: 'exhausted' })
 })
 
+test('S07 – erst nach dem Hebel führt derselbe Weg über den Start ans Ziel', () => {
+  const plain = { ...row('.>.G'), mainSlots: 6, functionSlots: [] }
+  const level: Level = { ...plain, bridges: [{ deck: [2, 0], lever: [0, 0], raised: true }] }
+  expect(verify(plain)).toMatchObject({ ruleVersion: '0.12', fingerprint: expect.stringMatching(/^0\.12:/) })
+  expect(reachability(level)).toEqual({ errors: [], warnings: [] })
+  const report = verify(level, { hint: { main: ['F', 'F'], functions: [] } })
+  expect(report).toMatchObject({
+    ruleVersion: '0.13', fingerprint: expect.stringMatching(/^0\.13:/),
+    status: 'passed', program: { main: ['U', 'F', 'U', 'F', 'F', 'F'] },
+  })
+  expect(run(level, report.program!).won).toBe(true)
+  expect(verify({ ...level, mainSlots: 5 })).toMatchObject({ status: 'failed', reason: 'exhausted' })
+})
+
+test('S07 – ein unerreichbarer Hebel und eine gesperrte Brücke sind nur bei Pflichtzielen fatal', () => {
+  const locked: Level = { ...row('>..G'), bridges: [{ deck: [1, 0], lever: [2, 0], raised: true }] }
+  expect(verify(locked)).toMatchObject({
+    reason: 'unreachable', errors: ['Portal bei (3, 0) ist unerreichbar.'],
+    warnings: ['Brücke bei (1, 0) ist unerreichbar.', 'Hebel bei (2, 0) ist unerreichbar.'],
+  })
+  const optional: Level = { ...row('G<..'), bridges: [{ deck: [2, 0], lever: [3, 0], raised: true }] }
+  expect(verify(optional)).toMatchObject({ status: 'passed', errors: [], warnings: [expect.any(String), expect.any(String)] })
+  expect(verify({ ...locked, bridges: [null] } as unknown as Level).reason).toBe('invalid')
+})
+
 test('A33 – der lange Aufruf ist nur in B erlaubt', () => {
   const report = verify({ ...row('>...G'), mainSlots: 1, functionSlots: [2, 4] })
   expect(report.program).toEqual({ main: ['B'], functions: [[], ['F', 'F', 'F', 'F']] })

@@ -2,7 +2,7 @@ import Ajv2020 from 'ajv/dist/2020'
 import type { ErrorObject } from 'ajv'
 import schema from './level.schema.json'
 import { crystalCount } from './robot'
-import type { Level } from './types'
+import type { Bridge, Level } from './types'
 
 const checkSchema = new Ajv2020({ allErrors: true, ownProperties: true }).compile<Level>(schema)
 const fieldErrors: Record<keyof Level, string> = {
@@ -11,6 +11,7 @@ const fieldErrors: Record<keyof Level, string> = {
   title: 'Der Titel muss 1 bis 80 Zeichen lang sein.',
   grid: 'Das Raster darf 1 bis 16 Zeilen und Spalten mit den Zeichen . # * G ^ > v < enthalten.',
   heights: 'Die Höhen müssen in einer Matrix mit 1 bis 16 Zeilen und Spalten als ganze Zahlen von 0 bis 7 stehen.',
+  bridges: 'Erlaubt sind bis zu acht Brücken mit je zwei Feldern [x, y] und einer Anfangsstellung (true oder false).',
   mainSlots: 'Das Hauptprogramm braucht 1 bis 24 Plätze.',
   functionSlots: 'Erlaubt sind bis zu drei Funktionen mit je 1 bis 8 Plätzen.',
   challengeBudget: 'Das Knobelbudget muss eine positive ganze Zahl oder null sein.',
@@ -35,7 +36,38 @@ function trimTitle(input: unknown): unknown {
   return input
 }
 
-/** Prüft das Dateiformat (D01–D06, S01), unabhängig von Lösbarkeit und Knobelauftrag. */
+/** Die Zufahrten müssen einander gegenüberliegen. Der Kartenrand zählt wie eine Wand. */
+export function bridgeAxis(grid: string[], [x, y]: Bridge['deck']): 'x' | 'y' | undefined {
+  const open = (cell?: string) => !!cell && cell !== '#'
+  const left = open(grid[y]?.[x - 1])
+  const right = open(grid[y]?.[x + 1])
+  const above = open(grid[y - 1]?.[x])
+  const below = open(grid[y + 1]?.[x])
+  if (left && right && !above && !below) return 'x'
+  if (above && below && !left && !right) return 'y'
+}
+
+function checkBridges({ grid, bridges = [] }: Level): string[] {
+  const errors: string[] = []
+  const occupied = new Set<string>()
+  for (const { deck, lever } of bridges) {
+    for (const [x, y] of [deck, lever]) {
+      const position = `(${x}, ${y})`
+      if (grid[y]?.[x] !== '.') {
+        errors.push(`Brücken und Hebel brauchen ein freies Bodenfeld bei ${position}.`)
+      } else if (occupied.has(position)) {
+        errors.push(`Bei ${position} überlappen sich Brücken oder Hebel.`)
+      }
+      occupied.add(position)
+    }
+    if (!bridgeAxis(grid, deck)) {
+      errors.push(`Die Brücke bei (${deck.join(', ')}) braucht genau zwei gegenüberliegende Zufahrten.`)
+    }
+  }
+  return errors
+}
+
+/** Prüft das Dateiformat (D01–D07, S01), unabhängig von Lösbarkeit und Knobelauftrag. */
 function checkLevel(input: unknown): Level | string[] {
   const level = trimTitle(input)
   if (!checkSchema(level)) return [...new Set(checkSchema.errors!.map(explain))]
@@ -52,6 +84,7 @@ function checkLevel(input: unknown): Level | string[] {
   if (cells.match(/[<>^v]/g)?.length !== 1) errors.push('Die Karte braucht genau einen Startpfeil.')
   if (cells.match(/G/g)?.length !== 1) errors.push('Die Karte braucht genau ein Portal.')
   if (crystalCount(level) > 12) errors.push('Die Karte darf höchstens zwölf Kristalle enthalten.')
+  errors.push(...checkBridges(level))
 
   const capacity = functionSlots.reduce((sum, size) => sum + size, mainSlots)
   if (challengeBudget === null) {
@@ -104,12 +137,22 @@ export function parseLevel(text: string): Level {
   return result
 }
 
-export const RULE_VERSION = '0.12'
+export const RULE_VERSION = '0.13'
+
+/** Level ohne Brücken behalten ihre bisherigen Fortschritts- und Prüfschlüssel. */
+export function ruleVersion(level: Level): string {
+  return level.bridges?.length ? RULE_VERSION : '0.12'
+}
 
 /** Geordnete Werte für Prüfberichte und Fortschritt, unabhängig von Titel und Feldreihenfolge. */
 export function levelFingerprint(level: Level): string {
-  return JSON.stringify([
+  const fields: unknown[] = [
     level.version, level.grid, level.heights, level.mainSlots, level.functionSlots,
     level.challengeBudget, level.uniqueness, level.requireFunction,
-  ])
+  ]
+  // Prüfberichte berechnen diesen Wert schon vor der Validierung.
+  if (Array.isArray(level.bridges) && level.bridges.length) {
+    fields.push(level.bridges.map(b => [b?.deck, b?.lever, b?.raised]))
+  }
+  return JSON.stringify(fields)
 }

@@ -3,19 +3,29 @@ import {
   type Basic, type Direction, type Level, type Program, type RobotState,
 } from '../core'
 
+/** Ein Bit pro Brücke, in der Reihenfolge der Leveldatei. */
+function bridgeMask({ raised }: RobotState): number {
+  return raised?.reduce((mask, up, i) => up ? mask | (1 << i) : mask, 0) ?? 0
+}
+
 /** V01 prüft jedes Ziel einzeln. Drehungen kosten hier noch keinen Platz. */
 export function reachability(level: Level) {
   const width = level.grid[0].length
   const index = (s: RobotState) => s.y * width + s.x
+  const key = (s: RobotState) => index(s) + bridgeMask(s) * width * level.grid.length
   const queue = [initialState(level)]
-  const seen = new Set([index(queue[0])])
+  const seen = new Set([key(queue[0])])
+  const reached = new Set([index(queue[0])])
   const directions: Direction[] = ['N', 'E', 'S', 'W']
   for (const cell of queue) {
     for (const dir of directions) {
       for (const command of ['F', 'S'] as const) {
         const { state, error } = step(level, { ...cell, dir }, command)
-        if (error || seen.has(index(state))) continue
-        seen.add(index(state))
+        if (error) continue
+        const id = key(state)
+        if (seen.has(id)) continue
+        seen.add(id)
+        reached.add(index(state))
         queue.push(state)
       }
     }
@@ -23,9 +33,14 @@ export function reachability(level: Level) {
 
   const errors: string[] = []
   const warnings: string[] = []
+  const names = new Map<number, string>()
+  for (const { deck, lever } of level.bridges ?? []) {
+    names.set(deck[1] * width + deck[0], 'Brücke')
+    names.set(lever[1] * width + lever[0], 'Hebel')
+  }
   for (const [i, cell] of [...level.grid.join('')].entries()) {
-    if (cell === '#' || seen.has(i)) continue
-    const name = cell === 'G' ? 'Portal' : cell === '*' ? 'Kristall' : 'Boden'
+    if (cell === '#' || reached.has(i)) continue
+    const name = cell === 'G' ? 'Portal' : cell === '*' ? 'Kristall' : names.get(i) ?? 'Boden'
     const list = cell === '.' ? warnings : errors
     list.push(`${name} bei (${i % width}, ${Math.floor(i / width)}) ist unerreichbar.`)
   }
@@ -73,8 +88,8 @@ type SearchResult = { reason: 'found'; program: Program } | { reason: 'limit' | 
  * Daher ist ein fehlgeschlagenes Packen kein Beweis der Unlösbarkeit.
  */
 export function findProgram(level: Level, visit: () => boolean): SearchResult {
-  const key = ({ x, y, dir, collected }: RobotState) =>
-    `${x},${y},${dir}:${[...collected].sort().join(',')}`
+  const key = (state: RobotState) =>
+    `${state.x},${state.y},${state.dir}:${[...state.collected].sort().join(',')}:${bridgeMask(state)}`
   const start = initialState(level)
   const seen = new Set([key(start)])
   const maxLength = level.mainSlots * Math.max(1, ...level.functionSlots)

@@ -1,9 +1,17 @@
+/** Nullbasierte Koordinaten [x, y]. Der Hebel schaltet genau diese Brücke. */
+export type Bridge = {
+  deck: [number, number]
+  lever: [number, number]
+  raised: boolean
+}
+
 export type Level = {
   version: 1
   id: string
   title?: string
   grid: string[]
   heights: number[][]
+  bridges?: Bridge[]
   mainSlots: number
   functionSlots: number[]
   challengeBudget: number | null
@@ -23,6 +31,8 @@ export type RobotState = {
   dir: Direction
   /** Indizes y * Breite + x in der Reihenfolge des Einsammelns. */
   collected: number[]
+  /** Wie Level.bridges geordnet. true sperrt das Brückenfeld. */
+  raised?: boolean[]
 }
 
 export type StepResult = {

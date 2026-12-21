@@ -1,5 +1,5 @@
 import {
-  RULE_VERSION, cost, levelFingerprint, run, validateLevel, type Level, type Program,
+  cost, levelFingerprint, ruleVersion, run, validateLevel, type Level, type Program,
 } from '../core'
 import { findProgram, reachability } from './search'
 
@@ -24,12 +24,12 @@ export type Report = {
 }
 
 export function fingerprint(level: Level): string {
-  return RULE_VERSION + ':' + levelFingerprint(level)
+  return ruleVersion(level) + ':' + levelFingerprint(level)
 }
 
 export function pendingReport(level: Level, maxNodes = 1_000_000): Report {
   return {
-    checker: 'witness-v1', ruleVersion: RULE_VERSION, fingerprint: fingerprint(level),
+    checker: 'witness-v1', ruleVersion: ruleVersion(level), fingerprint: fingerprint(level),
     nodes: 0, maxNodes: Number.isSafeInteger(maxNodes) && maxNodes >= 0 ? maxNodes : 0,
     errors: [], warnings: [], status: 'unknown', reason: 'cancelled', program: null, cost: null,
   }
