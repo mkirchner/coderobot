@@ -1,6 +1,6 @@
 # Roboter auf Kurs · Stilreferenz
 
-Die Aufnahmen von Startbildschirm, Einstellungen, den beiden Spielansichten und der [Erfolgstafel](bilder/erfolg.png) stammen aus dem Browser. Für die Bedienung gilt die [Spielspezifikation](spielspec.md#04--was-die-spielenden-sehen). Die übrigen Abbildungen sind Entwürfe. Der [frühere Entwurf der Einstellungen](bilder/einstellungen-entwurf.png) zeigt die ursprünglichen vier Gruppen. Der [frühere Entwurf mit gezogener Kachel](bilder/programm.png) dient nur noch als Maßvorlage.
+Die Aufnahmen von Startbildschirm, Einstellungen, den Spielansichten und der [Erfolgstafel](bilder/erfolg.png) stammen aus dem Browser. Für die Bedienung gilt die [Spielspezifikation](spielspec.md#04--was-die-spielenden-sehen). Die übrigen Abbildungen sind Entwürfe. Der [frühere Entwurf der Einstellungen](bilder/einstellungen-entwurf.png) zeigt die ursprünglichen vier Gruppen. Der [frühere Entwurf mit gezogener Kachel](bilder/programm.png) dient nur noch als Maßvorlage.
 
 ![Spielansicht mit goldenem Rand am aktuellen Register.](bilder/spiel-cursor.png)
 
@@ -17,6 +17,10 @@ Die Welt erinnert an die farbenfrohen koreanischen Online-Rollenspiele der früh
 **Robo-Santa.** Vor dem verschneiten Dorf hebt sich der rote Stoff der Mütze vom weißen Saum ab. Die Spitze über dem Visier zeigt die Blickrichtung. Am Rücken sitzt ein zugebundener Sack. Über der Holztür hängt auf beiden Seiten ein grüner Mistelzweig mit weißen Beeren und roter Schleife. Helle Scheiben und ein Pfeil zeigen, wann die Tür aktiv ist.
 
 ![Robo-Santa auf dem Weg zur Haustür mit Mistelzweig.](bilder/robo-santa.png)
+
+**Zugbrücken und Hebel.** Hölzerne Planken liegen quer zur Laufrichtung. Beim Hochklappen öffnet sich unter der Brücke eine Lücke. Ein roter Griff auf einem Metallsockel kennzeichnet jedes Hebelfeld. Der Griff kippt beim Betreten zur anderen Seite. Jede Brücke hat dieselben Planken mit einer gelb-schwarzen Kante, jeder Hebel denselben Griff. Keine Nummern, Farbpaare oder Verbindungslinien verraten, was zusammengehört.
+
+![Level 33 im Zauberwald. Vor dem Roboter steht ein roter Hebel. Die hochgezogene Brücke sperrt den Weg zum Kristall.](bilder/bridge.png)
 
 ## 2 · Aufbau der Standardansicht
 
@@ -67,7 +71,7 @@ Im Pult übernehmen Rahmen die Gruppierung. Registernummern, Funktionsnummern un
 
 ## 5 · Übertragung auf die Menüs
 
-**[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Rechts oben stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Der Avatar zeigt das Bild des aktiven Profils und trägt dessen Namen für Screenreader. Links beginnt die scrollbare Liste direkt mit dem ersten Kapitel. Jedes der acht Kapitel hat eine Überschrift und vier Nummerntasten. Ein goldener Pfeil am unteren Rand zeigt, dass sich die Liste weiter nach unten scrollen lässt. Der grüne Haken sitzt oben rechts auf jeder gelösten Aufgabe und bleibt auch auf der gewählten Taste sichtbar. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Die Tafel darüber zeigt nur die Nummer und die Zahl der Kristalle oder Geschenke. Der grüne Hauptknopf liegt unter der Vorschau. Beim Scrollen der Kapitel bleiben Vorschau und Spieltaste an ihrem Platz. Die braune Leiste mit Modustasten und Zählern stammt aus dem [früheren Entwurf](bilder/start-entwurf.png).
+**[Startbildschirm](bilder/start.png).** Das Logo mit Roboterkopf bildet den Einstieg. Rechts oben stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Der Avatar zeigt das Bild des aktiven Profils und trägt dessen Namen für Screenreader. Links beginnt die scrollbare Liste direkt mit dem ersten Kapitel. Jedes der zehn Kapitel hat eine Überschrift und vier Nummerntasten. Ein goldener Pfeil am unteren Rand zeigt, dass sich die Liste weiter nach unten scrollen lässt. Der grüne Haken sitzt oben rechts auf jeder gelösten Aufgabe und bleibt auch auf der gewählten Taste sichtbar. Rechts erscheint die gewählte Karte in derselben Projektion wie im Spiel. Die Tafel darüber zeigt nur die Nummer und die Zahl der Kristalle oder Geschenke. Der grüne Hauptknopf liegt unter der Vorschau. Beim Scrollen der Kapitel bleiben Vorschau und Spieltaste an ihrem Platz. Die braune Leiste mit Modustasten und Zählern stammt aus dem [früheren Entwurf](bilder/start-entwurf.png).
 
 **[Einstellungen](bilder/einstellungen.png).** Die Profiltaste zeigt links den Pixelavatar, daneben den Namen und rechts einen gestuften Pfeil. Beim Öffnen dreht sich der Pfeil nach oben. Jede Zeile der Liste zeigt Bild und Namen zusammen. Ein grüner Haken kennzeichnet das aktive Profil. Die Zeile unter dem Zeiger oder im Tastaturfokus leuchtet lavendelfarben auf. Lange Namen brechen in der Liste um. Bei vielen Profilen scrollt die Liste. In der Galerie mit acht Pixelbildern markiert ein goldener Rahmen den gewählten Avatar.
 
@@ -90,5 +94,6 @@ Darunter zeigt links jede Welt eine kleine Insel mit Kristall oder Geschenk. Rec
 5. Lesbarkeit ohne Farbe und Ton prüfen. Die Haken, Nummern, Skin-Namen und die Position des Tonschalters müssen den jeweiligen Zustand vermitteln.
 6. Dreimal „Vor“ antippen. Der goldene Rand muss von 01 bis 04 wandern. Ein belegtes Feld antippen und prüfen, dass der Rand das Symbol frei lässt.
 7. Einen Erfolg im ersten und im letzten Level ansehen. Auch im Hochformat müssen die Pixelkonturen scharf und alle Tasten erreichbar bleiben. Den Zeiger vor dem Öffnen über dem späteren Rechtspfeil parken. Es darf keine Beschriftung erscheinen.
-8. Bei 360 CSS-Pixeln Breite bis zum letzten Kapitel scrollen. Level 32 öffnen und zur Auswahl zurückkehren. Die Nummer und ihr goldener Rahmen müssen vollständig sichtbar sein.
+8. Bei 360 CSS-Pixeln Breite bis zum letzten Kapitel scrollen. Level 40 öffnen und zur Auswahl zurückkehren. Die Nummer und ihr goldener Rahmen müssen vollständig sichtbar sein.
 9. Die Profilliste mit mehreren Namen öffnen, darunter ein langer Name und zwei gleiche Avatare. Prüfen, ob sich das aktive Profil auch dann erkennen lässt, wenn eine andere Zeile den Fokus hat.
+10. Eine Karte mit mehreren Brücken in der Vorschau ansehen und im Spiel aus allen vier Richtungen prüfen. Mit „Schritt“ ein Hebelfeld betreten. Die geänderte Stellung muss auch ohne Farbe und in der Softwaredarstellung erkennbar sein. Nach „Reset“ müssen die Brücken wieder so stehen wie in der Vorschau.

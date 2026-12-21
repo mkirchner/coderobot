@@ -2,9 +2,9 @@
 
 ## Übergabe · Spielbare v0
 
-**Codebasis** · [Roboter auf Kurs lokal starten](../README.md#lokal-starten). Die Browser-App bietet 32 frei wählbare Level in acht Kapiteln. M0 bis M3 sind für v0 umgesetzt. Der Spielablauf reicht von der Auswahl bis zum gespeicherten Erfolg. M4 liefert eine vereinfachte Lösungsprüfung.
+**Codebasis** · [Roboter auf Kurs lokal starten](../README.md#lokal-starten). Die Browser-App bietet 40 frei wählbare Level in zehn Kapiteln. M0 bis M3 sind für v0 umgesetzt. Der Spielablauf reicht von der Auswahl bis zum gespeicherten Erfolg. M4 liefert eine vereinfachte Lösungsprüfung.
 
-**Entscheidungen** · Es bleibt bei einem Spielmodus mit Registergrenzen je Bereich. Ein zusätzliches Knobelbudget ist zurückgestellt. Das aktive Portal beendet den Lauf sofort. Die Lizenzwahl bleibt bis vor der Veröffentlichung offen. Es gelten die [Spielspezifikation 0.12](spielspec.md) und die [Stilreferenz](stil.md).
+**Entscheidungen** · Es bleibt bei einem Spielmodus mit Registergrenzen je Bereich. Ein zusätzliches Knobelbudget ist zurückgestellt. Das aktive Portal beendet den Lauf sofort. Die Lizenzwahl bleibt bis vor der Veröffentlichung offen. Es gelten die [Spielspezifikation 0.13](spielspec.md) und die [Stilreferenz](stil.md).
 
 **Nächster Schritt** · Für M5 zuerst einen statischen Werkstattentwurf mit Zeichenwerkzeugen, Kameramodus, Probespiel und Prüfbericht besprechen. Danach eine eigene Treppe bauen und mit dem vorhandenen Prüfer testen. Parallel kann der Spieltest mit Kindern aus M6 beginnen.
 
@@ -20,7 +20,7 @@
 | M3 · Bedienung und Spielstände | Kampagne nutzbar | Mehrere Funktionen, Tempo, Barrierefreiheit und Wiederherstellung prüfen |
 | M4 · Einfacher Prüfer | Eine Lösung für jedes Kampagnenlevel nachspielbar | In M5 nur aktuelle Prüfberichte anzeigen |
 | M5 · Werkstatt | Offen, als Nächstes beginnen | Entwurf, Editor und Probespiel mit M1 bis M4 |
-| M6 · Lernkurve | 16 Einstiegsaufgaben und 16 mittelschwere Rätsel | Mit Kindern erproben und Rückmeldungen auswerten |
+| M6 · Lernkurve | 16 Einstiegsaufgaben, 16 mittelschwere Rätsel und 8 Brückenrätsel | Mit Kindern erproben und Rückmeldungen auswerten |
 | Formale Prüfung | Offen | Mindestkosten, Eindeutigkeit und Funktionsbedarf für M5 und M7 nachweisen |
 | M7 · Generator | Offen | Nach Ausbau des Prüfers zuerst das Profil „Einfach“ umsetzen |
 | M8 · Offlinebetrieb und Freigabe | Offen | Offlinebetrieb, Geräteabnahme und Lizenzen abschließen |
@@ -31,9 +31,11 @@
 - Nach S05 gewinnt der Roboter beim Betreten des aktiven Portals sofort. Auf `>G` mit `FL` bleibt er nach dem ersten Schritt im Portal. Die zweite Kachel bleibt im Entwurf. Die Regel gilt auch in Funktionen.
 - Der Stack aus T01 und T04, Silber, Mittel und die Zeitwerte aus P04 bilden die Ausgangsbasis. Vor Veröffentlichung bleiben Lizenzwahl und Herkunftsnachweise nach T09 zu klären. Änderungen an ausführbaren Regeln erhalten eine eigene Regelfassung.
 
+**Erweiterung 0.13** · Für Karten mit Zugbrücken gelten zusätzlich S07 und D07. Ohne Brücken behält eine Karte die Regelfassung 0.12 und ihren bisherigen Spielstand. Die Version der Leveldatei bleibt bei 1.
+
 ## M1 · Regelkern und Leveldateien
 
-Der [Regelkern](../src/core) validiert Level und Programme und führt die fünf Grundbefehle und Funktionsaufrufe schrittweise aus. Die [Dateitests](../src/core/level.test.ts) prüfen unter anderem das Größenlimit, doppelte Schlüssel und den Fingerabdruck. Die Werkstatt braucht zusätzlich eine eigene Ablage für unvollständige Entwürfe.
+Der [Regelkern](../src/core) validiert Level und Programme und führt die fünf Grundbefehle und Funktionsaufrufe schrittweise aus. Die [Dateitests](../src/core/level.test.ts) prüfen unter anderem das Größenlimit, doppelte Schlüssel und den Fingerabdruck. Die [Brückentests](../src/core/bridges.test.ts) prüfen die Zuordnungen in den Leveldaten, das Schalten bei jeder Landung und das Sperren beider Bewegungsbefehle (A70–A72). Die Werkstatt braucht zusätzlich eine eigene Ablage für unvollständige Entwürfe.
 
 **Referenzfall A09** · Auf [Level 16](../public/levels/treppenlicht.json) kostet `AAA` mit `A = LSRF` sieben Plätze und läuft zwölf Schritte. Die drei Aufrufe enden auf `(4,2,1)`, `(3,3,2)` und `(2,4,3)` mit null, einem und zwei Kristallen. Die [Programmtests](../src/core/program.test.ts) prüfen die Zwischenstände und den sofortigen Erfolg auch innerhalb einer Funktion.
 
@@ -55,9 +57,9 @@ In der [Levelauswahl](../src/menus/Menus.tsx) scrollen die Kapitel unabhängig v
 
 ## M4 · Vereinfachte Lösungsprüfung
 
-„Level prüfen“ startet die [Schnellprüfung](../src/solver/README.md) im Web Worker. Sie prüft gerichtete Erreichbarkeit, sucht eine gemeinsame Route über alle Kristalle und spielt das gefundene Programm im Regelkern nach. Abbruch, Suchlimit oder eine erste Route, die sich nicht in die Register einpassen lässt, ergeben „ungeklärt“.
+„Level prüfen“ startet die [Schnellprüfung](../src/solver/README.md) im Web Worker. Sie prüft gerichtete Erreichbarkeit, sucht eine gemeinsame Route über alle Kristalle und spielt das gefundene Programm im Regelkern nach. Vorprüfung und Routensuche unterscheiden Besuche desselben Felds mit unterschiedlichen Brückenstellungen (A75). Abbruch, Suchlimit oder eine erste Route, die sich nicht in die Register einpassen lässt, ergeben „ungeklärt“.
 
-**Belegt** · Die [Prüfertests](../src/solver/verify.test.ts) suchen für alle 32 Aufgaben ohne Lösungshinweis ein Programm und spielen es nach. Sie unterscheiden ein unerreichbares Portal (A04) von einzeln erreichbaren Zielen ohne gemeinsame Route (A24). Der [Worker-Test](../src/solver/worker.e2e.ts) prüft den Abbruch in Chromium.
+**Belegt** · Die [Prüfertests](../src/solver/verify.test.ts) suchen für alle 40 Aufgaben ohne Lösungshinweis ein Programm und spielen es nach. Sie unterscheiden ein unerreichbares Portal (A04) von einzeln erreichbaren Zielen ohne gemeinsame Route (A24). Der [Worker-Test](../src/solver/worker.e2e.ts) prüft den Abbruch in Chromium.
 
 **Grenze** · Die gemeldeten Kosten gelten für die gefundene Lösung. Mindestkosten, Eindeutigkeit und die Notwendigkeit einer Funktion bleiben offen. Für den Editor und das Probespielen genügt M4.
 
@@ -72,7 +74,7 @@ In der [Levelauswahl](../src/menus/Menus.tsx) scrollen die Kapitel unabhängig v
 
 ## M6 · Lernkurve
 
-Die [32 Aufgaben](../src/menus/levels.ts) besitzen stabile IDs. Die [Referenzprogramme](../src/menus/levels.test.ts) lösen die ersten drei Kapitel ohne Funktionen in höchstens zwölf Grundbefehlen. Kapitel vier führt von einer ausgeschriebenen Treppe zu wiederholten Aufrufen. In Kapitel fünf bis acht verbinden die Spielenden das Sammeln und Wenden mit Höhenwechseln und wiederkehrenden Wegstücken.
+Die [40 Aufgaben](../src/menus/levels.ts) besitzen stabile IDs. Die [Referenzprogramme](../src/menus/levels.test.ts) lösen die ersten drei Kapitel ohne Funktionen in höchstens zwölf Grundbefehlen. Kapitel vier führt von einer ausgeschriebenen Treppe zu wiederholten Aufrufen. In Kapitel fünf bis acht verbinden die Spielenden das Sammeln und Wenden mit Höhenwechseln und wiederkehrenden Wegstücken. In „Zugbrücken“ beobachten sie, was beim Betreten und beim erneuten Besuch eines Hebels geschieht. Im Kapitel „Schaltwege“ finden sie die Zuordnungen mehrerer Hebel heraus.
 
 **Offen** · Im Spieltest mit Kindern nach L05 beobachten, wie sie eine falsche Drehung korrigieren, ein aktives Portal erkennen und Plätze von Schritten unterscheiden. Beobachtungen je Level festhalten und die Reihenfolge bei Bedarf anpassen. Zusätzliche Knobelvarianten gehören derzeit nicht zur Abnahme.
 
@@ -113,10 +115,10 @@ Jede Kennung hat eine federführende Etappe. Frühere Teilprüfungen bleiben als
 
 | Etappe | Fälle aus [Abschnitt 14](spielspec.md#14--abnahmebeispiele-und-review) |
 |---|---|
-| M1 · Regeln | A06, A07, A09, A15, A20–A23, A28, A46, A47 |
-| M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51, A60–A62, A66 |
-| M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59, A63–A65, A67–A68 |
-| M4 · Einfacher Prüfer | A04, A10, A24, A33 |
+| M1 · Regeln | A06, A07, A09, A15, A20–A23, A28, A46, A47, A70–A72 |
+| M2 · Spielbare Fassung | A17, A18, A25, A27, A37, A38, A40, A43, A44, A49, A51, A60–A62, A66, A73 |
+| M3 · Vollständige Bedienung | A12, A26, A29, A30, A35, A36, A39, A41, A42, A45, A48, A50, A52–A59, A63–A65, A67–A68, A74 |
+| M4 · Einfacher Prüfer | A04, A10, A24, A33, A75 |
 | Später · Formale Prüfung und Budgets | A01–A03, A05, A08, A32 |
 | M5 · Werkstatt | A11, A13, A16, A19, A31, A34 |
 | M6 · Lernkurve | A69 |

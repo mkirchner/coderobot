@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Alle **32 Level** sind im Browser frei wählbar. In den ersten 16 Leveln lernst du die Befehle und Funktionen kennen. Ab Level 17 kombinierst du sie in 16 mittelschweren Rätseln.
+Programmiere den Roboter, sammle alle Kristalle und erreiche das Portal. Alle **40 Level** sind im Browser frei wählbar. In den ersten 16 Leveln lernst du die Befehle und Funktionen kennen. In Level 17 bis 32 kombinierst du sie in 16 mittelschweren Rätseln. Ab Level 33 steuerst du Zugbrücken mit Hebeln.
 
 [Im Browser spielen](https://mkirchner.github.io/coderobot/)
 
@@ -17,11 +17,11 @@ npm run dev
 
 ## Spielen
 
-1. Wähle auf dem [Startbildschirm](doc/bilder/start.png) eine Nummer. In der Liste kannst du durch alle acht Kapitel scrollen. Gelöste Level erkennst du am grünen Häkchen. Die Vorschau zeigt Karte und Kristallzahl. Drücke **Losspielen**.
+1. Wähle auf dem [Startbildschirm](doc/bilder/start.png) eine Nummer. In der Liste kannst du durch alle zehn Kapitel scrollen. Gelöste Level erkennst du am grünen Häkchen. Die Vorschau zeigt Karte und Kristallzahl. Drücke **Losspielen**.
 2. Tippe oben auf die Befehlskacheln. Jeder Tipp schreibt einen Befehl in das goldumrandete Register. Der Cursor rückt von selbst weiter. Für Level 01 genügt es, dreimal auf **Vor** zu tippen.
-3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start und lässt die Kacheln liegen.
+3. **Start** führt das Programm aus. **Schritt** führt genau einen Grundbefehl aus, auch in einer Funktion. **Stop** hält nach dem aktuellen Befehl an. **Reset** bringt den Roboter an den Start, stellt alle Brücken zurück und lässt die Kacheln liegen.
 4. Der Torbogen steht quer zum Weg. Du kannst das Portal bei Bedarf mehrmals überqueren. Sobald du mit allen Kristallen dort landest, hast du gewonnen. Die [Erfolgstafel](doc/bilder/erfolg.png) zeigt neben dem Diamanten die gesammelten Kristalle und neben den Fußspuren die ausgeführten Schritte. Übrige Befehle werden übersprungen.
-5. Auf der Erfolgstafel ist keine Aktion vorausgewählt. Mit Tab erreichst du die Symboltasten. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 32 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
+5. Auf der Erfolgstafel ist keine Aktion vorausgewählt. Mit Tab erreichst du die Symboltasten. Mit dem Raster kommst du zur Levelauswahl. Der Kreispfeil bringt den Roboter mit demselben Programm an den Start. Der Pfeil nach rechts öffnet das nächste Level und ist bei Level 40 inaktiv. Mit Escape oder einem Tipp neben die Tafel siehst du den Roboter wieder am Ziel.
 6. Tippe auf die Levelnummer, um direkt zur Levelauswahl zurückzukehren. Escape führt ebenfalls dorthin, wenn kein Dialog offen ist. Die Lupe mit Haken startet **Level prüfen**. Das Fragezeichen öffnet die Hilfe, das Zahnrad die Einstellungen und der Avatar die Profilauswahl.
 7. Mit seitlichem Ziehen oder Q und E drehst du die Welt. Der Kompass stellt die Startansicht wieder her. Die ganze Karte bleibt im Bild. Der Maßstab passt sich automatisch an die Fenstergröße an.
 
@@ -36,11 +36,17 @@ Tippe auf Platz 01 der Funktion `{1}` und dann oben auf **Links**, **Sprung**, *
 
 </details>
 
+## Zugbrücken und Hebel
+
+In [Level 33](doc/bilder/bridge.png) versperrt eine hochgezogene Brücke den Weg. Auch mit **Sprung** kommst du dort nicht weiter. Geh auf das Feld mit dem roten Hebel, um die Brücke zu senken. Drehst du dich auf dem Feld, bleibt die Brücke unten. Verlässt du es und kommst zurück, klappt sie wieder hoch.
+
+Jede Brücke hat ihren eigenen Hebel. Alle Hebel sehen gleich aus. Welcher gehört zu welcher Brücke? Probiere **Schritt** aus und beobachte, was sich bewegt.
+
 ## Robo-Santa
 
 Wähle unter **Einstellungen → Spielwelt** die Weihnachtswelt **[Robo-Santa](doc/bilder/robo-santa.png)**. Mit roter Mütze und Sack sammelst du Geschenke ein und bringst sie zur Haustür mit dem Mistelzweig. Sind alle Päckchen im Sack, leuchtet das Fenster und auf der Tür erscheint ein Pfeil. In Level 01 ist der Sack schon gepackt.
 
-Dein Profil merkt sich die Welt und die Lackierung getrennt. Alle 32 Level, deine Programme und deine Erfolge bleiben beim Wechsel erhalten.
+Dein Profil merkt sich die Welt und die Lackierung getrennt. Alle 40 Level, deine Programme und deine Erfolge bleiben beim Wechsel erhalten.
 
 ## Profile und Spielstand
 
@@ -60,7 +66,7 @@ Der einfache Prüfer läuft in einem Web Worker. Er prüft die Erreichbarkeit, s
 
 ## Entwicklung und Tests
 
-Die Oberfläche nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Eine Softwaredarstellung steht für Browser ohne WebGL 2 bereit. Regelkern, Pult, Welt, Menüs und Prüfer liegen unter [src](src). Die Spieldaten stehen in [levels.ts](src/menus/levels.ts), [Level 16](public/levels/treppenlicht.json) dient als JSON-Beispiel. Das Feld `title` in älteren Leveldateien ist optional und bleibt im Spiel unsichtbar.
+Die Oberfläche nutzt React, TypeScript und Vite. Three.js zeichnet die orthografische Welt. Eine Softwaredarstellung steht für Browser ohne WebGL 2 bereit. Regelkern, Pult, Welt, Menüs und Prüfer liegen unter [src](src). Die Spieldaten stehen in [levels.ts](src/menus/levels.ts), [Level 16](public/levels/treppenlicht.json) dient als JSON-Beispiel. Das Feld `title` in älteren Leveldateien ist optional und bleibt im Spiel unsichtbar. Wie du Brücken und Hebel mit dem optionalen Feld `bridges` einträgst, zeigt das [Austauschformat](doc/spielspec.md#08--austauschformat-für-level).
 
 | Befehl | Wirkung |
 | --- | --- |
@@ -81,7 +87,7 @@ Um den aktuellen Stand erneut zu veröffentlichen, wähle **Actions → GitHub P
 
 ## Stand der Umsetzung
 
-Die [Spielspezifikation 0.12](doc/spielspec.md) und der [Implementierungsplan](doc/implementierungsplan.md) beschreiben den spielbaren Stand M1 bis M4 und den Ausblick. Die [Stilreferenz](doc/stil.md) enthält Entwürfe der Spielansicht und der Menüs. Die Kampagne nutzt einen Modus mit den pro Level verfügbaren Registern. Werkstatt, Generator, zusätzlicher Knobelmodus, formale Nachweise und Offlinebetrieb per Service Worker sind für spätere Etappen vorgesehen. Die Lizenzwahl für das Spiel steht noch aus.
+Die [Spielspezifikation 0.13](doc/spielspec.md) und der [Implementierungsplan](doc/implementierungsplan.md) beschreiben den spielbaren Stand M1 bis M4 und den Ausblick. Die [Stilreferenz](doc/stil.md) enthält Entwürfe der Spielansicht und der Menüs. Die Kampagne nutzt einen Modus mit den pro Level verfügbaren Registern. Werkstatt, Generator, zusätzlicher Knobelmodus, formale Nachweise und Offlinebetrieb per Service Worker sind für spätere Etappen vorgesehen. Die Lizenzwahl für das Spiel steht noch aus.
 
 Die Pixelschrift [Jersey 10](https://github.com/scfried/soft-type-jersey) stammt von The Soft Type Project Authors (© 2023). Die unveränderte WOFF2-Datei (Latin, Regular) aus [@fontsource/jersey-10 5.3.1](https://www.npmjs.com/package/@fontsource/jersey-10/v/5.3.1) und die [SIL Open Font License 1.1](public/fonts/jersey-10-OFL.txt) liegen in `public/fonts/`. Der Browser lädt die Schrift direkt vom Spielserver.
 

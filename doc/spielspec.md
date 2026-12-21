@@ -1,6 +1,6 @@
 # Roboter auf Kurs
 
-**Spielspezifikation und Regelfassung 0.12 · Erster spielbarer Stand und Ausblick**
+**Spielspezifikation 0.13 · Zugbrücken und Hebel**
 
 ## 01 · Spielidee und Entscheidungen
 
@@ -10,7 +10,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald, auf der Raumstation und als Rob
 
 **Vereinbarter Rahmen.** Browser-Spiel, programmierbarer Roboter, eigene Befehle für Sprung und 180°-Wende, gefahrloses Fallen, horizontal drehbare isometrische Ansicht mit fester Neigung, wechselbare Pixelwelten, viele Level, Editor und Generator mit formaler Prüfung. Das Projekt erhält einen eigenen Roboter, Grafiken, Aufgaben und Regeln. Der Titel ist ein Arbeitstitel. Die Recherche zum WDR-Spiel steht separat.
 
-**Umfang 0.12.** Die Kampagne umfasst 32 direkt wählbare Level in acht Kapiteln. Es gibt einen Spielmodus. Nur die vorhandenen Register begrenzen die Programme. Auf dem aktiven Portal endet der Versuch sofort mit Erfolg. Der einfache Prüfer sucht eine nachspielbare Lösung. Werkstatt, Generator, zusätzlicher Knobelmodus und formale Nachweise sind spätere Ausbaustufen. Die [Stilreferenz](stil.md) und die Einstellungen mit Silber und mittlerem Tempo als Vorgaben gelten für die erste Fassung.
+**Umfang 0.13.** Die Kampagne umfasst 40 direkt wählbare Level in zehn Kapiteln. Die letzten acht Aufgaben führen Zugbrücken mit je einem Hebel ein. Karten ohne Brücken behalten die Regelfassung 0.12. Es gibt einen Spielmodus. Nur die vorhandenen Register begrenzen die Programme. Auf dem aktiven Portal endet der Versuch sofort mit Erfolg. Der einfache Prüfer sucht eine nachspielbare Lösung. Werkstatt, Generator, zusätzlicher Knobelmodus und formale Nachweise sind spätere Ausbaustufen. Die [Stilreferenz](stil.md) und die Einstellungen mit Silber und mittlerem Tempo als Vorgaben gelten für die erste Fassung.
 
 | ID | Regel | Begründung |
 |---|---|---|
@@ -23,6 +23,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald, auf der Raumstation und als Rob
 | R7 ✓ | Eine Stufe hinauf mit „Sprung“. Mit „Vor“ fällt der Roboter gefahrlos auf tiefer gelegene Felder. | Tiefe Absätze können den direkten Rückweg versperren. |
 | R8 ✓ | Isometrische Ansicht mit fester Neigung. Seitliches Ziehen dreht die Welt, der Kompass unten rechts stellt die Standardansicht wieder her. | Gleich große Felder erleichtern das Zählen und Planen. |
 | R9 ✓ | Ein Tipp auf eine Kachel schreibt den Befehl ins goldumrandete Register. Der Cursor rückt automatisch weiter. Hauptprogrammlänge, Anzahl und Länge der Funktionen sind je Level einstellbar. | Standard sind zwölf Hauptregister und eine Funktion `{1}` mit vier Plätzen. |
+| R10 ✓ | Der Roboter schaltet beim Betreten eines Hebelfelds genau eine Brücke um. Die Zuordnung bleibt verborgen. | Die Spielenden können durch Beobachten herausfinden, wie sie sich den Weg öffnen. |
 
 **Lesepfade.** Für eine erste Runde reichen die Entscheidungen hier, die Spielregeln in 02 und 03 und das spielbare Papierbeispiel in 08. Für die Werkstatt sind 06 und 09 bis 11 zentral. Die technische Aufteilung steht in 12 und 13. Abschnitt 14 enthält die Abnahmefälle.
 
@@ -30,7 +31,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald, auf der Raumstation und als Rob
 
 ## 02 · Spielfeld und Regeln
 
-**S01 · Karte.** Die Karte besteht aus einem rechteckigen Raster von Blocksäulen. Jede Säule hat eine ganzzahlige Höhe z von 0 bis 7. Ihre Oberseite ist begehbarer Boden oder ein gesperrtes Feld. Die Position der Figur wird als (x, y, z) beschrieben. Jede Grundposition (x, y) besitzt in Version 1 eine einzige Oberfläche. Damit sind Terrassen, Täler und Treppen möglich. Überhängende Wege, Tunnel unter anderen Wegen und freies Fliegen bleiben für später. Auf Boden können ein Start, ein Kristall oder ein Portal liegen. Es gibt genau einen Start mit Blickrichtung, genau ein Portal und null bis zwölf Kristalle. Eine Zelle enthält höchstens eines dieser Elemente. Der Start bleibt nach dem Verlassen begehbar.
+**S01 · Karte.** Die Karte besteht aus einem rechteckigen Raster von Blocksäulen. Jede Säule hat eine ganzzahlige Höhe z von 0 bis 7. Ihre Oberseite ist begehbarer Boden oder ein gesperrtes Feld. Die Position der Figur wird als (x, y, z) beschrieben. Jede Grundposition (x, y) besitzt in Version 1 eine einzige Oberfläche. Damit sind Terrassen, Täler und Treppen möglich. Überhängende Wege, Tunnel unter anderen Wegen und freies Fliegen bleiben für später. Auf einem Bodenfeld kann ein Start, ein Kristall, ein Portal, ein Hebel oder eine Zugbrücke liegen. Es gibt genau einen Start mit Blickrichtung, genau ein Portal und null bis zwölf Kristalle. Eine Zelle enthält höchstens eines dieser Elemente. Der Start bleibt nach dem Verlassen begehbar.
 
 **S02 · Richtungen.** Norden bedeutet abnehmendes y, Osten zunehmendes x. Der Kompass zeigt die Lage von Norden im Bild. Der Roboter blickt nach Norden, Osten, Süden oder Westen. „Vor“ und „Sprung“ führen jeweils auf das unmittelbar benachbarte Feld in Blickrichtung. Links und rechts beziehen sich immer auf den Roboter. Nur die Spielenden drehen die Kamera. Weder ein Richtungswechsel der Figur noch ein Funktionsaufruf dreht das Bild automatisch. Der Roboter zeigt seine Blickrichtung auch im Stillstand durch eine gut sichtbare Spitze.
 
@@ -54,7 +55,7 @@ Der gleiche Roboter löst Rätsel im Zauberwald, auf der Raumstation und als Rob
 | Zwei oder mehr Stufen höher | Stopp, zu hoch | Stopp, zu hoch |
 | Beliebig viele Stufen tiefer | Über die Kante gehen und sicher landen | Stopp, hier genügt „Vor“ |
 
-Ein Sprung führt in einem Bogen vorwärts und aufwärts. Beim Fallen bewegt sich der Roboter über die Kante und landet auf der Oberfläche der Nachbarsäule. Die Fallhöhe spielt keine Rolle. Er nimmt keinen Schaden. Es gibt keinen zusätzlichen Fallbefehl. Gehen, Springen und Fallen kosten jeweils einen Platz und einen Einzelbefehl. Die Blickrichtung bleibt erhalten. Kristalle und Portal werden bei der Landung ausgewertet, bevor der nächste Befehl beginnt. „Schritt“ und „Stop“ halten erst nach der Landung an.
+Ein Sprung führt in einem Bogen vorwärts und aufwärts. Beim Fallen bewegt sich der Roboter über die Kante und landet auf der Oberfläche der Nachbarsäule. Die Fallhöhe spielt keine Rolle. Er nimmt keinen Schaden. Es gibt keinen zusätzlichen Fallbefehl. Gehen, Springen und Fallen kosten jeweils einen Platz und einen Einzelbefehl. Die Blickrichtung bleibt erhalten. Kristalle, Hebel und Portal werden bei der Landung ausgewertet, bevor der nächste Befehl beginnt. „Schritt“ und „Stop“ halten erst nach der Landung an.
 
 Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur bleibt stehen. Das Spiel markiert die Karte und das betroffene Feld beziehungsweise die Kante. Drehen ist immer erlaubt und verändert z nicht.
 
@@ -63,6 +64,10 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 **S05 · Erfolg.** Sobald der Roboter auf dem aktiven Portal landet, ist das Level geschafft. Der Lauf endet nach der Landung, auch mitten in einer Funktion. Verbleibende Befehle in dieser Funktion und im Hauptprogramm werden übersprungen. Der Entwurf bleibt unverändert. Auf `>G` gewinnt `FL` nach genau einem Schritt, der Roboter blickt weiterhin nach Osten.
 
 **S06 · Ende.** Läuft das Programm vorher aus, bleibt der Roboter sichtbar stehen. Auf dem inaktiven Portal lautet der Hinweis „Sammle erst alle Kristalle.“ Bei Robo-Santa heißt es „Sammle erst alle Geschenke.“ Sonst lautet er „Dein Programm ist zu Ende. Wie geht es weiter?“ Keine Leben, Zeitlimits oder Punktabzüge.
+
+**S07 · Zugbrücken und Hebel.** Jede Brücke belegt ein Feld und hat genau einen Hebel auf einem anderen Feld. Hochgezogen sperrt sie das Brückenfeld für F und S unabhängig von der Höhe. Abgesenkt ist das Feld nach den Höhenregeln aus S03 begehbar.
+
+Bei jeder Landung auf einem Hebelfeld wechselt die zugehörige Brücke ihre Stellung. Das gilt beim Gehen, Springen und Fallen. Die Änderung gehört zum selben Schritt und gilt schon für den nächsten Befehl. Alle anderen Brücken behalten ihre Stellung. Drehen, Stehenbleiben, Verlassen des Felds und gescheiterte Bewegungen betätigen den Hebel nicht. Wer zurückkehrt, schaltet erneut.
 
 ## 03 · Programmieren und Ausführen
 
@@ -85,7 +90,7 @@ Bei einem ungültigen Befehl stoppt der Versuch vor der Bewegung. Die Figur blei
 
 A, B und C sind die Kurzschreibweise für `{1}`, `{2}` und `{3}` in dieser Spezifikation und in Prüfberichten. Das Beispiel `AAA` erscheint im Spiel als drei aufeinanderfolgende `{1}`-Kacheln.
 
-Jedes Hauptregister nimmt einen Grundbefehl oder einen der verfügbaren Aufrufe auf. Funktionsregister erlauben nur F, S, L, R und U. Damit sind weder verschachtelte Aufrufe noch Rekursion möglich. Bei jedem Aufruf führt der Roboter die belegten Register der gewählten Funktion der Reihe nach aus. Position, Höhe, Blickrichtung und Sammelstand bleiben beim Wechsel erhalten. Danach fährt er mit dem nächsten Hauptregister fort.
+Jedes Hauptregister nimmt einen Grundbefehl oder einen der verfügbaren Aufrufe auf. Funktionsregister erlauben nur F, S, L, R und U. Damit sind weder verschachtelte Aufrufe noch Rekursion möglich. Bei jedem Aufruf führt der Roboter die belegten Register der gewählten Funktion der Reihe nach aus. Position, Höhe, Blickrichtung, Sammelstand und Brückenstellungen bleiben beim Wechsel erhalten. Danach fährt er mit dem nächsten Hauptregister fort.
 
 Leere, unbenutzte Funktionen sind erlaubt. Aufrufe leerer Funktionen und belegte Funktionen ohne Aufruf dürfen im Entwurf stehen. Vor dem Start markiert das Pult diese Stellen und erklärt, was zu ändern ist.
 
@@ -99,7 +104,7 @@ Leere, unbenutzte Funktionen sind erlaubt. Aufrufe leerer Funktionen und belegte
 
 Freie Register sind nicht zwischen den Bereichen übertragbar. Die Oberfläche zeigt die Belegung jedes Bereichs getrennt. Der Zähler zeigt die belegten Plätze. Beim Ersetzen bleibt er gleich. Bei `{}` zählt ein neuer Aufruf erst nach der Funktionswahl.
 
-Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Jede Funktionsdefinition zählt einmal. Die Summe beschreibt den Platzbedarf des gesamten Entwurfs, auch bei frühem Erfolg. In 0.12 gilt kein zusätzliches Gesamtbudget. Die maximale Zahl ausgeführter Einzelbefehle ist die Länge des Hauptprogramms multipliziert mit der größten Funktionslänge, ohne Funktionen einfach die Länge des Hauptprogramms. Der Standard erlaubt bis zu 48 Einzelbefehle. Ein Aufruf selbst erzeugt keinen weiteren Bewegungsschritt.
+Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt genau einen Platz im Hauptprogramm. Jede Funktionsdefinition zählt einmal. Die Summe beschreibt den Platzbedarf des gesamten Entwurfs, auch bei frühem Erfolg. In der Kampagne gilt kein zusätzliches Gesamtbudget. Die maximale Zahl ausgeführter Einzelbefehle ist die Länge des Hauptprogramms multipliziert mit der größten Funktionslänge, ohne Funktionen einfach die Länge des Hauptprogramms. Der Standard erlaubt bis zu 48 Einzelbefehle. Ein Aufruf selbst erzeugt keinen weiteren Bewegungsschritt.
 
 **Beispiel.** Hauptprogramm `AAA`, Funktion `LSRF`. Die Anzeige meldet 3/12 und 4/4. Die Lösung belegt insgesamt sieben Register und führt zwölf Einzelbefehle aus.
 
@@ -109,8 +114,8 @@ Für die Bewertung zählt die Summe der belegten Register. Jeder Aufruf belegt g
 |---|---|---|
 | Start | Dreieck nach rechts, grün | Beginnt beim ersten Befehl oder setzt einen angehaltenen Lauf beim nächsten Befehl fort. |
 | Schritt | Dreieck mit senkrechtem Balken, blau | Führt genau einen Grundbefehl aus, auch innerhalb einer Funktion, und hält anschließend an. |
-| Stop | Gefülltes Quadrat, rot | Hält nach dem aktuellen Grundbefehl an. Roboter, Kristalle, Aufrufstelle und nächster Befehl bleiben erhalten. |
-| Reset | Kreispfeil, cremefarben | Beendet den Versuch, setzt Roboter und Kristalle auf den Anfang und stellt den Programmzeiger vor den ersten Befehl. Die Kacheln bleiben erhalten. |
+| Stop | Gefülltes Quadrat, rot | Hält nach dem aktuellen Grundbefehl an. Roboter, Kristalle, Brückenstellungen, Aufrufstelle und nächster Befehl bleiben erhalten. |
+| Reset | Kreispfeil, cremefarben | Beendet den Versuch, setzt Roboter, Kristalle und Brücken auf den Anfang und stellt den Programmzeiger vor den ersten Befehl. Die Kacheln bleiben erhalten. |
 
 Während der automatischen Ausführung sind „Start“ und „Schritt“ inaktiv. Während der Roboter steht, ist „Stop“ inaktiv. Alle vier Tasten behalten auch in inaktivem Zustand ihre Position und Größe. Nach Erfolg oder Fehler beginnt „Start“ einen neuen Versuch. Nach „Stop“ oder „Schritt“ setzt „Start“ den aktuellen Versuch fort. Eine eigene Taste für „Weiter“ entfällt.
 
@@ -122,7 +127,7 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 ## 04 · Was die Spielenden sehen
 
-**U01 · Startbildschirm mit Levelauswahl.** Links lässt sich die Liste der acht Kapitel mit je vier Leveln vertikal scrollen. Die Vorschau und die grüne Spieltaste stehen rechts, auf schmalen Bildschirmen über der Liste. Beim Scrollen bleibt die gewählte Karte sichtbar. Oben rechts stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Sie öffnen die Hilfe, die Einstellungen und die Profilauswahl. Auch auf dem Telefon bleiben alle drei Symbole in einer Zeile mit dem Logo.
+**U01 · Startbildschirm mit Levelauswahl.** Links lässt sich die Liste der zehn Kapitel mit je vier Leveln vertikal scrollen. Die Vorschau und die grüne Spieltaste stehen rechts, auf schmalen Bildschirmen über der Liste. Beim Scrollen bleibt die gewählte Karte sichtbar. Oben rechts stehen Fragezeichen, Zahnrad und Avatar in dieser Reihenfolge. Sie öffnen die Hilfe, die Einstellungen und die Profilauswahl. Auch auf dem Telefon bleiben alle drei Symbole in einer Zeile mit dem Logo.
 
 ![Vorschau von Level 20 mit drei Kristallen. Grüne Haken markieren die gelösten Level 01 bis 03 und 16. Der goldene Pfeil weist auf weitere Kapitel hin.](bilder/start.png)
 
@@ -132,7 +137,7 @@ In einer Funktion leuchten Aufrufstelle und aktuelle Karte zugleich. Nach der R�
 
 **U07 · Fortschritt in der Levelauswahl.** Die Liste beginnt direkt mit dem ersten Kapitel. Die Titelleiste „Levelauswahl“ und der Gesamtzähler entfallen. Ein grünes Häkchen an der Nummer zeigt, dass das aktive Profil dieses Level gelöst hat. Der goldene Rahmen auf Creme zeigt die gewählte Nummer. Beide Merkmale können zugleich sichtbar sein.
 
-Die Pfeiltasten wechseln zwischen den Nummern. Pos1 wählt Level 01, Ende wählt Level 32. Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Auswahl und Lösungsstatus.
+Die Pfeiltasten wechseln zwischen den Nummern. Pos1 wählt Level 01, Ende wählt Level 40. Tab erreicht die übrigen Elemente. Screenreader nennen Nummer, Auswahl und Lösungsstatus.
 
 **U08 · Persönliche Einstellungen.** Die Taste „Profil“ zeigt Avatar und Namen des aktiven Profils. Sie öffnet eine Liste im Pixelstil des Spiels. Jede Zeile zeigt Avatar und Namen eines lokalen Profils. Die Pfeiltasten markieren einen Eintrag. Ein Tipp auf die Zeile oder eine Bestätigung mit Eingabe oder Leertaste lädt den Spielstand. Escape schließt nur die Liste und lässt das Profil unverändert.
 
@@ -198,9 +203,11 @@ Darunter stehen von links nach rechts drei Symboltasten. Das Raster öffnet die 
 
 Das Fragezeichen oben rechts öffnet eine Legende mit Symbol, Name und Wirkung aller verfügbaren Befehle und Steuertasten. So sind alle Erklärungen auf Touchgeräten ohne Hover zugänglich. Die Hilfe erklärt Cursor, Korrekturen und Funktionswahl. Sie zeigt, wie man die Welt dreht und die Ansicht über den Kompass zurücksetzt. Beim Schließen bleiben Programmentwurf und Scrollposition erhalten.
 
+Beim ersten Öffnen von [Level 33](bilder/bridge.png) erscheint der Hinweis „Geh auf das Feld mit dem Hebel. Was bewegt sich?“ Die Hilfe der Brückenlevel erklärt S07 und empfiehlt „Schritt“ zum Beobachten. Vorschau, Spiel, Hilfetexte und Fehlermeldungen geben keine Zuordnungen vor. Die Beschreibung für Screenreader nennt die Felder in Rasterreihenfolge und zu jeder Brücke deren Stellung.
+
 Auf Wunsch zuerst die Blickrichtung und das Feld davor hervorheben. Ein zweiter Tipp demonstriert den nächsten Grundbefehl einer geprüften Lösung ab Start in einer getrennten Vorschau. Die Vorschau überschreibt keinen Entwurf. Keine automatische Musterlösung nach einem Fehlversuch.
 
-**U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand und Fehler bleiben ohne Farbe oder Ton erkennbar.
+**U05 · Bedienbarkeit.** Ziele mindestens 44 × 44 CSS-Pixel, deutliche Fokusmarkierung, Textkontrast mindestens 4,5 zu 1. Alle Aktionen sind per Tastatur und ohne Ziehen erreichbar. Richtungen, Portalzustand, Brückenstellungen und Fehler bleiben ohne Farbe oder Ton erkennbar.
 
 **U06 · Welt drehen.** In der Spielansicht dreht horizontales Ziehen mit Maus oder Finger direkt auf der Grafik die Welt um die senkrechte Achse. Sie folgt der horizontalen Bewegung in beide Richtungen über volle 360°. Beim Loslassen rastet die Ansicht in der nächsten der vier Eckansichten ein. Vertikales Ziehen verändert die Neigung nie. Mausrad, Zweifingergesten sowie die Plus- und Minustaste ändern den Maßstab der Spielwelt nicht. In der Werkstatt gilt die Geste im Kameramodus aus E02.
 
@@ -208,11 +215,11 @@ Ein kleiner Kompass unten rechts im Spielfeld zeigt Norden an. Antippen oder Ank
 
 Nur eine auf der Welt begonnene Geste dreht die Kamera. Wischen in der Registerliste dient dem Scrollen. Ein kurzer Hinweis bei der ersten Nutzung erklärt „Ziehe die Welt nach links oder rechts. Tippe auf den Kompass für die Startansicht.“
 
-Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Start“ sie dort fort. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
+Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmschritt und beeinflusst weder Programm noch Position, Blickrichtung, Sammelstand, Brückenstellungen, Lösung oder Prüfbericht. Bei laufendem Programm pausiert die Ausführung an der nächsten Befehlsgrenze. Nach dem Drehen setzt „Start“ sie dort fort. Vordergrundblöcke, die die Figur verdecken, werden vorübergehend durchsichtig. Für verdeckte Kristalle und Portal bleiben Umriss und Feldmarkierung sichtbar.
 
 ## 05 · Level und Lernkurve
 
-**L01 · Kampagne.** Alle 32 Aufgaben sind direkt anwählbar. Die Reihenfolge ist eine Empfehlung. Die ersten vier Kapitel führen die Befehle und Funktionen ein. Die vier folgenden Kapitel kombinieren das Gelernte in 16 mittelschweren Rätseln.
+**L01 · Kampagne.** Alle 40 Aufgaben sind direkt anwählbar. Die Reihenfolge ist eine Empfehlung. Die ersten vier Kapitel führen die Befehle und Funktionen ein. Die vier folgenden Kapitel kombinieren das Gelernte in 16 mittelschweren Rätseln. In den letzten beiden Kapiteln verändern die Spielenden unterwegs die begehbaren Wege.
 
 | Kapitel | Level | Vier Aufgaben in Reihenfolge | Lernziel |
 |---|---|---|---|
@@ -223,7 +230,9 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 | Rückwege | 17–20 | Hinter dem Portal sammeln, vor dem Abstieg wenden, zwei Seitenarme besuchen, drei Wege vom Mittelpunkt aus erkunden | Nach jeder Wende die neue Blickrichtung für den Rückweg einplanen. |
 | Höhenwege | 21–24 | Vorsprung besuchen, Mulde durchqueren, Hochweg finden, zwei Anstiege verbinden | Vor einem tiefen Fall prüfen, welche Kristalle danach noch erreichbar sind. |
 | Runden | 25–28 | Rundkurs, Spirale, Schlangenweg, Acht | Dieselbe Befehlsfolge aus verschiedenen Richtungen aufrufen. |
-| Finale | 29–32 | Vier Seitenarme besuchen, über den Kamm steigen, hinter dem Portal wenden, eine Gipfelrunde drehen | Wiederholte Wegstücke in eine Funktion legen und die übrigen Drehungen und Höhenwechsel im Hauptprogramm planen. |
+| Kombinationen | 29–32 | Vier Seitenarme besuchen, über den Kamm steigen, hinter dem Portal wenden, eine Gipfelrunde drehen | Wiederholte Wegstücke in eine Funktion legen und die übrigen Drehungen und Höhenwechsel im Hauptprogramm planen. |
+| Zugbrücken | 33–36 | Im Vorbeigehen schalten, einen Seitenweg erkunden, auf einen Hebel springen, einen Hebel erneut betreten | Beim Planen des Rückwegs bedenken, wie sich die Stellung der Brücke ändert. |
+| Schaltwege | 37–40 | Mehrere Brücken beobachten, Zuordnungen erkunden, Höhenwechsel einplanen, drei Brücken mit einer Funktion bewältigen | Herausfinden, welcher Hebel welche Brücke bewegt, und die Reihenfolge der Besuche planen. |
 
 **L02 · Spielen.** Jedes Level startet mit den in der Leveldatei festgelegten Registergrenzen. Die ersten drei Kapitel sind ohne Funktion in höchstens zwölf Grundbefehlen lösbar. In Kapitel 4 führt die ausgeschriebene Treppe zur Funktion A. In Level 17 führt „Sprung, Wende, Vor“ zu einem Kristall und wieder vom Absatz herunter. Am zweiten Absatz kann der Roboter dieselbe Funktion erneut ausführen. Die Figur bewegt sich erst auf Start oder Einzelschritt. Das Kind kann beliebig oft probieren.
 
@@ -231,7 +240,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 **L04 · Fortschritt.** Die Levelauswahl zeigt den Fortschritt nach U07. Für jedes Profil speichert das Spiel den letzten Entwurf und den Lösungsstatus jedes Levels. Das Häkchen bleibt auch nach einem weiteren Versuch erhalten. Es gibt keine Rangliste.
 
-**L05 · Ausprobieren mit Kindern.** Im Review mit Testspielenden beobachten wir, ob sie nach einer falschen Drehung die Ursache finden, ob sie erkennen, wann das Portal aktiv ist, und ob sie den Unterschied zwischen Plätzen und Schritten erklären können. Die formale Prüfung beantwortet diese Fragen nicht.
+**L05 · Ausprobieren mit Kindern.** Im Review mit Testspielenden beobachten wir, ob sie nach einer falschen Drehung die Ursache finden, ob sie erkennen, wann das Portal aktiv ist, und ob sie den Unterschied zwischen Plätzen und Schritten erklären können. Ab Level 33 beobachten wir außerdem, wie sie eine Zuordnung herausfinden und ob sie vorhersagen können, was beim zweiten Besuch eines Hebels geschieht. Die formale Prüfung beantwortet diese Fragen nicht.
 
 ## 06 · Werkstatt für eigene Level
 
@@ -251,7 +260,7 @@ Die Drehung verändert ausschließlich die Ansicht. Sie kostet keinen Programmsc
 
 ## 07 · Pixelwelten und Darstellung
 
-**W01 · Eine Bildsprache für viele Welten.** Alle 32 Level sind in jeder Welt spielbar. Die Standardansicht zeigt den silbernen Roboter im Zauberwald. Beide Lackierungen lassen sich mit der Weihnachtsmütze kombinieren. Die Welt bestimmt die Ausstattung der Figur und das Aussehen der Felder.
+**W01 · Eine Bildsprache für viele Welten.** Alle 40 Level sind in jeder Welt spielbar. Die Standardansicht zeigt den silbernen Roboter im Zauberwald. Beide Lackierungen lassen sich mit der Weihnachtsmütze kombinieren. Die Welt bestimmt die Ausstattung der Figur und das Aussehen der Felder.
 
 | Rolle | Raumstation | Zauberwald | Robo-Santa |
 |---|---|---|---|
@@ -270,6 +279,8 @@ Die Säulen, ihre Oberseiten und die bewegliche Figur werden räumlich dargestel
 
 **Ausrichtung des Portals.** Torbogen und Haustür stehen quer zum Weg. Auf einem Ost-West-Weg stehen die Pfosten nördlich und südlich der Feldmitte, auf einem Nord-Süd-Weg westlich und östlich. Als Zugang zählt jedes begehbare Nachbarfeld, von dem der Roboter mit F oder S ins Portal gelangt. Die Achse mit mehr Zugängen bestimmt die Wegrichtung. Bei Gleichstand entscheidet die längere gerade Strecke auf Portalhöhe, danach die Nord-Süd-Achse. Das Tor bleibt beim Drehen der Kamera und beim Aktivieren fest auf dem Feld ausgerichtet. Die Figur kann das Portal weiterhin aus jeder nach S03 zulässigen Richtung betreten.
 
+**Zugbrücken und Hebel.** Die Brücke liegt in Wegrichtung zwischen den beiden Zufahrten aus D07. Die Stellung der Brücke und die Neigung des Hebels sind sichtbar. Alle Brücken haben dieselbe Bauart, alle Hebel dieselbe Form. Farben, Nummern, Symbole oder Verbindungslinien dürfen keine Paare kennzeichnen. Das gilt ebenso für die Levelvorschau und die Darstellung ohne WebGL.
+
 **W08 · Hintergrund und Sockel.** Ein dunkler, leicht verpixelter Hintergrund in Blau- und Violetttönen erinnert mit feinen, unbewegten Rasterzeilen und sanft abgedunkelten Rändern an einen Röhrenmonitor. Der Effekt bleibt im Hintergrund. Schrift, Kacheln und Spielfeld behalten klare Konturen. Das Bild flackert nicht. Im Zauberwald bilden ein Sternenhimmel und gestaffelte Waldsilhouetten die Kulisse. Bei Robo-Santa steht der Mond über einem verschneiten Bergdorf.
 
 Die sichtbare Erdschicht unter der niedrigsten Ebene ist im Rendering rund 0,6 Feldbreiten dick. Die schlankere Basis ist rein dekorativ. Abstände zwischen begehbaren Höhenstufen, Sprungregeln und Kollisionsgrenzen bleiben unverändert.
@@ -280,7 +291,7 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 
 **W03 · Schnittstelle.** Die Auswahl führt getrennte Listen für Welten und Roboter-Skins. Eine Welt liefert eine stabile Kennung, Anzeigenamen, Umgebungsfarben, Blocktexturen für Oberseiten und Seitenflächen, Modelle oder Richtungsbilder für die Objekte sowie optionale kurze Geräusche für Bewegung, Drehen, Sammeln, Fehler und Erfolg. Ein neutraler geometrischer Ersatz stellt jede fehlende Rolle dar. Ein Roboter-Skin liefert eine stabile Kennung, einen Anzeigenamen und die Farben oder Texturen für das gemeinsame Modell. Jeder neue Skin steht automatisch in allen Welten bereit. Bei fehlender Lackierung greift das Spiel auf Silber zurück. Nur mitgelieferte Pakete dürfen geladen werden. Level enthalten keine Grafikpfade oder Skripte.
 
-**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Laufindex und Prüfergebnis bleiben erhalten. Welt und Roboter-Skin werden getrennt lokal gespeichert. Beim Weltwechsel bleibt der Skin erhalten und umgekehrt.
+**W04 · Wechsel.** Die Auswahl wirkt sofort auf Spieler, Vorschaubilder und Werkstatt. Ein laufender Versuch pausiert am nächsten Befehlsübergang und kann an derselben Stelle fortgesetzt werden. Programm, Weltposition, Blickrichtung, Kristalle, Brückenstellungen, Laufindex und Prüfergebnis bleiben erhalten. Welt und Roboter-Skin werden getrennt lokal gespeichert. Beim Weltwechsel bleibt der Skin erhalten und umgekehrt.
 
 **W05 · Ton.** Ton ist abschaltbar. Alle nötigen Informationen stehen auch visuell und als Text zur Verfügung. Beim Wechsel in einen anderen Browser-Tab pausieren Ausführung und Ton. Die Rückkehr erfordert ein bewusstes Fortsetzen.
 
@@ -304,11 +315,11 @@ Im [früheren Kameravergleich](bilder/blockwelt.png) ist die linke Ansicht ausge
 
 Jede Welt ergänzt eine eigene Reihe aus Schatten, Mittelton und Licht. Die Eisblöcke bei Robo-Santa verwenden `#383E78`, `#5A78B6` und `#CDEDFF`. Für den Zauberwald schlagen wir `#205564`, `#429472`, `#A5D96E` vor, für die Raumstation `#514873`, `#9186C2`, `#D8CEF1`. Ein späterer Wüstenhafen könnte rostrote Dächer und sandfarbene Wege bekommen. Der Kristall behält dort seine goldene Raute und hebt sich durch einen dunklen Rand vom Sand ab.
 
-**Sichtprüfung einer neuen Welt.** Dieselbe Karte in jeder Welt in Originalgröße und in Graustufen prüfen. Blickrichtung, Kristall, Hindernis und beide Portalzustände müssen anhand der Form erkennbar bleiben.
+**Sichtprüfung einer neuen Welt.** Dieselbe Karte in jeder Welt in Originalgröße und in Graustufen prüfen. Blickrichtung, Kristall und Hindernis müssen anhand der Form erkennbar bleiben. Das gilt auch für beide Portalzustände und beide Stellungen von Brücke und Hebel.
 
 ## 08 · Austauschformat für Level
 
-**D01 · Datei.** Ein Level ist ein UTF-8-JSON-Objekt, maximal 64 KiB. Das Dateiformat bleibt bei Version 1. Die folgenden Felder sind Pflicht. Das optionale Feld `title` aus älteren Dateien bleibt zulässig. [Level 16](../public/levels/treppenlicht.json) dient zugleich als Testdatei.
+**D01 · Datei.** Ein Level ist ein UTF-8-JSON-Objekt, maximal 64 KiB. Das Dateiformat bleibt bei Version 1. Die folgenden Felder sind Pflicht. Optional sind `title` aus älteren Dateien und `bridges` nach D07. [Level 16](../public/levels/treppenlicht.json) dient zugleich als Testdatei.
 
 ```json
 {
@@ -355,6 +366,20 @@ Die ausgeschriebene Folge `LSRF LSRF LSRF` passt genau in die zwölf Hauptregist
 
 **D06 · Höhenmatrix.** `heights` enthält genau eine Zeile pro Rasterzeile und genauso viele Ganzzahlen je Zeile wie Felder in der Karte. `heights[y][x]` ist die Höhe z der Oberfläche und muss zwischen 0 und 7 liegen. Auch gesperrte Felder erhalten einen Wert für die Darstellung. Eine flache Karte verwendet ausschließlich Nullen. Die Kameraausrichtung ist eine lokale Einstellung und fehlt in der Leveldatei.
 
+**D07 · Brücken.** Die optionale Liste `bridges` enthält bis zu acht Einträge. Jeder Eintrag enthält genau die drei Felder `deck` für das Brückenfeld, `lever` für das Hebelfeld und `raised` für die Anfangsstellung. Bei `true` ist die Brücke hochgezogen, bei `false` abgesenkt. Fehlt die Liste oder ist sie leer, gibt es keine Brücken.
+
+Beide Positionen sind ganzzahlige Koordinaten `[x, y]` nach D02. Sämtliche Brücken und Hebel brauchen jeweils ein eigenes Bodenfeld (`.`). Unter den vier direkten Nachbarn des Brückenfelds müssen genau zwei gegenüberliegende Felder innerhalb der Karte liegen und von `#` verschieden sein. An den anderen beiden Seiten liegt eine Wand oder der Kartenrand. Die Höhen für die Bewegung stehen wie gewohnt in `heights`.
+
+Für die flache Beispielkarte `>..G` genügt die folgende Ergänzung in der Leveldatei. Beim ersten F senkt der Roboter die Brücke. Mit dem zweiten F betritt er sie und mit dem dritten erreicht er das Portal.
+
+```json
+{
+  "bridges": [
+    { "deck": [2, 0], "lever": [1, 0], "raised": true }
+  ]
+}
+```
+
 **D03 · Grenzen.** `id` enthält 1 bis 64 Kleinbuchstaben a–z, Ziffern oder Bindestriche. Falls vorhanden, ist `title` reiner Text mit 1 bis 80 Zeichen nach Entfernen äußerer Leerzeichen. Das Spiel zeigt nur die Levelnummer. Der Titel beeinflusst den Spielstand nicht. `mainSlots` ist eine ganze Zahl von 1 bis 24. `functionSlots` ist eine Liste mit null bis drei ganzen Zahlen von jeweils 1 bis 8. Die Listenlänge bestimmt die Anzahl der Funktionen. Die Werte stehen in der Reihenfolge A, B, C. Damit gibt es keine widersprüchlichen Angaben zur Funktionsanzahl.
 
 | Beispiel | `mainSlots` | `functionSlots` | Pult |
@@ -373,9 +398,9 @@ Die ausgeschriebene Folge `LSRF LSRF LSRF` passt genau in die zwölf Hauptregist
 
 **Erster Durchgang (M4).** Nach der Erreichbarkeitsprüfung sucht der Prüfer innerhalb der Registergrenzen eine einzige Lösung und spielt sie mit dem Regelkern nach. Er darf beim ersten Treffer aufhören. Bleibt die begrenzte Suche ohne Nachweis, bleibt die Frage offen. Die Schnittstelle trennt Ergebnis, Programm und geprüfte Leveldaten, damit ein späterer Prüfer stärkere Aussagen ergänzen kann.
 
-**V01 · Formale Spielbarkeit.** Eine Karte ist strukturell gültig, wenn sie D01 bis D04, D06 und S01 erfüllt. Der Prüfer betrachtet begehbare Nachbarfelder in den vier Himmelsrichtungen. Er prüft jede Richtung getrennt nach S03. Gleich hoch oder abwärts gilt F, genau eine Stufe aufwärts gilt S. Bei größeren Höhenunterschieden führt die Verbindung nur abwärts.
+**V01 · Formale Spielbarkeit.** Eine Karte ist strukturell gültig, wenn sie D01 bis D04, D06, D07 und S01 erfüllt. Der Prüfer betrachtet begehbare Nachbarfelder in den vier Himmelsrichtungen. Er prüft jede Richtung getrennt nach S03. Gleich hoch oder abwärts gilt F, genau eine Stufe aufwärts gilt S. Bei größeren Höhenunterschieden führt die Verbindung nur abwärts. Schon die Vorprüfung unterscheidet Besuche desselben Felds mit verschiedenen Brückenstellungen. Für jeden Übergang gilt S07.
 
-Vom Start aus müssen alle Kristalle und das Portal erreichbar sein. Das ist eine notwendige Vorprüfung ohne Budget. Sie reicht allein nicht aus. Ein Fall in eine Senke kann den Rückweg zu einem anderen Kristall abschneiden. Erst eine vollständige Route mit allen Kristallen und anschließendem Zielbesuch belegt die Lösbarkeit. Unerreichbare leere Bodenflächen sind eine Warnung. Unerreichbare Pflichtziele sind ein Fehler.
+Vom Start aus müssen alle Kristalle und das Portal erreichbar sein. Das ist eine notwendige Vorprüfung ohne Budget. Sie reicht allein nicht aus. Ein Fall in eine Senke kann den Rückweg zu einem anderen Kristall abschneiden. Erst eine vollständige Route mit allen Kristallen und anschließendem Zielbesuch belegt die Lösbarkeit. Unerreichbare Bodenfelder, Hebel oder Brücken ergeben eine Warnung. Unerreichbare Pflichtziele sind ein Fehler.
 
 **V02 · Lösbarkeit.** Eine Lösung besteht aus dem Hauptprogramm und den Definitionen aller verfügbaren Funktionen. Das gesamte gespeicherte Programm erfüllt P01 bis P03. Beim Nachspielen erreicht der Roboter das aktive Portal nach S05. Der letzte ausgeführte Befehl darf vor dem letzten belegten Register liegen. Der Prüfer muss eine konkrete Lösung liefern, die sich mit den Regeln des Spielers nachspielen lässt. Er prüft die Länge des Hauptprogramms und jeder Funktion einzeln nach D03.
 
@@ -403,7 +428,7 @@ Auf `>G` sind `F`, `FL` und `A` mit `A = FL` verschiedene Programme mit Kosten 1
 
 ## 10 · Suche, Nachweis und Grenzen
 
-**V06 · Grundbefehle.** Ohne Funktionsaufrufe durchsucht der Prüfer die Folgen aus F, S, L, R und U in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung und die noch fehlenden Kristalle. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine weiteren Bewegungsschritte. Für den Programmvergleich im Budget zählen auch alle gültigen, noch bezahlbaren Ergänzungen hinter dem Erfolg. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
+**V06 · Grundbefehle.** Ohne Funktionsaufrufe durchsucht der Prüfer die Folgen aus F, S, L, R und U in Schichten nach der Zahl ausgeführter Befehle. Ein Zustand enthält Position, Richtung, die noch fehlenden Kristalle und die Stellung jeder Brücke. Da jede Säule genau eine Oberfläche hat, ist z durch (x, y) festgelegt. Die Kamera geht nicht in den Suchzustand ein. Ein erfolgreicher Zustand hat keine weiteren Bewegungsschritte. Für den Programmvergleich im Budget zählen auch alle gültigen, noch bezahlbaren Ergänzungen hinter dem Erfolg. Kollisionen entfallen. Für die Eindeutigkeit müssen unterschiedliche Befehlsfolgen, die denselben Zustand erreichen, mitgezählt werden. Pro Schicht und Vergleich genügt die Unterscheidung zwischen null, einem und mindestens zwei verschiedenen Ergebnissen. Repräsentanten für unterschiedliche Wege müssen unabhängig von den Programmbeispielen erhalten bleiben. Die Prüfung des ganzen Budgets berücksichtigt auch längere Ankünfte und Drehungen, die sich wieder aufheben.
 
 **V07 · Mit Funktionen.** Die Referenzsuche prüft steigende Gesamtkosten. Sie betrachtet Hauptprogramme innerhalb der vorgegebenen Länge aus F, S, L, R, U und den eingerichteten Aufrufen. Für jede aufgerufene Funktion prüft sie Definitionen aus Grundbefehlen von Länge eins bis zur jeweiligen Grenze. Unbenutzte Funktionen sind leer. Alle Aufrufe desselben Namens verwenden dieselbe Definition.
 
@@ -416,7 +441,7 @@ Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des 
 - Eindeutigkeit im Budget oder Unlösbarkeit erfordert eine vollständige Suche im jeweiligen Bereich oder einen gleichwertigen mathematischen Nachweis.
 - Ein abgebrochener oder erschöpfter Lauf liefert für offene Fragen **ungeklärt**. Bereits bewiesene Teilergebnisse bleiben sichtbar. Ein ungeklärtes Pflichtkriterium verhindert die Freigabe.
 
-**V09 · Bericht.** Die Höhenmatrix geht in den Fingerabdruck ein. Höhenänderungen und Änderungen am Befehlssatz entwerten frühere Prüfergebnisse. Die Regel für den sofortigen Erfolg trägt die Fassung 0.12. Im späteren vollständigen Bericht stehen Regelversion, Prüferkennung, Fingerabdruck der geprüften Leveldaten, untersuchte Grenzen, Suchaufwand, Abschlussgrund, minimale Kosten soweit bekannt und bis zu zwei verschiedene Zeugen je Vergleich zur Verfügung. Beim Vergleich von Wegen werden die dazugehörigen Programme mitgeführt. Ein gespeicherter Bericht dient der Wiederholung und Diagnose. Ein Import vertraut ihm nicht.
+**V09 · Bericht.** Der Fingerabdruck umfasst die Höhenmatrix und bei Brückenkarten alle Paare mit ihren Anfangsstellungen. Die Regelfassung 0.13 ergänzt S07. Für Karten ohne Brücken gilt weiterhin 0.12 mit sofortigem Erfolg nach S05. Im späteren vollständigen Bericht stehen Regelversion, Prüferkennung, Fingerabdruck der geprüften Leveldaten, untersuchte Grenzen, Suchaufwand, Abschlussgrund, minimale Kosten soweit bekannt und bis zu zwei verschiedene Zeugen je Vergleich zur Verfügung. Beim Vergleich von Wegen werden die dazugehörigen Programme mitgeführt. Ein gespeicherter Bericht dient der Wiederholung und Diagnose. Ein Import vertraut ihm nicht.
 
 **V10 · Suchgrenze.** Vorgeschlagen sind zunächst eine Million untersuchte Suchknoten pro Auftrag und ein sichtbarer Abbruchknopf. Die Werkstatt kann die Grenze ausdrücklich erhöhen. Ein Lauf im Hintergrund darf Eingaben nicht blockieren. Für die Freigabe zählt die Vollständigkeit des Nachweises, unabhängig von der Rechenzeit.
 
@@ -461,7 +486,7 @@ Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des 
 
 ## 13 · Speicherung, Plattformen und Projektgrenzen
 
-**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) speichert das zuletzt gewählte Profil und hält pro Profil Avatar, letzte Levelauswahl, Drehhinweis, Entwürfe, Einstellungen und Fortschritt fest. Beim ersten Start nach dem Wechsel auf Datenbankversion 2 übernimmt Robo alle bisherigen Daten in einer Transaktion. Eigene Karten kommen mit der Werkstatt hinzu. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung und spielrelevanten Karteninhalt. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Laufende Programme werden nach einem Neuladen im Bearbeitungszustand ab Start geöffnet.
+**T05 · Lokale Daten.** [IndexedDB](https://developer.mozilla.org/de/docs/Web/API/IndexedDB_API) speichert das zuletzt gewählte Profil und hält pro Profil Avatar, letzte Levelauswahl, Drehhinweis, Entwürfe, Einstellungen und Fortschritt fest. Beim ersten Start nach dem Wechsel auf Datenbankversion 2 übernimmt Robo alle bisherigen Daten in einer Transaktion. Eigene Karten kommen mit der Werkstatt hinzu. Der Schlüssel für Fortschritt enthält Level-ID, Regelfassung und spielrelevanten Karteninhalt. Umbenennen und Änderungen der persönlichen Einstellungen lassen ihn bestehen. Änderungen an Raster, Höhen, Brückenpaaren, Anfangsstellungen, Registergrenzen oder Regeln ergeben einen eigenen Fortschritt. Ohne Brücken bleibt der bisherige Schlüssel aus 0.12 gültig. Nach dem Neuladen öffnet das Spiel den Entwurf mit dem Roboter am Start und allen Brücken in ihrer Anfangsstellung.
 
 **T06 · Zuverlässigkeit.** Nach Änderungen wird binnen einer Sekunde lokal gespeichert. Die Werkstatt zeigt „Speichert“, „Gespeichert“ oder „Speichern fehlgeschlagen“. Ist Speicher gesperrt oder voll, bleiben die Daten bis zum Schließen im Arbeitsspeicher. Eine Warnung bietet eine lokale Sicherung an. Löschen eigener Level und Zurücksetzen des Fortschritts erfordern eine Bestätigung. Leveldateien transportieren nur spielbare Aufgaben. Für unfertige Arbeit gibt es eine getrennte, als Entwurf gekennzeichnete Sicherung mit Wiederherstellung in der Werkstatt.
 
@@ -475,7 +500,7 @@ Eine Kollision vor dem Erfolg verwirft den jeweiligen Zweig. Beim Erreichen des 
 
 ## 14 · Abnahmebeispiele und Review
 
-Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fälle aus M1 bis M4 und der Kampagnentest A69 aus M6 nach [Implementierungsplan](implementierungsplan.md). Vergleiche von Eindeutigkeit und Budgets sind für die spätere formale Prüfung reserviert. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
+Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.13 gelten die Fälle aus M1 bis M4 und der Kampagnentest A69 aus M6 nach [Implementierungsplan](implementierungsplan.md). Vergleiche von Eindeutigkeit und Budgets sind für die spätere formale Prüfung reserviert. Sie sind keine Ergebnisse einer bereits abgenommenen Implementierung. Sofern nicht anders angegeben, verwenden die Fälle zwölf Hauptregister und vier Register für A. Bei einzeiligen Karten bezeichnet jedes Zeichen ein Feld. Ohne gesonderte Höhenangabe sind alle Beispielhöhen null.
 
 | ID | Eingabe oder Handlung | Erwartung |
 |---|---|---|
@@ -545,10 +570,16 @@ Die folgenden Beispiele sind **erwartetes Verhalten**. Für 0.12 gelten die Fäl
 | A64 | Mit einem alten Spielstand starten, ein zweites Profil anlegen, einen Avatar wählen und neu laden. | Robo behält alle früheren Daten. Das neue Profil bleibt ausgewählt und hat eigene Programme, Erfolge und Einstellungen. |
 | A65 | Ein Profil zurücksetzen und anschließend löschen. Beide Vorgänge zuerst abbrechen. | Abbrechen erhält alle Daten. Nach dem Zurücksetzen bleiben Name und Avatar. Nach dem Löschen ist das Profil entfernt. Andere Profile bleiben unverändert. |
 | A66 | In Robo-Santa Level 09 mit `FF` und dann mit `FFFUF` spielen. Nach dem Einsammeln die Welt wechseln und zurückkehren. | Zuerst fehlt das Geschenk. Beim zweiten Versuch leuchtet nach dem dritten Schritt die Tür. Der Sammelstand bleibt erhalten. Die Erfolgstafel zeigt 1 Geschenk und 5 Schritte. |
-| A67 | In der Levelauswahl bis zum letzten Kapitel scrollen, Level 32 öffnen und zur Auswahl zurückkehren. Mit Pos1 und Ende zwischen dem ersten und letzten Level wechseln. | Nur die Kapitel scrollen. Die gewählte Nummer ist bei der Rückkehr sichtbar. Die Liste enthält weder Titelleiste noch Gesamtzähler. |
+| A67 | In der Levelauswahl bis zum letzten Kapitel scrollen, Level 40 öffnen und zur Auswahl zurückkehren. Mit Pos1 und Ende zwischen dem ersten und letzten Level wechseln. | Nur die Kapitel scrollen. Die gewählte Nummer ist bei der Rückkehr sichtbar. Die Liste enthält weder Titelleiste noch Gesamtzähler. |
 | A68 | Mit zwei Profilen die Liste öffnen, per Pfeiltaste das andere Profil markieren und Escape drücken. Erneut öffnen und die Wahl mit Eingabe bestätigen. | Beide Einträge zeigen Avatar und Namen. Beim Markieren bleibt der Haken am aktiven Profil. Escape lässt die Einstellungen offen. Erst nach Bestätigung wechseln Spielstand und Haken. |
-| A69 | Für Level 17 bis 32 jeweils ein gültiges Programm ausführen und die Schnellprüfung ohne Hinweis starten. | Jede Aufgabe lässt sich mit den vorgesehenen Registern lösen. Der Prüfer findet eine nachspielbare Lösung. Nach Level 32 ist „Weiter“ inaktiv. |
+| A69 | Für Level 17 bis 40 jeweils ein gültiges Programm ausführen und die Schnellprüfung ohne Hinweis starten. | Jede Aufgabe lässt sich mit den vorgesehenen Registern lösen. Der Prüfer findet eine nachspielbare Lösung. „Weiter“ führt von Level 32 zu Level 33 und ist nach Level 40 inaktiv. |
+| A70 | Auf der Karte aus D07 zuerst `FFF`, dann ab Start `FUFUFF` ausführen. Beim zweiten Versuch den letzten Befehl auch durch S ersetzen. | `FFF` gewinnt. Beim zweiten Besuch des Hebels geht die Brücke wieder hoch. Sowohl F als auch S stoppen vor ihr. Die Wenden schalten nichts um. |
+| A71 | Auf der Karte aus D07 mit Höhen 0, 1, 1, 1 das Programm `SFF` und mit Höhen 2, 0, 0, 0 das Programm `FFF` ausführen. | Die Landung auf dem Hebel senkt die Brücke beim Sprung ebenso wie beim Fall. Beide Läufe gewinnen in drei Schritten. |
+| A72 | In D07 die Felder überlappen lassen, ein Feld auf den Start versetzen oder seitlich an die Brücke eine dritte Zufahrt setzen. | Die Levelprüfung weist jede dieser Karten zurück. |
+| A73 | Eine Karte mit mehreren Brücken in Vorschau und Spiel ansehen. In allen Welten einen Hebel im Einzelschritt betreten. | Genau eine Brücke bewegt sich. Form und Farbe verraten die Zuordnung vorab nicht. Die Stellungen sind auch in Graustufen zu unterscheiden. |
+| A74 | Nach dem Umschalten anhalten, die Welt wechseln und fortsetzen. Dann „Reset“ drücken. Einen früheren Spielstand aus 0.12 öffnen. | Die Brücken behalten ihre Stellung über die Pause hinweg. „Reset“ stellt die Anfangslage wieder her. Entwürfe und Erfolge alter Level bleiben erhalten. |
+| A75 | Auf `.>.G` liegt der Hebel bei (0, 0), die hochgezogene Brücke bei (2, 0). Die Schnellprüfung ohne Hinweis starten. Danach auf `>..G` die Brücke bei (1, 0) vor den Hebel bei (2, 0) setzen und erneut prüfen. | Im ersten Fall findet der Prüfer einen Weg wie `UFUFFF`. Der Roboter besucht den Start mit gleicher Blickrichtung und gesenkter Brücke erneut. Im zweiten Fall ist das Portal unerreichbar. |
 
-**Spielbarer Stand.** Alle 32 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
+**Spielbarer Stand.** Alle 40 Aufgaben sind direkt anwählbar. Ihre Lösungen lassen sich im Spieler ausführen. Die prüfbaren Fälle und die noch ausstehenden Geräteprüfungen sind getrennt zu dokumentieren.
 
 **Spätere Freigabe.** Nach Ausbau der Werkstatt, der formalen Prüfung und des Generators werden auch die dafür vorgesehenen Fälle geprüft. Für den Generator sind je Profil 100 feste Startwerte vorgesehen. Ziel sind mindestens 95 gültige Aufgaben pro Profil. Fehlende Treffer werden getrennt von ungültigen Ausgaben gezählt. Kein ungeprüftes Rätsel wird als bestanden angezeigt.
